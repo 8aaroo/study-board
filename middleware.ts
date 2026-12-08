@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { COOKIE, sessionValue, safeEqual } from "./lib/auth";
+import { COOKIE, sessionValue, safeEqual, isApiKey } from "./lib/auth";
 
 export async function middleware(req: NextRequest) {
   try {
@@ -15,6 +15,8 @@ export async function middleware(req: NextRequest) {
     if (cookie && safeEqual(cookie, await sessionValue(passcode))) return NextResponse.next();
 
     if (req.nextUrl.pathname.startsWith("/api/")) {
+      // Automations (the daily email task) use the board API key instead of a cookie.
+      if (await isApiKey(req.headers.get("authorization"))) return NextResponse.next();
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     return NextResponse.redirect(new URL("/login", req.url));
@@ -25,6 +27,7 @@ export async function middleware(req: NextRequest) {
   }
 }
 
+// /mcp, /oauth and /.well-known check their own sign-in (connector tokens).
 export const config = {
-  matcher: ["/((?!login|api/login|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|robots.txt).*)"],
+  matcher: ["/((?!login|api/login|mcp|oauth|\\.well-known|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|robots.txt).*)"],
 };

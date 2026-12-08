@@ -3,9 +3,11 @@ import { useEffect, useState } from "react";
 import type { BoardData } from "@/lib/board";
 import VoiceNote from "./VoiceNote";
 import { DayView, WeekView } from "./Calendar";
+import Revise from "./Revise";
+import type { RevisionWeek } from "@/lib/revision";
 import { fmtDay, fmtDayTime, fmtTime, daysUntil } from "./format";
 
-const TABS = ["Today", "Week", "Deadlines", "Readings", "Marks"] as const;
+const TABS = ["Today", "Week", "Deadlines", "Readings", "Revise", "Marks"] as const;
 type Tab = (typeof TABS)[number];
 
 function useTicks(key: string) {
@@ -18,7 +20,7 @@ function useTicks(key: string) {
   return [done, toggle] as const;
 }
 
-export default function Board({ data }: { data: BoardData }) {
+export default function Board({ data, revision }: { data: BoardData; revision: RevisionWeek[] }) {
   const [tab, setTab] = useState<Tab>("Today");
   const [done, toggle] = useTicks("sb_ticks");
   const upcoming = data.deadlines.filter((d) => daysUntil(d.due) >= 0);
@@ -35,7 +37,7 @@ export default function Board({ data }: { data: BoardData }) {
       <header>
         <div>
           <h1>Study Board</h1>
-          <p className="muted">{data.name} · updated {fmtTime(data.generatedAt)}</p>
+          <p className="muted">{data.name} · updated {fmtTime(data.generatedAt)} · <a href="/settings">Settings</a></p>
         </div>
       </header>
       {data.demo && !data.tokenProblem && <p className="banner">Sample data. Add MOODLE_TOKEN in Vercel to see your real Moodle.</p>}
@@ -103,6 +105,7 @@ export default function Board({ data }: { data: BoardData }) {
         </section>
       )) : <section className="card"><p className="muted">Nothing new on Moodle in the last two weeks.</p></section>)}
 
+      {tab === "Revise" && <Revise weeks={revision} />}
       {tab === "Marks" && <Marks data={data} />}
     </main>
   );

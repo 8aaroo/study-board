@@ -33,8 +33,11 @@ export type ActionEvent = {
 export type Section = {
   id: number; name: string; summary: string;
   modules: { id: number; name: string; modname: string; url?: string; description?: string;
-    contents?: { filename: string; timemodified?: number }[]; contentsinfo?: { lastmodified?: number } }[];
+    contents?: { type?: string; filename: string; fileurl?: string; filesize?: number; mimetype?: string; timemodified?: number }[];
+    contentsinfo?: { lastmodified?: number } }[];
 };
+export const moodleBase = base;
+
 export type CourseGrade = { courseid: number; grade: string; rawgrade?: string | null };
 
 export const moodle = {

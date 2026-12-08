@@ -55,3 +55,14 @@ details summary { cursor:pointer; color:var(--accent); font-weight:600; margin:6
 .keybox { font:15px ui-monospace, monospace; word-break:break-all; background:var(--bg); padding:10px; border-radius:10px; }
 code { font-size:13px; background:var(--bg); padding:1px 4px; border-radius:4px; }
 .card.ok { border:2px solid #1e9e5a; } .card.bad { border:2px solid #d23c3c; }
+/* Revise */
+.ghost { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 14px; margin-bottom:10px; }
+.ghost:disabled { opacity:.35; }
+.flash { width:100%; min-height:120px; display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center; text-align:center; font-size:17px; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink); padding:16px; margin:8px 0; }
+.q { border-top:1px solid var(--line); padding-top:8px; margin-top:8px; }
+.opt { display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:10px; padding:8px 10px; margin:6px 0; font-size:15px; }
+.opt.right { border-color:#1e9e5a; background:color-mix(in srgb, #1e9e5a 15%, var(--bg)); }
+.opt.wrong { border-color:#d23c3c; background:color-mix(in srgb, #d23c3c 15%, var(--bg)); }
+.weekrow { display:grid; grid-template-columns:26px 1fr auto; gap:10px; align-items:center; width:100%; text-align:left; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); padding:10px 0; font-size:15px; }
+.tick { width:22px; height:22px; border-radius:50%; border:2px solid var(--line); display:grid; place-items:center; font-size:13px; }
+.tick.on { background:#1e9e5a; border-color:#1e9e5a; color:#fff; }
