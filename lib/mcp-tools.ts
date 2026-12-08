@@ -1,4 +1,5 @@
 import { safeLoadBoard, type BoardData } from "./board";
+import { STUDENT_PROFILE } from "@/lib/student-profile";
 import { revision, getWeek } from "./revision";
 import { listSlides, extractPages } from "./slides";
 
@@ -66,6 +67,12 @@ export const tools: Tool[] = [
     description: "Marks released in Moodle so far, per module.",
     inputSchema: { type: "object", properties: {} },
     run: (_a, d) => ({ marks: d.grades, note: "Unweighted. A First at UCL is 70%+; official classification is in Portico." }),
+  },
+  {
+    name: "student_profile",
+    description: "How to teach this student: their A-level background, what to explain from first principles, and the required style for notes, explanations and flashcards. Read this before teaching or writing notes.",
+    inputSchema: { type: "object", properties: {} },
+    run: () => ({ profile: STUDENT_PROFILE }),
   },
   {
     name: "revision",

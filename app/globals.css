@@ -79,3 +79,8 @@ code { font-size:13px; background:var(--bg); padding:1px 4px; border-radius:4px;
 .md-list { padding-left:20px; margin:6px 0; } .md-list li { margin:3px 0; } .md-list li.sub { margin-left:18px; list-style:circle; }
 .md-table { overflow-x:auto; margin:8px 0; } .md-table table { border-collapse:collapse; font-size:14px; min-width:100%; }
 .md-table th, .md-table td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; } .md-table th { background:var(--bg); }
+.md-code { position: relative; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 10px 0; }
+.md-code code { background: none; color: inherit; padding: 0; white-space: pre; }
+.md-lang { position: absolute; top: 4px; right: 8px; font-size: 10px; text-transform: uppercase; opacity: .6; }
+.md-note { margin: 10px 0; padding: 8px 12px; border-left: 4px solid #6366f1; background: rgba(99,102,241,.08); border-radius: 0 8px 8px 0; }
+.md-note > .md > :first-child { margin-top: 0; }

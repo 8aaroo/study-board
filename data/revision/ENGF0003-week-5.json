@@ -1,0 +1,218 @@
+{
+ "id": "ENGF0003-week-5",
+ "course": "ENGF0003",
+ "week": "Week 5",
+ "title": "Introduction to ODEs: separation of variables, partial fractions, integrating factors",
+ "summary": [
+  "An ODE is an equation for an unknown *function* of a single variable. Its order is the highest derivative in it.",
+  "First-order techniques covered: separation of variables (put initial conditions straight into the limits), partial fractions (for the logistic equation), and integrating factors for y′ + P(x)y = Q(x).",
+  "Four models are all conservation laws: bioreactor growth, logistic growth with carrying capacity, RC discharge, and lake pollution.",
+  "Two solution families: pure exponential growth or decay (X₀e^((b−d)t), (V/R)e^(−t/RC)), and solutions that approach a steady state (X → K, y → cᵢV).",
+  "The Q&A adds exact ODEs, order reduction and the SEDIS fake-news model (the 25/26 Project), solved for its steady state."
+ ],
+ "notes": "### Overview (all assessed)\nThe lecture covers:\n- ODEs in science and engineering\n- separation of variables\n- initial conditions and integration limits\n- integration by partial fractions\n- integrating factors\n\n### What is an ODE? (Q&A review)\n- **Differential vs algebraic equations:**\n  - An algebraic equation is solved for a *value*, e.g. x³ + x = 0 or ln x = 2 − 3x.\n  - A differential equation is solved for a *function*, e.g. dy/dx = y or d²x/dt² = −x.\n- **Ordinary** means the unknown depends on **one** independent variable, so there are no partial derivatives.\n  - Examples: dC/dt = −kC, and m x″ + c x′ + kx = 0.\n  - A **PDE**, such as ∂²u/∂x² + ∂²u/∂y² = 0, is covered in MMA2.\n- **Order** is the highest derivative: dC/dt = −kC is first order (this week); m x″ + c x′ + kx = 0 is second order (Week 8).\n- **Why they matter:** they are the foundation of engineering modelling and the source of many standard formulas, e.g.:\n  - Newton's law of cooling\n  - exponential decay\n  - capacitor charge and discharge\n  - first-order reactions\n  - motion\n  - population growth\n  - reactor design\n- **General vs unique solutions:**\n  - dy/dx = 2x has the general solution y = x² + C.\n  - The initial condition y(0) = 1 gives the unique solution y = x² + 1.\n- **Separable form:** dy/dx = f(x)g(y), so ∫dy/g(y) = ∫f(x)dx. Examples:\n  - dy/dx = x²/y² gives y³ = x³ + C, i.e. y = (x³ + y₀³)^(1/3) with y(0) = y₀.\n  - dx/dt = eᵗ/(x(1+x²)) gives x²/2 + x⁴/4 = eᵗ + C, with C = x₀²/2 + x₀⁴/4 − 1.\n- **Definite-integral form:** for ds/dt = v, ∫_{s₀}^{s(t)} ds = ∫₀ᵗ v dt gives s = vt + s₀. The initial condition goes into the limits.\n- **Order reduction:** for y″ + 2y′ = 0, let z = y′:\n  - z′ + 2z = 0 gives z = Ce^(−2t)\n  - integrating again gives y = C₁ + C₂e^(−2t)\n  - Two constants, so a second-order ODE needs two initial conditions.\n\n### 1. Bioreactor: exponential growth\n- **Model:** dX/dt = (b − d)X, where X is biomass, b the birth rate and d the death rate (per unit time).\n  - ⚠️ The slide prints \"dX/dt = b − dX\", but its working uses (b − d)X, which is the intended model.\n- **Separate and put the initial condition in the limits:**\n  - ∫_{X₀}^{X(t)} dX/X = ∫₀ᵗ(b − d)dt\n  - ln(X/X₀) = (b − d)t\n  - **X(t) = X₀e^((b−d)t)**\n- **Why it's unrealistic:**\n  - The birth and death rates are constant: they don't depend on population size or on the organisms' age.\n  - It ignores metabolic waste.\n  - It only models the *average* biomass, but organisms cluster.\n  - It ignores the limited size of the petri dish.\n\n### 2. Carrying capacity: the logistic equation\n- **Model:** dX/dt = rX(1 − X/K), where r = b − d is the growth constant and K the carrying capacity.\n- **(a) Equilibria:** dX/dt = 0 at X = 0 (trivial) and **X = K**.\n- **Sign analysis:**\n  - If X < K, dX/dt > 0, so X grows toward K.\n  - If X > K, dX/dt < 0, so X shrinks toward K.\n  - So K is a **stable equilibrium**: the largest population the environment can sustain.\n- **(b) Solve.** Separate to get ∫dX/(X(1 − X/K)) = ∫r dt.\n- **Partial fractions:** 1/(X(1 − X/K)) = A/X + B/(1 − X/K).\n  - Multiplying out: 1 = A(1 − X/K) + BX = A + X(B − A/K).\n  - So A = 1 and B = 1/K, giving 1/X + 1/(K − X).\n- **Integrate:**\n  - ln(X/X₀) − ln((K − X)/(K − X₀)) = rt\n  - so [X/(K−X)]·[(K−X₀)/X₀] = e^(rt)\n- **Rearrange:**\n  - X = (KX₀/(K−X₀))e^(rt) − X·(X₀/(K−X₀))e^(rt)\n  - X(t) = KX₀e^(rt)/(K − X₀ + X₀e^(rt))\n  - so **X(t) = K / (1 + (K/X₀ − 1)e^(−rt))**\n- **Check:** at t = 0, X = X₀; as t → ∞, X → K. The curve is S-shaped.\n\n### 3. RC circuit discharge\n- **Model:** R di/dt + i/C = 0, with initial current i(0⁺) = V/R (the capacitor starts charged to V).\n- **Separation:**\n  - di/i = −dt/(RC)\n  - ln(i/i₀) = −t/(RC)\n  - **i(t) = (V/R)e^(−t/RC)**\n- **Integrating factor:** write di/dt + i/(RC) = 0 and multiply by p(t).\n  - For the left side to equal d(pi)/dt, you need dp/dt = p/(RC), so **p = e^(t/RC)**.\n  - Then d/dt(e^(t/RC) i) = 0, so e^(t/RC)i = C₀ and i = C₀e^(−t/RC) = (V/R)e^(−t/RC).\n  - Same answer as separation.\n- **Decay:** lim(t→∞) of (V/R)e^(−t/RC) = 0.\n  - di/dt = −i/(RC) also shrinks as i shrinks, so the charge carriers \"move slower and slower\".\n  - RC is the **time constant**.\n\n### 4. Lake pollution: mixing problem with an integrating factor\n- A lake has volume V (m³), with inflow rᵢ and outflow rₒ (m³/h). The incoming pollutant concentration is cᵢ (kg/m³), and y (kg) is the mass of pollutant in the lake.\n- **Mass balance:** dy/dt = input − output.\n  - Input = rᵢcᵢ, in kg/h.\n  - Output = rₒ × (concentration in the lake) = rₒ·y/V.\n  - ⚠️ The slide writes c_L = rₒy/V. The concentration is c_L = y/V, and the *output rate* is rₒy/V.\n- **Constant volume** (rᵢ = rₒ): dy/dt + (rᵢ/V)y = rᵢcᵢ.\n- **Integrating factor** I = e^(rᵢt/V):\n  - d/dt(y e^(rᵢt/V)) = rᵢcᵢe^(rᵢt/V)\n  - y e^(rᵢt/V) = cᵢV e^(rᵢt/V) + A\n  - y = cᵢV + Ae^(−rᵢt/V)\n- **Initial condition** y(0) = 0 gives A = −cᵢV, so **y(t) = cᵢV(1 − e^(−rᵢt/V))**.\n- In the long run, y → cᵢV: the lake ends up with the same concentration as the incoming water.\n\n### 5. Summary: everything is a conservation law (biomass, mass, charge)\n- **Exponential growth or decay** (problems 1 and 3): the prefactor is the initial condition (X₀, V/R), and the sign of the exponent decides growth or decay.\n- **Approach to steady state** (problems 2 and 4): a decaying exponential vanishes as t → ∞.\n  - X → K for any non-zero start.\n  - y → cᵢV when the lake starts clean.\n- **General model:** d(quantity)/dt = input rate − output rate.\n- The RC equation seems to have no input term. That's because it was adapted from conservation of **charge**, dq/dt = i: dq/dt = V/R − q/(RC).\n\n### Q&A: exact ODEs\n- An ODE is **exact** if it can be written as d/dx[f(x)y] = g(x). Then f(x)y = ∫g dx, so y = (1/f)∫g dx.\n- **Expanded form:** f y′ + f′ y = g, which is the product rule. Example:\n  - x³y′ + 3x²y = x means (x³y)′ = x\n  - so y = (1/x³)(x²/2 + C) = 1/(2x) + C/x³\n- **Exercises:**\n  - (3x²y)′ = 5e^(2x) gives y = ((5/2)e^(2x) + C)/(3x²).\n  - ln x·y′ + y/x = 1 is (y ln x)′ = 1, so y = (x + C)/ln x.\n  - sin 2x·y′ + 2cos 2x·y = 2e^(2x) is (y sin 2x)′ = 2e^(2x), so y = (e^(2x) + C)/sin 2x.\n\n### Q&A: integrating factors (formula method)\n- Write the ODE as **y′ + P(x)y = Q(x)**. Then I(x) = **e^(∫P dx)** and (Iy)′ = IQ, so y = (1/I)[∫IQ dx + C].\n- **Example:** x³y′ + 4x²y = x isn't exact, but multiplying by x gives x⁴y′ + 4x³y = x², which is (x⁴y)′ = x². So y = 1/(3x) + C/x⁴.\n- **Exercises:**\n  - x²y′ + xy = 1 becomes y′ + y/x = 1/x². I = x, so (xy)′ = 1/x and **y = (ln|x| + C)/x**.\n  - y′ + 2y = 2eˣ: I = e^(2x), so (ye^(2x))′ = 2e^(3x) and **y = (2/3)eˣ + Ce^(−2x)**.\n  - 2x′ + x/3 = t becomes x′ + x/6 = t/2. I = e^(t/6), and integrating by parts gives **x = 3t − 18 + Ce^(−t/6)**.\n\n### Q&A project-style question: the SEDIS fake-news model (Project 25/26)\n- **Context:** over half of US adults get news from platforms like Facebook and X, and 88% of UK 16–24-year-olds get news from social media (Ofcom). Example of fake news: the AI-generated image of Pope Francis in a puffer jacket.\n- **States:** susceptible s, exposed e, doubter d and infected i, normalised so s + e + d + i = 1 (the number of people is conserved).\n- **Equations:**\n  - s′ = μ₁e + μ₂d + μ₃i − αs\n  - e′ = αs − (β₁ + β₂ + μ₁)e\n  - d′ = β₁e − (γ + μ₂)d\n  - i′ = β₂e + γd − μ₃i\n- **Rates (per unit time):**\n  - α: S→E\n  - β₁: E→D\n  - β₂: E→I\n  - μ₁: E→S\n  - μ₂: D→S\n  - μ₃: I→S\n  - γ: D→I\n- It works like the Week 1 lakes: a network of reservoirs with flows between them.\n- **Steady state:** set all derivatives to 0 and write everything in terms of e:\n  - s = ((β₁ + β₂ + μ₁)/α)e\n  - d = (β₁/(γ + μ₂))e\n  - i = ((γβ₁/(γ + μ₂) + β₂)/μ₃)e\n  - Check: these also satisfy the s′ = 0 equation.\n- **Conservation** fixes e = 1 / [ (μ₁+β₁+β₂)/α + 1 + β₁/(γ+μ₂) + (γβ₁/(γ+μ₂) + β₂)/μ₃ ].\n- **Interpretation:** a non-trivial steady state depends only on the rates. In a closed network with constant rates, fake news **keeps circulating and never dies out**.\n- Next: reading week, then Week 6, Matrices (determinant, inverse, linear systems, eigenvalues).",
+ "keyIdeas": [
+  "Separable: dy/dx = f(x)g(y), so ∫dy/g(y) = ∫f(x)dx.",
+  "Initial condition in the limits: ∫_{X₀}^{X(t)} dX/X = ∫₀ᵗ(b − d)dt.",
+  "Logistic equation dX/dt = rX(1 − X/K) gives X(t) = K / (1 + (K/X₀ − 1)e^(−rt)). X = K is a stable equilibrium.",
+  "Integrating factor I = e^(∫P dx) turns the left side into d/dx(Iy), so y = (1/I)(∫IQ dx + C).",
+  "Conservation law: d(quantity)/dt = input rate − output rate.",
+  "A unique solution needs as many initial conditions as the order of the ODE."
+ ],
+ "flashcards": [
+  {
+   "term": "ODE",
+   "definition": "An equation whose unknown is a function of one independent variable, involving its derivatives."
+  },
+  {
+   "term": "Order of an ODE",
+   "definition": "The highest derivative that appears in it."
+  },
+  {
+   "term": "Separable ODE",
+   "definition": "dy/dx = f(x)g(y), solved by ∫dy/g(y) = ∫f(x)dx."
+  },
+  {
+   "term": "Bioreactor solution",
+   "definition": "X(t) = X₀e^((b−d)t)."
+  },
+  {
+   "term": "Logistic equation",
+   "definition": "dX/dt = rX(1 − X/K); X(t) = K/(1 + (K/X₀ − 1)e^(−rt))."
+  },
+  {
+   "term": "Carrying capacity K",
+   "definition": "The stable equilibrium of the logistic model: X rises to K if below it and falls to K if above."
+  },
+  {
+   "term": "Partial fractions for 1/(X(1−X/K))",
+   "definition": "1/X + 1/(K − X)."
+  },
+  {
+   "term": "RC discharge current",
+   "definition": "i(t) = (V/R)e^(−t/RC); RC is the time constant."
+  },
+  {
+   "term": "Integrating factor",
+   "definition": "For y′ + Py = Q, I = e^(∫P dx), and (Iy)′ = IQ."
+  },
+  {
+   "term": "Lake pollutant mass",
+   "definition": "y(t) = cᵢV(1 − e^(−rᵢt/V)), tending to cᵢV."
+  },
+  {
+   "term": "Conservation law ODE",
+   "definition": "d(quantity)/dt = input rate − output rate."
+  },
+  {
+   "term": "Exact ODE",
+   "definition": "f y′ + f′ y = g, i.e. (f y)′ = g."
+  },
+  {
+   "term": "Initial conditions needed",
+   "definition": "As many as the order of the ODE."
+  },
+  {
+   "term": "Order reduction",
+   "definition": "For an ODE in y″ and y′ only, put z = y′ to get a first-order ODE."
+  },
+  {
+   "term": "SEDIS steady state",
+   "definition": "All states are proportional to e, which is fixed by s + e + d + i = 1; fake news never vanishes."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Solve dX/dt = rX(1 − X/K) with X(0) = X₀ and explain the long-term behaviour.",
+   "modelAnswer": "Separate, and use partial fractions 1/X + 1/(K−X): ln[X(K−X₀)/(X₀(K−X))] = rt, so X = K/(1 + (K/X₀ − 1)e^(−rt)). As t → ∞, e^(−rt) → 0 and X → K. K is stable because dX/dt > 0 below K and < 0 above it."
+  },
+  {
+   "question": "Solve the RC discharge equation by integrating factor and by separation.",
+   "modelAnswer": "Separation: di/i = −dt/RC, so i = i₀e^(−t/RC) = (V/R)e^(−t/RC). Integrating factor: p = e^(t/RC) makes (pi)′ = 0, so pi = C₀ and i = C₀e^(−t/RC), with C₀ = V/R. Both agree."
+  },
+  {
+   "question": "Set up and solve the lake pollution model for constant volume with y(0) = 0.",
+   "modelAnswer": "dy/dt = rᵢcᵢ − rᵢy/V. With I = e^(rᵢt/V): y = cᵢV + Ae^(−rᵢt/V). y(0) = 0 gives A = −cᵢV, so y = cᵢV(1 − e^(−rᵢt/V))."
+  },
+  {
+   "question": "Solve y′ + 2y = 2eˣ.",
+   "modelAnswer": "I = e^(2x), so (ye^(2x))′ = 2e^(3x) and ye^(2x) = (2/3)e^(3x) + C. So y = (2/3)eˣ + Ce^(−2x)."
+  },
+  {
+   "question": "List three reasons the simple bioreactor model dX/dt = (b−d)X is unrealistic.",
+   "modelAnswer": "Rates are constant regardless of population size and age; it ignores metabolic waste and the limited space and nutrients in the dish; it models only average biomass, while organisms cluster. So the growth is unbounded, which is impossible."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "What are the equilibria of dX/dt = rX(1 − X/K)?",
+   "options": [
+    "X = 0 and X = K",
+    "X = K only",
+    "X = r and X = K",
+    "None"
+   ],
+   "answer": 0,
+   "why": "Set rX(1 − X/K) = 0."
+  },
+  {
+   "question": "What is the integrating factor for y′ + (rᵢ/V)y = rᵢcᵢ?",
+   "options": [
+    "rᵢ/V",
+    "e^(rᵢcᵢt)",
+    "e^(−rᵢt/V)",
+    "e^(rᵢt/V)"
+   ],
+   "answer": 3,
+   "why": "I = e^(∫P dt) with P = rᵢ/V."
+  },
+  {
+   "question": "The current in a discharging RC circuit is:",
+   "options": [
+    "VRe^(−t/C)",
+    "V/R",
+    "(V/R)(1 − e^(−t/RC))",
+    "(V/R)e^(−t/RC)"
+   ],
+   "answer": 3,
+   "why": "It decays from V/R with time constant RC."
+  },
+  {
+   "question": "What is the order of m x″ + c x′ + kx = 0?",
+   "options": [
+    "Third",
+    "Second",
+    "First",
+    "Zero"
+   ],
+   "answer": 1,
+   "why": "The highest derivative is x″."
+  },
+  {
+   "question": "As t → ∞, how much pollutant is in the lake (starting clean)?",
+   "options": [
+    "cᵢV",
+    "Infinite",
+    "0",
+    "rᵢcᵢ"
+   ],
+   "answer": 0,
+   "why": "The exponential term vanishes."
+  },
+  {
+   "question": "What is the partial-fraction form of 1/(X(1 − X/K))?",
+   "options": [
+    "1/(K − X)",
+    "1/X + 1/(K − X)",
+    "1/X − 1/(K − X)",
+    "K/X"
+   ],
+   "answer": 1,
+   "why": "A = 1, B = 1/K."
+  },
+  {
+   "question": "How many initial conditions does a second-order ODE need for a unique solution?",
+   "options": [
+    "Three",
+    "None",
+    "Two",
+    "One"
+   ],
+   "answer": 2,
+   "why": "As many as its order."
+  },
+  {
+   "question": "What is the general solution of y″ + 2y′ = 0?",
+   "options": [
+    "y = C₁ + C₂e^(−2t)",
+    "y = C₁e^(−2t)",
+    "y = C₁t + C₂",
+    "y = Ce^(2t)"
+   ],
+   "answer": 0,
+   "why": "Reduce the order with z = y′."
+  }
+ ],
+ "sources": [
+  "Week 5 - Introduction to ODEs.pptx"
+ ],
+ "sourceFiles": [
+  {
+   "name": "Week 5 - Introduction to ODEs.pptx",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/11350283/mod_folder/content/2/Week%205%20-%20Introduction%20to%20ODEs.pptx?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "S_ENGF0003_QA_Week5.pptx",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/11350277/mod_folder/content/2/S_ENGF0003_QA_Week5.pptx?forcedownload=1"
+  },
+  {
+   "name": "Formula_Sheet_2526.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10158875/mod_resource/content/6/Formula_Sheet_2526.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-08",
+ "lecturer": "Dr Mat de Andrade"
+}

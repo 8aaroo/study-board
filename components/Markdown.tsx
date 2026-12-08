@@ -24,6 +24,20 @@ export default function Markdown({ text }: { text: string }) {
   while (i < lines.length) {
     const l = lines[i];
     if (!l.trim()) { i++; continue; }
+    const fence = l.match(/^```\s*(\w*)/);
+    if (fence) {
+      const code: string[] = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
+      i++;
+      blocks.push(<pre key={k++} className="md-code">{fence[1] && <span className="md-lang">{fence[1]}</span>}<code>{code.join("\n")}</code></pre>);
+      continue;
+    }
+    if (/^>\s?/.test(l)) {
+      const q: string[] = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { q.push(lines[i].replace(/^>\s?/, "")); i++; }
+      blocks.push(<blockquote key={k++} className="md-note"><Markdown text={q.join("\n")} /></blockquote>);
+      continue;
+    }
     const h = l.match(/^(#{1,4})\s+(.*)$/);
     if (h) { const lvl = Math.min(4, h[1].length + 1); const T = `h${lvl}` as "h2" | "h3" | "h4"; blocks.push(<T key={k++} className="md-h">{inline(h[2])}</T>); i++; continue; }
     if (/^\s*\|/.test(l)) {
@@ -48,7 +62,7 @@ export default function Markdown({ text }: { text: string }) {
       continue;
     }
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*\||\s*([-*]|\d+\.)\s)/.test(lines[i])) { para.push(lines[i]); i++; }
+    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*\||\s*([-*]|\d+\.)\s|```|>)/.test(lines[i])) { para.push(lines[i]); i++; }
     blocks.push(<p key={k++}>{inline(para.join(" "))}</p>);
   }
   return <div className="md">{blocks.map((b, j) => <Fragment key={j}>{b}</Fragment>)}</div>;

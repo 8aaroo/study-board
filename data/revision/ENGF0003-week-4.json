@@ -1,0 +1,214 @@
+{
+ "id": "ENGF0003-week-4",
+ "course": "ENGF0003",
+ "week": "Week 4",
+ "title": "Integrals in engineering: substitution, limits, trigonometric integrals, integrating both sides",
+ "summary": [
+  "Integration reverses differentiation. Each constant of integration has a physical meaning: initial velocity, initial displacement, or the initial number of atoms.",
+  "Arc length L = ∫√(1 + (dy/dx)²) dx comes from Pythagoras on tiny segments. When you substitute, change the limits as well.",
+  "Split piecewise functions at the break point and integrate each piece; improper integrals to ∞ use limits.",
+  "Trig identities make integrals tractable. For example, cos²ωt = ½(1 + cos 2ωt) gives the average AC power, V₀²/(2R).",
+  "Separable equations such as dN/N = −λdt are solved by integrating both sides: N = N₀e^(−λt), with half-life τ = ln2/λ."
+ ],
+ "notes": "### Overview (all assessed)\nThe lecture covers:\n- integrals in engineering\n- integrating polynomials\n- integration by substitution\n- breaking down limits of integration\n- trigonometric integrals\n- integrating both sides of an equation\n\n### 1. Kinematics\n- a = dv/dt and v = ds/dt. On a velocity–time graph, the area under the curve is the displacement Δs.\n- **(a) Velocity:** v(t) = ∫a dt = at + C for constant a. The constant is the velocity at t = 0, so **v(t) = at + v₀**.\n- **(b) Displacement:** s(t) = ∫(at + v₀)dt = ½at² + v₀t + C. The constant is the initial displacement, so **s(t) = ½at² + v₀t + s₀**.\n- These are the constant-acceleration (SUVAT) equations, derived rather than memorised.\n\n### 2. Arc length (line integrals)\n- Real paths are curved, not straight. For a small step Δx, Pythagoras gives:\n  - L² ≈ Δx² + Δy², so L ≈ √(1 + (Δy/Δx)²) Δx\n  - As Δx → 0, **L = ∫√(1 + (dy/dx)²) dx**\n- **Example:** y = x^(3/2) from x = 0 to 4. Since y′ = (3/2)x^(1/2):\n  - L = ∫₀⁴ √(1 + (9/4)x) dx\n- **Substitute** u = 1 + (9/4)x, so du = (9/4)dx and dx = (4/9)du.\n  - The **limits change** too: u(0) = 1 and u(4) = 10.\n- **Evaluate:**\n  - L = (4/9)∫₁¹⁰ u^(1/2) du = (4/9)(2/3)[u^(3/2)]₁¹⁰\n  - = (8/27)(10^(3/2) − 1) ≈ **9.07**\n- Alternatively, convert the result back to x and keep the original limits. Either way works; don't mix the two.\n\n### 3. Medication exposure (piecewise and improper integrals)\n- An infusion runs for time T. The concentration is:\n  - c(t ≤ T) = (DA/(Tα))(1 − e^(−αt))\n  - c(t > T) = (DA/(Tα))(e^(αT) − 1)e^(−αt)\n- The quantities are:\n  - t: time, in min\n  - D: dose, in mg\n  - A: inverse volume, in L⁻¹\n  - α: elimination rate, in min⁻¹ (related to the half-life)\n  - T: infusion time, in min\n- **(a) Continuity at t = T.** Both pieces give (DA/(Tα))(1 − e^(−αT)), because (e^(αT) − 1)e^(−αT) = 1 − e^(−αT).\n  - Example: T = 30, D = 100, A = 0.2, α = 0.05 gives c(T) = (20/1.5)(1 − e^(−1.5)) ≈ **10.4 mg/L**.\n- **(b) Exposure** is the area under the curve, AUC = ∫₀^∞ c(t)dt, in mg·min·L⁻¹. Split the integral at T:\n  - Left: (1/T)∫₀ᵀ(1 − e^(−αt))dt = (1/T)[T + e^(−αT)/α − 1/α]\n  - Right: (1/T)∫_T^∞(e^(αT) − 1)e^(−αt)dt = (1/T)[1/α − e^(−αT)/α], using the limit as t → ∞\n  - The bracketed terms sum to 1, so **AUC = DA/α**.\n- The exposure depends only on the dose, the volume and the elimination rate, not on how long the infusion lasts. With the numbers above, AUC = 20/0.05 = **400 mg·min/L**.\n\n### 4. Average power in an AC circuit (trig integral)\n- With v(t) = V₀cos(ωt) and p = v²/R: **p(t) = (V₀²/R)cos²(ωt)**. Squaring removes the negative values of v, so p is never negative.\n- **Average over one cycle**, T = 2π/ω: P_avg = (1/T)∫₀ᵀ p dt.\n- Use **cos²(ωt) = ½(1 + cos 2ωt)**:\n  - ∫₀ᵀcos²(ωt)dt = ½[t + sin(2ωt)/(2ω)]₀ᵀ = ½T + sin(2ωT)/(4ω)\n  - sin(2ωT) = sin 4π = 0, so the integral is ½T\n- Therefore **P_avg = V₀²/(2R)**. That's why the RMS voltage is V₀/√2.\n\n### 5. Carbon dating (integrating both sides)\n- Living things take in carbon-14. After death, it decays at a rate proportional to the amount left: **dN/N = −λdt**.\n- **(a) Integrate both sides.** Only one constant is needed: ln N = −λt + C. So N = e^(−λt+C) = Ke^(−λt), with K = e^C.\n- At t = 0, N = K, so K is the number of carbon-14 nuclei at death. This gives **N(t) = N₀e^(−λt)**.\n- **(b) Half-life.** N(τ) = N₀/2 gives 1 = 2e^(−λτ), so 0 = ln 2 − λτ and **λ = ln2/τ**.\n  - With τ = 5730 years: λ ≈ **1.21 × 10⁻⁴ per year**.\n\n### Q&A: integration by substitution techniques\n- **The pattern:** ∫f(g(x))g′(x)dx, e.g.:\n  - ∫(3x²+2x)e^(x³+x²)dx = **e^(x³+x²) + C**\n  - ∫2x cos(x²)dx = **sin(x²) + C**\n  - ∫cos x/(1+sin x)dx = **ln|1 + sin x| + C**\n  - In exam questions, the g′(x)dx is often rearranged or hidden. Practise spotting it.\n- **Hidden substitutions:** multiply by a clever form of 1.\n  - ∫√(1 − sin x)dx = ∫√(1 − sin x)·√(1+sin x)/√(1+sin x) dx = ∫√(1 − sin²x)/√(1+sin x) dx = ∫cos x/√(1 + sin x) dx\n  - Then u = 1 + sin x, du = cos x dx, giving **2√(1 + sin x) + C** (where cos x ≥ 0).\n- **Linear inner function:** ∫(ax+b)ⁿdx: put u = ax + b, so dx = du/a, giving (ax+b)ⁿ⁺¹/(a(n+1)) + c.\n  - Example: ∫(2x+3)¹⁰dx = (2x+3)¹¹/22 + c.\n- **Check the argument:** if dx multiplies the derivative of a function's argument, use u = that argument.\n  - ∫(3x²+2x)/(x³+x²)·ln(x³+x²)dx: with u = x³+x² it becomes ∫(ln u)/u du = ½[ln(x³+x²)]² + C.\n  - ∫(cos x + 1/x)/(sin x + ln x)dx: with u = sin x + ln x it becomes ln|sin x + ln x| + C.\n- **Trig products** (same argument):\n  - ∫sin x cos x dx: u = sin x gives ½sin²x + C.\n  - ∫sin x cos³x dx: u = cos x, −du = sin x dx, gives −¼cos⁴x + C.\n- **Odd powers:** take one factor out and use Pythagoras.\n  - sin⁵x = sin x(1 − cos²x)². With u = cos x: ∫sin⁵x dx = −cos x + (2/3)cos³x − (1/5)cos⁵x + C.\n  - cos⁷x = cos x(1 − sin²x)³. With u = sin x: sin x − sin³x + (3/5)sin⁵x − (1/7)sin⁷x + C.\n  - Rule: start with sine → use u = cos x; start with cosine → use u = sin x.\n- **Difference of squares**, a² − b² = (a+b)(a−b), tames roots in denominators:\n  - 1/(√(x−1) + √(x+1)) = (√(x−1) − √(x+1))/((x−1) − (x+1)) = −½(√(x−1) − √(x+1))\n  - So the integral is ⅓[(x+1)^(3/2) − (x−1)^(3/2)] + C.\n- **Waveform canonical form:** a sin x + b cos x = r cos(x − φ) = r cos x cos φ + r sin x sin φ.\n  - Matching terms: a = r sin φ and b = r cos φ, so **r = √(a² + b²)** and φ = sin⁻¹(a/r) = cos⁻¹(b/r).\n  - Then ∫1/(a sin x + b cos x)dx = (1/r)∫sec(x − φ)dx = (1/r)ln|sec(x−φ) + tan(x−φ)| + C.",
+ "keyIdeas": [
+  "Constant acceleration gives v = at + v₀ and s = ½at² + v₀t + s₀.",
+  "Substitution pattern: ∫f(g(x))g′(x)dx = ∫f(u)du with u = g(x).",
+  "Linear inner function: ∫(ax+b)ⁿdx = (ax+b)ⁿ⁺¹/(a(n+1)) + c.",
+  "Odd powers of sin or cos: peel one factor off, use sin² + cos² = 1, then substitute.",
+  "a sin x + b cos x = r cos(x − φ) with r = √(a² + b²), a = r sin φ and b = r cos φ.",
+  "Area under the concentration curve: AUC = ∫₀^∞ c dt = DA/α."
+ ],
+ "flashcards": [
+  {
+   "term": "Velocity from constant acceleration",
+   "definition": "v = ∫a dt = at + v₀; the constant is the initial velocity."
+  },
+  {
+   "term": "Displacement from velocity",
+   "definition": "s = ½at² + v₀t + s₀; the constant is the initial position."
+  },
+  {
+   "term": "Arc length",
+   "definition": "L = ∫√(1 + (dy/dx)²) dx, from Pythagoras on small segments."
+  },
+  {
+   "term": "Length of y = x^(3/2) from 0 to 4",
+   "definition": "(8/27)(10^(3/2) − 1) ≈ 9.07."
+  },
+  {
+   "term": "Changing limits in substitution",
+   "definition": "Convert the x-limits to u-limits, or convert back to x before evaluating."
+  },
+  {
+   "term": "AUC for the infusion model",
+   "definition": "∫₀^∞ c dt = DA/α, independent of the infusion time T."
+  },
+  {
+   "term": "cos² identity",
+   "definition": "cos²θ = ½(1 + cos 2θ)."
+  },
+  {
+   "term": "Average AC power in a resistor",
+   "definition": "P_avg = V₀²/(2R)."
+  },
+  {
+   "term": "Radioactive decay",
+   "definition": "dN/N = −λdt gives N = N₀e^(−λt)."
+  },
+  {
+   "term": "Half-life",
+   "definition": "τ = ln 2/λ; for C-14, λ = ln2/5730 ≈ 1.21×10⁻⁴ yr⁻¹."
+  },
+  {
+   "term": "Substitution pattern",
+   "definition": "∫f(g(x))g′(x)dx = ∫f(u)du, with u = g(x)."
+  },
+  {
+   "term": "∫(ax+b)ⁿdx",
+   "definition": "(ax+b)ⁿ⁺¹/(a(n+1)) + c."
+  },
+  {
+   "term": "Odd power of sine",
+   "definition": "Peel off one sin x, write the rest in cos x using sin² = 1 − cos², then u = cos x."
+  },
+  {
+   "term": "a sin x + b cos x",
+   "definition": "r cos(x − φ), with r = √(a²+b²), a = r sin φ, b = r cos φ."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Derive the constant-acceleration equations and interpret the constants.",
+   "modelAnswer": "v = ∫a dt = at + C, and at t = 0, C = v₀. s = ∫(at + v₀)dt = ½at² + v₀t + C′, and at t = 0, C′ = s₀ (the initial position)."
+  },
+  {
+   "question": "Find the length of y = x^(3/2) from x = 0 to 4.",
+   "modelAnswer": "L = ∫₀⁴√(1 + 9x/4)dx. With u = 1 + 9x/4 (limits 1 to 10), L = (4/9)(2/3)[u^(3/2)]₁¹⁰ = (8/27)(10√10 − 1) ≈ 9.07."
+  },
+  {
+   "question": "Show that the average power over one cycle is V₀²/(2R).",
+   "modelAnswer": "p = (V₀²/R)cos²ωt = (V₀²/2R)(1 + cos2ωt). Integrating over T = 2π/ω, the cosine term gives sin(4π)/(2ω) = 0, so the integral is V₀²T/(2R). Dividing by T gives V₀²/(2R)."
+  },
+  {
+   "question": "Find λ for carbon-14 (half-life 5730 years) and the fraction left after 10,000 years.",
+   "modelAnswer": "λ = ln2/5730 ≈ 1.21×10⁻⁴ yr⁻¹. N/N₀ = e^(−1.21) ≈ 0.30, so about 30% remains."
+  },
+  {
+   "question": "Why does the drug exposure AUC not depend on the infusion time T?",
+   "modelAnswer": "Splitting the integral at T, the T-dependent terms (e^(−αT)/α) cancel between the two pieces. The total area is DA/α: all the dose is eventually eliminated at rate α, however it was delivered."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "What is the constant of integration in v(t) = ∫a dt?",
+   "options": [
+    "The acceleration",
+    "The displacement",
+    "The initial velocity",
+    "Always zero"
+   ],
+   "answer": 2,
+   "why": "At t = 0, v = C."
+  },
+  {
+   "question": "In ∫₀⁴√(1 + 9x/4)dx with u = 1 + 9x/4, what are the new limits?",
+   "options": [
+    "0 to 4",
+    "0 to 10",
+    "1 to 4",
+    "1 to 10"
+   ],
+   "answer": 3,
+   "why": "u(0) = 1 and u(4) = 1 + 9 = 10."
+  },
+  {
+   "question": "What is the average power of v = V₀cos ωt across a resistor R?",
+   "options": [
+    "0",
+    "V₀/(2R)",
+    "V₀²/(2R)",
+    "V₀²/R"
+   ],
+   "answer": 2,
+   "why": "The average of cos² over a cycle is ½."
+  },
+  {
+   "question": "What is the half-life of N = N₀e^(−λt)?",
+   "options": [
+    "2/λ",
+    "ln 2/λ",
+    "1/λ",
+    "λ/ln 2"
+   ],
+   "answer": 1,
+   "why": "Solve e^(−λτ) = ½."
+  },
+  {
+   "question": "What is ∫2x cos(x²)dx?",
+   "options": [
+    "x² sin(x²) + C",
+    "cos(x²) + C",
+    "sin(x²) + C",
+    "−sin(x²) + C"
+   ],
+   "answer": 2,
+   "why": "Substitute u = x², du = 2x dx."
+  },
+  {
+   "question": "For ∫sin⁵x dx, the best substitution is:",
+   "options": [
+    "u = sin⁵x",
+    "u = cos x",
+    "u = sin x",
+    "u = tan x"
+   ],
+   "answer": 1,
+   "why": "Peel off one sin x and write sin⁴ in terms of cos."
+  },
+  {
+   "question": "What is the AUC for the infusion model?",
+   "options": [
+    "DAT",
+    "DA/α",
+    "D/α",
+    "DA/(Tα)"
+   ],
+   "answer": 1,
+   "why": "The T-dependent terms cancel."
+  },
+  {
+   "question": "3 sin x + 4 cos x = r cos(x − φ). What is r?",
+   "options": [
+    "7",
+    "5",
+    "1",
+    "12"
+   ],
+   "answer": 1,
+   "why": "r = √(9 + 16)."
+  }
+ ],
+ "sources": [
+  "Week 4 - Integrals.pptx"
+ ],
+ "sourceFiles": [
+  {
+   "name": "Week 4 - Integrals.pptx",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/11350283/mod_folder/content/2/Week%204%20-%20Integrals.pptx?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "S_ENGF0003_QA_Week4.pptx",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/11350277/mod_folder/content/2/S_ENGF0003_QA_Week4.pptx?forcedownload=1"
+  },
+  {
+   "name": "Formula_Sheet_2526.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10158875/mod_resource/content/6/Formula_Sheet_2526.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-08",
+ "lecturer": "Dr Mat de Andrade"
+}
