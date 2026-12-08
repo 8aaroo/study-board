@@ -157,10 +157,16 @@ export async function safeLoadBoard(): Promise<BoardData> {
     return await loadBoard();
   } catch (e) {
     const b = sampleBoard();
+    // Never mix sample coursework with real data: once anything real is set up, drop the samples.
+    if (process.env.MOODLE_TOKEN?.trim() || process.env.TIMETABLE_ICS_URL?.trim()) {
+      b.demo = false;
+      b.name = "Moodle not connected";
+      b.modules = []; b.deadlines = []; b.readings = []; b.grades = []; b.seminars = [];
+    }
     if (process.env.MOODLE_TOKEN?.trim()) {
       b.tokenProblem = true;
       b.errors = [
-        `Could not reach Moodle: ${e instanceof MoodleError || e instanceof Error ? e.message : String(e)}. Check MOODLE_TOKEN in Vercel is your current "Moodle mobile web service" key, then redeploy. Deadlines, readings and marks below are sample data.`,
+        `Could not reach Moodle: ${e instanceof MoodleError || e instanceof Error ? e.message : String(e)}. Check MOODLE_TOKEN in Vercel is your current "Moodle mobile web service" key, then redeploy. Deadlines, readings and marks will appear once it works.`,
       ];
     }
     if (process.env.TIMETABLE_ICS_URL?.trim()) {
