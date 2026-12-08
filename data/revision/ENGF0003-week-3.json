@@ -4,20 +4,20 @@
  "week": "Week 3",
  "title": "Derivatives in engineering: product, quotient and chain rules, partial derivatives, optimisation",
  "summary": [
-  "A derivative is a rate of change. Its units are (units of the output) ÷ (units of the input), e.g. dP/dh in Pa/m.",
-  "The product rule (uv)′ = u′v + uv′, the quotient rule and the chain rule dz/dω = (dz/du)(du/dω) handle the engineering formulas: damped vibration, ideal gases and RLC impedance.",
-  "A partial derivative treats every other variable as a constant: ∂P/∂V holds T fixed. The multivariable chain rule links ∂P/∂y = (∂P/∂V)(dV/dy).",
-  "Optimisation: set the derivative to zero, then classify with the second derivative (1D) or the discriminant D = f_xx f_yy − f_xy² (2D).",
-  "The Q&A adds implicit differentiation, derivatives of inverse trig functions, and least-squares linear regression as an optimisation problem."
+  "A derivative is a rate of change. Its units are (units of output) ÷ (units of input): dP/dh is in Pa/m.",
+  "The product, quotient and chain rules (A-level) are applied to real formulas: a damped motorcycle suspension, an ideal gas in a piston, and the impedance of an RLC circuit.",
+  "New: **partial derivatives** for functions of several variables. ∂P/∂V means \"change V, hold T fixed\". They link through the chain rule: ∂P/∂y = (∂P/∂V)(dV/dy).",
+  "Optimisation: set the derivative to zero, then classify. In 1D use f″. In 2D use the discriminant D = f_xx f_yy − f_xy².",
+  "The Q&A adds implicit differentiation, inverse trig derivatives, and least-squares linear regression as a 2-variable optimisation."
  ],
- "notes": "### Overview (all assessed)\nThe lecture covers:\n- derivatives in engineering\n- the product and quotient rules\n- the chain rule\n- partial derivatives\n- optimisation\n\nFormula-sheet rules you need:\n- Product rule: (uv)′ = u′v + uv′\n- Quotient rule: (u/v)′ = (u′v − uv′)/v²\n- Chain rule: dz/dx = (dz/du)(du/dx)\n- For a triple product f = uvw: f′ = u′vw + uv′w + uvw′\n\n### 1. Hydrostatic pressure in a dam\n- The pressure at depth h (measured down from the water surface) is **P(h) = P₀ + ρgh**, where:\n  - P₀ is atmospheric pressure, in Pa\n  - ρ is the density of water, in kg/m³\n  - g is gravitational acceleration, in m/s²\n- **Schematic:** the dam wall holds back water, with h = 0 at the surface and h increasing downward. Soil is on the other side.\n- P₀, ρ and g are **parameters (constants)**. P is the **dependent** variable (like y) and h is the **independent** variable (like x).\n- So **dP/dh = 0 + ρg = ρg**.\n- With ρ = 1000 kg/m³, g = 9.8 m/s² and P₀ = 101,325 Pa: dP/dh = **9800 Pa/m** at every depth, including h = 5 m.\n- The derivative is constant because P is linear in h. Its units are Pa/m: pressure rises about 9800 Pa for every metre of depth. That's why dams are thicker at the base.\n\n### 2. Shock absorbers (product rule plus chain rule)\n- The vertical displacement of a motorcycle's front suspension is:\n  - **y(t) = C₀ e^(−ζωt) cos(ω√(1−ζ²) t)**\n  - ζ is the damping ratio, ω the natural frequency and C₀ the amplitude.\n- **(a)** Let u = C₀e^(−ζωt) and v = cos(ω√(1−ζ²)t). ζ, ω and C₀ are constants, so:\n  - u′ = −C₀ζω e^(−ζωt)\n  - v′ = −ω√(1−ζ²) sin(ω√(1−ζ²)t), by the chain rule\n- Then:\n  - **dy/dt = −C₀ζω e^(−ζωt) cos(ω√(1−ζ²)t) − C₀ω√(1−ζ²) e^(−ζωt) sin(ω√(1−ζ²)t)**\n- **(b)** y(0) = 1 gives C₀e⁰cos 0 = C₀ = 1, so **C₀ = 1**. (The slide calls this C₁; it is the amplitude C₀.)\n- Physically, the exponential decays the motion and the cosine makes it oscillate. This is an **under-damped** system (ζ < 1).\n\n### 3. Ideal gas in a piston (partial derivatives)\n- **P(V, T) = nRT/V**, where:\n  - V is the volume, in m³\n  - T is the temperature, in K\n  - n is the amount of gas, in mol\n  - R is the gas constant, in J mol⁻¹ K⁻¹\n- **(a)** P depends on two variables. For each partial, hold the other one constant:\n  - ∂P/∂V (T constant) = nRT·(−1/V²) = **−nRT/V²**\n  - ∂P/∂T (V constant) = **nR/V**\n- **(b)** For a cylinder, V(y) = Ay, where A is the piston area. So P(y, T) = nRT/(Ay), and **∂P/∂y = −(nRT/A)(1/y²)**.\n- **(c) Chain-rule check:** ∂P/∂V = −nRT/(A²y²) and dV/dy = A, so (∂P/∂V)(dV/dy) = −nRT/(Ay²). ✓ This matches (b).\n- Interpretation: compressing the gas (smaller V) raises its pressure, and the effect is stronger at small volumes because of the 1/V² term.\n\n### 4. RLC electrical circuit (chain rule and optimisation)\n- **Impedance:** z(ω) = [R² + (ωL − 1/(ωC))²]^(1/2), where R, L, C > 0 and the frequency ω > 0.\n- **(a) Chain rule.** Let u = R² + (ωL − 1/(ωC))², so z = u^(1/2):\n  - du/dω = 2(ωL − 1/(ωC))(L + 1/(ω²C))\n  - dz/du = ½u^(−1/2)\n  - **dz/dω = (ωL − 1/(ωC))(L + 1/(ω²C)) / √(R² + (ωL − 1/(ωC))²)**\n- **(b) Critical point.** L + 1/(ω²C) is always positive, so it has no real roots. The only positive solution is:\n  - ωL − 1/(ωC) = 0, so ω² = 1/(LC) and **ω = 1/√(LC)**, the **resonant frequency**\n- **(c) Classify it.** Write z′ = u·v·w with:\n  - u = (ωL − 1/(ωC)), so u′ = L + 1/(ω²C)\n  - v = (L + 1/(ω²C)), so v′ = −2/(ω³C)\n  - w = (R² + (ωL − 1/(ωC))²)^(−1/2), whose derivative comes from the chain rule\n- Use (uvw)′ = u′vw + uv′w + uvw′. At resonance u = 0, so the last two terms vanish:\n  - z″ = (L + 1/(ω²C))²/R = (L + L)²/R = **4L²/R > 0**\n  - That makes it a **minimum**, where z = R.\n- ⚠️ The slide's final line is garbled. The working above, (2L)²/R = 4L²/R, is the correct evaluation.\n- Physically, at resonance the inductive and capacitive reactances cancel, so the circuit's impedance is just its resistance.\n\n### Q&A: implicit differentiation\n- Use this when y isn't given explicitly as y(x): differentiate both sides with respect to x, treating y as a function of x.\n- **Example:** y² + x² = 25 gives 2x + 2y y′ = 0, so **dy/dx = −x/y**.\n- **Exercise:** the second derivative is y″ = −(y − x y′)/y² = −(y + x²/y)/y² = −(x² + y²)/y³ = **−25/y³**.\n- **Inverse trig:** y = sin⁻¹x means sin y = x, with −π/2 ≤ y ≤ π/2.\n  - Differentiating: cos y · y′ = 1, so y′ = 1/cos y.\n  - cos y = √(1 − sin²y), so **d/dx sin⁻¹x = 1/√(1 − x²)**.\n  - Homework: prove the others the same way:\n    - d/dx cos⁻¹x = −1/√(1−x²)\n    - d/dx tan⁻¹x = 1/(1+x²)\n  - These are needed for complex numbers later.\n\n### Q&A: partial derivatives and 2D optimisation\n- **Visual meaning:** for f(x,y) = 4 − x² − 2y², f_x is the slope of the surface in the x-direction with y held fixed. On a table of values, such as the heat index I(T, H), a partial derivative is the rate of change along one row or column.\n- **Exercise 1:** f = sin⁻¹(y/x):\n  - f_x = −y/(x²√(1 − y²/x²))\n  - f_y = 1/(x√(1 − y²/x²))\n- **Exercise 2:** f = 9 − 2x + 4y − x² − 4y².\n  - f_x = −2 − 2x = 0 gives x = −1; f_y = 4 − 8y = 0 gives y = ½.\n  - f_xx = −2, f_yy = −8, f_xy = 0, so D = 16 > 0 with f_xx < 0.\n  - That's a **maximum** at (−1, ½), where f = 11.\n- **Classification (second-derivative test):**\n  - D = f_xx f_yy − (f_xy)²\n  - D > 0 and f_xx > 0: minimum\n  - D > 0 and f_xx < 0: maximum\n  - D < 0: saddle point\n  - D = 0: the test is inconclusive\n\n### Q&A exam-style question: linear regression as optimisation\n- **Setup:** fit y = ax + b to n measurements (xᵢ, yᵢ). The squared error is E(a, b) = Σ(yᵢ − axᵢ − b)².\n- **First derivatives:**\n  - E_a = −2Σxᵢ(yᵢ − axᵢ − b) = 0\n  - E_b = −2Σ(yᵢ − axᵢ − b) = 0\n- These give the **normal equations**:\n  - aΣxᵢ² + bΣxᵢ = Σxᵢyᵢ\n  - aΣxᵢ + nb = Σyᵢ\n- **Solution:**\n  - a = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²)\n  - b = (Σy − aΣx)/n\n- **Second derivatives:**\n  - E_aa = 2Σxᵢ², E_bb = 2n, E_ab = 2Σxᵢ\n  - D = 4[nΣxᵢ² − (Σxᵢ)²]\n- **Why it's always a minimum:** D ≥ 0 by the Cauchy–Schwarz inequality, and it is strictly positive unless all the xᵢ are equal. E_aa > 0 as well, so the stationary point is **always a minimum**.",
+ "notes": "> **Before you start: what this lecture builds on**\n> - 🟢 A-level Maths: differentiating polynomials, eˣ, ln x, sin and cos; product, quotient and chain rules; stationary points and the second-derivative test; implicit differentiation; rates of change with units.\n> - 🔵 A-level Further Maths: derivatives of inverse trig functions (sin⁻¹, cos⁻¹, tan⁻¹); hyperbolic functions; second-order ODEs with damping (if you studied them).\n> - 🟠 New at university (taught here): **partial derivatives**; the **multivariable chain rule**; **optimising functions of two variables** (the discriminant test); least squares as optimisation; impedance as a physical idea.\n\n### The big picture\nEngineers rarely care about a quantity on its own; they care how it **changes**:\n- how fast water pressure grows with depth (dam design)\n- how quickly a suspension settles (comfort and safety)\n- which frequency makes a circuit or a structure respond most (resonance)\n\nReal quantities also depend on **several** variables. Pressure depends on volume *and* temperature; a building's heat loss depends on wall area, U-value *and* temperature difference. Partial derivatives tell you the effect of changing one thing at a time. That's the basis of sensitivity analysis and optimisation in design.\n\n### Rules you need (formula sheet)\n- **Product:** (uv)′ = u′v + uv′\n- **Quotient:** (u/v)′ = (u′v − uv′)/v²\n- **Chain:** dz/dx = (dz/du)(du/dx)\n- **Triple product:** (uvw)′ = u′vw + uv′w + uvw′. Apply the product rule twice: (u·(vw))′ = u′vw + u(vw)′.\n\n### 1. Hydrostatic pressure in a dam\n- **Model:** P(h) = P₀ + ρgh, with h the depth measured *down* from the surface.\n  - P₀ is atmospheric pressure, in Pa\n  - ρ is the density of water, in kg/m³\n  - g is gravitational acceleration, in m/s²\n- **Sketch:** dam wall, water on one side, h = 0 at the surface and increasing downwards; soil behind the wall.\n- **Spot the roles first:**\n  - P₀, ρ and g are **parameters**: fixed numbers for this problem.\n  - P is the **dependent** variable (like y) and h the **independent** variable (like x).\n  - So the function is just \"constant + constant × h\", a straight line.\n- **Differentiate:** dP/dh = 0 + ρg = **ρg**.\n- **Numbers:** ρ = 1000 kg/m³ and g = 9.8 m/s² give dP/dh = **9800 Pa/m** at *every* depth, including h = 5 m. Units: Pa ÷ m.\n- **Physical meaning:** each extra metre of water adds 9.8 kPa. 10 m adds about 98 kPa, roughly one more atmosphere.\n  - That's why dams are **thicker at the base**: the load on the wall grows linearly with depth.\n  - The resultant water force on a wall of height H acts at **H/3 above the base**, the centroid of the triangular pressure distribution (you'll use this in structures).\n\n> **Why the derivative is constant:** P is linear in h, and the gradient of a straight line is the same everywhere. A non-constant density (salty, layered water) would make dP/dh vary with depth.\n\n### 2. Shock absorbers: a damped oscillation\n- **Model:** the front suspension displacement is y(t) = C₀e^(−ζωt)cos(ω√(1−ζ²)t), where:\n  - ζ (zeta) is the **damping ratio**, dimensionless\n  - ω is the **natural frequency**, in rad/s\n  - C₀ is the initial amplitude\n- 🟠 **Reading the formula:**\n  - **e^(−ζωt)** is a decaying \"envelope\": the oscillation shrinks over time.\n  - **cos(ω√(1−ζ²)t)** is the oscillation itself, at the *damped* frequency ω_d = ω√(1−ζ²), slightly lower than ω.\n  - It only oscillates if **ζ < 1** (under-damped). ζ = 1 is critical damping, which returns fastest without overshooting; that's what car suspension aims for. ζ > 1 is sluggish.\n- **(a) Differentiate.** This is a product, so use the product rule.\n  - u = C₀e^(−ζωt), so u′ = −ζωC₀e^(−ζωt) by the chain rule (the derivative of e^(kt) is ke^(kt) with k = −ζω).\n  - v = cos(ω_d t), so v′ = −ω_d sin(ω_d t) by the chain rule.\n  - **dy/dt = u′v + uv′ = −C₀e^(−ζωt)[ζω cos(ω_d t) + ω_d sin(ω_d t)]**\n  - This is the **velocity** of the suspension.\n- **(b) Initial condition:** y(0) = C₀e⁰cos 0 = C₀, so y(0) = 1 gives **C₀ = 1**. (The slide asks for \"C₁\", which is a typo for C₀.)\n\n### 3. Ideal gas in a piston: partial derivatives from first principles\n- **Model:** P(V, T) = nRT/V. Pressure depends on **two** variables, volume V and temperature T; n and R are constants.\n- 🟠 **What a partial derivative is:**\n  - For a function of one variable, the derivative is the slope of a curve.\n  - For P(V, T), picture a **surface**: V and T on the floor, P as height.\n  - At any point you could walk in the V-direction or the T-direction, and the slope differs. The partial derivative **∂P/∂V** is the slope when you walk in the V-direction **with T held constant**.\n  - Formally: ∂P/∂V = lim(ΔV→0) [P(V+ΔV, T) − P(V, T)]/ΔV.\n  - The curly ∂ (\"partial\") warns you that other variables exist and are being held fixed.\n  - **In practice:** treat every other variable as a constant and differentiate as usual.\n- **(a)**\n  - ∂P/∂V: treat nRT as a constant, P = (nRT)·V⁻¹, so **∂P/∂V = −nRT/V²**\n  - ∂P/∂T: treat n, R and V as constants, P = (nR/V)·T, so **∂P/∂T = nR/V**\n- **Meaning:**\n  - ∂P/∂V < 0: squeeze the gas (smaller V) at fixed temperature and the pressure rises. The 1/V² means the effect is much stronger at small volumes.\n  - ∂P/∂T > 0: heat it at fixed volume and the pressure rises linearly.\n- **(b)** A cylinder of cross-section A filled to height y has V = Ay, so P(y, T) = nRT/(Ay) and **∂P/∂y = −nRT/(Ay²)**.\n- **(c) Chain rule check:** ∂P/∂y = (∂P/∂V)(dV/dy) = [−nRT/(A²y²)] × A = −nRT/(Ay²) ✓.\n  - (∂P/∂V was written using V = Ay.) The multivariable chain rule works just like the A-level one, as long as you keep track of what's held fixed.\n\n### 4. RLC circuit: chain rule and optimisation\n- 🟠 **Impedance** (taught from scratch): in an AC circuit, a resistor R, an inductor L and a capacitor C all oppose the current. Resistance does so regardless of frequency.\n  - An inductor's opposition (reactance) **grows** with frequency: ωL.\n  - A capacitor's **shrinks**: 1/(ωC).\n  - They act in opposite senses, so they partly cancel.\n  - The total opposition (impedance magnitude) is **z(ω) = √(R² + (ωL − 1/(ωC))²)**: Pythagoras on \"resistance\" and \"net reactance\".\n- **(a) Chain rule.**\n  - Let u = R² + (ωL − 1/(ωC))², so z = u^(1/2).\n  - du/dω = 2(ωL − 1/(ωC)) × d/dω(ωL − (1/C)ω⁻¹) = 2(ωL − 1/(ωC))(L + 1/(ω²C)). The inner chain rule applies here.\n  - dz/du = ½u^(−1/2).\n  - **dz/dω = (ωL − 1/(ωC))(L + 1/(ω²C)) / √(R² + (ωL − 1/(ωC))²)**\n- **(b) Critical points.** A fraction is zero only if its numerator is.\n  - L + 1/(ω²C) is a sum of positive terms, so it is never zero.\n  - That leaves ωL − 1/(ωC) = 0, so ω²LC = 1 and **ω = 1/√(LC)**, the **resonant frequency**.\n- **(c) Classify it.** Write z′ = u·v·w with u = (ωL − 1/(ωC)), v = (L + 1/(ω²C)) and w = (R² + u²)^(−1/2). Then z″ = u′vw + uv′w + uvw′.\n  - At resonance u = 0, so the last two terms vanish: z″ = u′vw.\n  - u′ = L + 1/(ω²C) = L + LC/C = 2L\n  - v = 2L\n  - w = 1/R\n  - So **z″ = (2L)(2L)/R = 4L²/R > 0**: a **minimum**, where z = √(R² + 0) = **R**.\n  - ⚠️ The slide's last line is garbled; the evaluation above is the correct one.\n- **Meaning:** at resonance the inductor and capacitor cancel exactly. The circuit then lets through the most current, which is how a radio tunes to one station.\n- The same mathematics describes structural resonance. The Millennium Bridge wobble (BARC0006) happened because footfall was close to a natural frequency.\n\n### Q&A: implicit differentiation (A-level revision, extended)\n- **When to use it:** y isn't given explicitly as y = f(x). Differentiate **both sides** with respect to x, treating y as a function of x: d/dx(y²) = 2y·y′ by the chain rule.\n- **Example:** y² + x² = 25 (a circle) gives 2x + 2y y′ = 0, so **y′ = −x/y**.\n  - Check geometrically: the radius has gradient y/x, and the tangent is perpendicular to it, gradient −x/y ✓.\n- **Second derivative:** differentiate y′ = −x/y with the quotient rule.\n  - y″ = −(y·1 − x·y′)/y² = −(y + x²/y)/y² = −(y² + x²)/y³ = **−25/y³**\n- 🔵 **Inverse trig:** for y = sin⁻¹x, sin y = x with −π/2 ≤ y ≤ π/2.\n  - Differentiate implicitly: cos y·y′ = 1, so y′ = 1/cos y.\n  - cos y = +√(1 − sin²y) (positive on that interval) = √(1 − x²), so **d/dx sin⁻¹x = 1/√(1 − x²)**.\n  - **Homework:** prove d/dx cos⁻¹x = −1/√(1−x²) and d/dx tan⁻¹x = 1/(1+x²) the same way. They're needed for complex numbers (Week 7).\n\n### Q&A: partial derivatives and 2D optimisation 🟠\n- **Visual:** for f(x, y) = 4 − x² − 2y² (a dome), f_x = −2x is the slope in the x-direction. On a **table** of values, such as the heat index I(T, H), a partial derivative is a difference along one row or column divided by the step.\n- **Exercise 1:** f = sin⁻¹(y/x). Use the chain rule with u = y/x.\n  - f_x = (1/√(1 − y²/x²))·(−y/x²)\n  - f_y = (1/√(1 − y²/x²))·(1/x)\n- **Stationary points in 2D:** both partial derivatives are zero (the surface is flat in every direction).\n- **Classifying them:** you need the second partials f_xx, f_yy and the **mixed** partial f_xy. Form **D = f_xx f_yy − (f_xy)²**:\n  - D > 0 and f_xx > 0: **minimum** (a bowl)\n  - D > 0 and f_xx < 0: **maximum** (a dome)\n  - D < 0: **saddle point** (up one way, down another, like a Pringle)\n  - D = 0: the test is inconclusive\n\n> **Why D works:** near a stationary point, f ≈ f₀ + ½(f_xx h² + 2f_xy hk + f_yy k²) for small steps h and k (a 2D Taylor expansion). The bracket is a quadratic form. If D > 0 it keeps the same sign as f_xx in every direction (bowl or dome). If D < 0 it is positive in some directions and negative in others (saddle). It's the 2D version of \"the sign of f″\".\n\n- **Exercise 2:** f = 9 − 2x + 4y − x² − 4y².\n  - f_x = −2 − 2x = 0 gives x = −1; f_y = 4 − 8y = 0 gives y = ½.\n  - f_xx = −2, f_yy = −8, f_xy = 0, so D = (−2)(−8) − 0 = 16 > 0 with f_xx < 0.\n  - That's a **maximum** at (−1, ½): f = 9 + 2 + 2 − 1 − 1 = **11**.\n\n### Q&A exam-style question: linear regression as optimisation\n- **Setup:** fit a line ŷ = ax + b through n measured points (xᵢ, yᵢ). The **squared error** is E(a, b) = Σ(yᵢ − axᵢ − b)², a function of the **two unknowns** a and b. The best line minimises E.\n- **Step 1: partial derivatives.** Use the chain rule on each squared term.\n  - E_a = Σ2(yᵢ − axᵢ − b)(−xᵢ) = −2Σxᵢ(yᵢ − axᵢ − b)\n  - E_b = −2Σ(yᵢ − axᵢ − b)\n- **Step 2: set both to zero and rearrange** into the **normal equations**:\n  - aΣxᵢ² + bΣxᵢ = Σxᵢyᵢ\n  - aΣxᵢ + nb = Σyᵢ\n- **Step 3: solve** (two linear equations):\n  - **a = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²)**\n  - **b = (Σy − aΣx)/n**, i.e. the line passes through (x̄, ȳ)\n- **Step 4: classify.**\n  - E_aa = 2Σxᵢ², E_bb = 2n, E_ab = 2Σxᵢ\n  - D = 4[nΣxᵢ² − (Σxᵢ)²]\n  - By the Cauchy–Schwarz inequality (equivalently, n² × the variance of x ≥ 0), D ≥ 0, and D > 0 unless all xᵢ are equal.\n  - E_aa > 0, so the stationary point is **always a minimum**: least squares always has one best line.\n- 🟢 This is where the regression line from A-level statistics comes from.\n\n### ⚠️ Common mistakes and misconceptions\n- Differentiating a **parameter** as if it were a variable, e.g. treating ρ as changing with h.\n- Forgetting the **inner derivative** in the chain rule, e.g. d/dt cos(ω_d t) = −ω_d sin(ω_d t), not −sin(ω_d t).\n- **\"∂ and d are the same.\"** ∂ means other variables exist and are held fixed. Mixing them up hides what's held constant.\n- In 2D optimisation, checking only f_xx and forgetting the **mixed term f_xy** in D.\n- **D = 0 does not mean a saddle.** The test is inconclusive.\n- **Sign errors with ζ:** the exponent is −ζωt. Damping makes the motion *decay*.\n\n### Assumptions and limitations\n- Hydrostatics: water is at rest, of constant density, with g constant.\n- Ideal gas: no intermolecular forces; it fails at high pressure and low temperature.\n- Suspension: linear spring and linear (viscous) damper. Real dampers are nonlinear.\n- RLC: ideal components (no resistance in the wires or the inductor).\n- Least squares: errors only in y, and every point equally reliable. One outlier can pull the line a lot.\n\n### Connections\n- **BARC0006 Structures:** hydrostatic load on retaining walls and basements; resonance of floors and footbridges.\n- **BARC0001 Building Physics:** the heat loss Q = UAΔT has partial derivatives ∂Q/∂U = AΔT and so on, which show which design change matters most (sensitivity analysis).\n- **Week 8 (second-order ODEs):** the suspension formula is the solution of m y″ + c y′ + k y = 0.\n- **Computational design:** optimisation in Grasshopper (the Galapagos and Octopus solvers) searches for minima of an objective, like E(a, b), when there's no formula for the derivatives.\n\n### Try it in MATLAB / Python\n```matlab\nx = [1 2 3 4 5]; y = [2.1 3.9 6.2 7.8 10.1];   % measured data\np = polyfit(x, y, 1)      % least-squares line: p(1) = slope a, p(2) = intercept b\nn = numel(x);\na = (n*sum(x.*y) - sum(x)*sum(y)) / (n*sum(x.^2) - sum(x)^2)   % same slope by formula\nb = (sum(y) - a*sum(x)) / n\n```\n- `polyfit(x, y, 1)` fits a degree-1 polynomial (a line) by least squares.\n- `.*` and `.^` are **element-by-element** operations. Plain `*` would attempt matrix multiplication and fail for two row vectors. This is the most common MATLAB beginner error.\n- `numel` counts the elements, and `sum` adds them up.\n- Python: `numpy.polyfit(x, y, 1)` does the same.",
  "keyIdeas": [
-  "Constants (parameters) differentiate to zero; the dependent variable is like y and the independent variable like x.",
-  "Hydrostatic pressure P = P₀ + ρgh gives dP/dh = ρg ≈ 9800 Pa/m: pressure rises by about 9.8 kPa per metre of water depth.",
-  "A damped oscillation y = C₀e^(−ζωt)cos(ω√(1−ζ²)t) needs the product rule plus the chain rule.",
-  "Ideal gas: ∂P/∂V = −nRT/V² and ∂P/∂T = nR/V.",
-  "RLC impedance z = √(R² + (ωL − 1/(ωC))²) is smallest (z = R) at resonance, ω = 1/√(LC).",
-  "Second-derivative test: f″ > 0 is a minimum, f″ < 0 a maximum. In 2D, D > 0 with f_xx > 0 is a minimum, D > 0 with f_xx < 0 a maximum, and D < 0 a saddle."
+  "Constants (parameters) differentiate to zero. Identify which symbol is the variable before differentiating.",
+  "Hydrostatic pressure P = P₀ + ρgh gives dP/dh = ρg ≈ 9800 Pa/m: about +1 atmosphere for every 10 m of water.",
+  "Under-damped vibration: y = C₀e^(−ζωt)cos(ω√(1−ζ²)t) is a decaying envelope × oscillation.",
+  "A partial derivative is the slope of a surface along one axis direction.",
+  "An RLC circuit's impedance is smallest at resonance, ω = 1/√(LC), where it equals R.",
+  "2D test: D > 0 & f_xx > 0 → min; D > 0 & f_xx < 0 → max; D < 0 → saddle; D = 0 → inconclusive."
  ],
  "flashcards": [
   {
@@ -30,47 +30,67 @@
   },
   {
    "term": "Chain rule",
-   "definition": "dz/dx = (dz/du)·(du/dx)."
+   "definition": "dz/dx = (dz/du)(du/dx); don't forget the inner derivative."
   },
   {
    "term": "Triple product rule",
-   "definition": "(uvw)′ = u′vw + uv′w + uvw′."
+   "definition": "(uvw)′ = u′vw + uv′w + uvw′ (the product rule applied twice)."
   },
   {
    "term": "Hydrostatic pressure gradient",
-   "definition": "dP/dh = ρg ≈ 1000 × 9.8 = 9800 Pa/m."
+   "definition": "dP/dh = ρg ≈ 9800 Pa/m; about one atmosphere per 10 m of water."
+  },
+  {
+   "term": "Why dams are thicker at the base",
+   "definition": "Water pressure grows linearly with depth, so the load is largest at the bottom."
   },
   {
    "term": "Units of a derivative",
-   "definition": "Units of the output ÷ units of the input (e.g. Pa/m)."
+   "definition": "Units of output ÷ units of input."
+  },
+  {
+   "term": "Damping ratio ζ",
+   "definition": "ζ < 1 under-damped (oscillates), ζ = 1 critical (fastest with no overshoot), ζ > 1 over-damped."
+  },
+  {
+   "term": "Damped frequency",
+   "definition": "ω_d = ω√(1 − ζ²), slightly below the natural frequency."
   },
   {
    "term": "Partial derivative ∂f/∂x",
-   "definition": "Differentiate with respect to x while holding all other variables constant."
+   "definition": "The slope of the surface in the x-direction with all other variables held fixed."
   },
   {
    "term": "Ideal gas partials",
    "definition": "∂P/∂V = −nRT/V²; ∂P/∂T = nR/V."
   },
   {
-   "term": "Resonant frequency of an RLC circuit",
-   "definition": "ω = 1/√(LC), where impedance is a minimum (z = R)."
+   "term": "Multivariable chain rule (one path)",
+   "definition": "∂P/∂y = (∂P/∂V)(dV/dy)."
   },
   {
-   "term": "Second-derivative test (1D)",
-   "definition": "f′ = 0 and f″ > 0 is a minimum; f″ < 0 is a maximum."
+   "term": "Impedance of series RLC",
+   "definition": "z = √(R² + (ωL − 1/(ωC))²)."
   },
   {
-   "term": "Discriminant (2D)",
-   "definition": "D = f_xx f_yy − f_xy². D > 0 with f_xx > 0 is a min, D > 0 with f_xx < 0 a max, D < 0 a saddle."
+   "term": "Resonant frequency",
+   "definition": "ω = 1/√(LC); impedance is minimal there and equals R."
   },
   {
-   "term": "Implicit differentiation of x² + y² = 25",
-   "definition": "dy/dx = −x/y; d²y/dx² = −25/y³."
+   "term": "2D discriminant",
+   "definition": "D = f_xx f_yy − f_xy²."
+  },
+  {
+   "term": "Classifying 2D stationary points",
+   "definition": "D > 0 with f_xx > 0 is a min; D > 0 with f_xx < 0 a max; D < 0 a saddle; D = 0 inconclusive."
+  },
+  {
+   "term": "Why the discriminant works",
+   "definition": "Near the point, f ≈ f₀ + ½(f_xx h² + 2f_xy hk + f_yy k²); D decides whether this quadratic keeps one sign."
   },
   {
    "term": "d/dx sin⁻¹x",
-   "definition": "1/√(1 − x²)."
+   "definition": "1/√(1 − x²), from sin y = x and implicit differentiation."
   },
   {
    "term": "d/dx tan⁻¹x",
@@ -79,28 +99,40 @@
   {
    "term": "Least-squares normal equations",
    "definition": "aΣx² + bΣx = Σxy and aΣx + nb = Σy."
+  },
+  {
+   "term": "MATLAB .* vs *",
+   "definition": ".* multiplies element by element; * is matrix multiplication."
   }
  ],
  "seminarQuestions": [
   {
-   "question": "Differentiate y(t) = C₀e^(−ζωt)cos(ω√(1−ζ²)t) and find C₀ if y(0) = 1.",
-   "modelAnswer": "Use the product rule with u = C₀e^(−ζωt), u′ = −ζωu, and v = cos(ω√(1−ζ²)t), v′ = −ω√(1−ζ²)sin(...). So dy/dt = −C₀e^(−ζωt)[ζω cos(...) + ω√(1−ζ²) sin(...)]. y(0) = C₀ = 1."
+   "question": "Differentiate y(t) = C₀e^(−ζωt)cos(ω√(1−ζ²)t), find C₀ if y(0) = 1, and explain the physical meaning of each factor.",
+   "modelAnswer": "Product rule: u = C₀e^(−ζωt) with u′ = −ζωu, and v = cos(ω_d t) with v′ = −ω_d sin(ω_d t). dy/dt = −C₀e^(−ζωt)[ζω cos ω_d t + ω_d sin ω_d t]. y(0) = C₀ = 1. The exponential is the decaying envelope set by the damping; the cosine is the oscillation at the damped frequency ω_d = ω√(1−ζ²)."
   },
   {
-   "question": "Show that the impedance of an RLC circuit is minimised at ω = 1/√(LC).",
-   "modelAnswer": "dz/dω = (ωL − 1/(ωC))(L + 1/(ω²C))/z. The second bracket is always positive, so dz/dω = 0 only where ωL = 1/(ωC), i.e. ω² = 1/(LC). There, z″ = (2L)²/R = 4L²/R > 0, a minimum with z = R."
+   "question": "Show that the impedance of a series RLC circuit is minimised at ω = 1/√(LC), and find the minimum.",
+   "modelAnswer": "dz/dω = (ωL − 1/(ωC))(L + 1/(ω²C))/z. The second bracket is always positive, so dz/dω = 0 only when ωL = 1/(ωC), i.e. ω = 1/√(LC). There, z″ = (2L)²/R = 4L²/R > 0, so it is a minimum with z = R."
+  },
+  {
+   "question": "Explain what ∂P/∂V means for P = nRT/V and interpret its sign.",
+   "modelAnswer": "It is the rate of change of pressure with volume at constant temperature: −nRT/V². It is negative because compressing the gas raises the pressure, and the 1/V² shows the effect is stronger at small volumes."
   },
   {
    "question": "Find and classify the stationary point of f = 9 − 2x + 4y − x² − 4y².",
-   "modelAnswer": "f_x = −2 − 2x = 0 gives x = −1; f_y = 4 − 8y = 0 gives y = ½. D = (−2)(−8) − 0 = 16 > 0 and f_xx < 0, so it's a maximum, f(−1, ½) = 11."
+   "modelAnswer": "f_x = −2 − 2x = 0 gives x = −1; f_y = 4 − 8y = 0 gives y = ½. f_xx = −2, f_yy = −8, f_xy = 0, so D = 16 > 0 with f_xx < 0: a maximum at (−1, ½), f = 11."
   },
   {
-   "question": "Why is the least-squares stationary point always a minimum?",
-   "modelAnswer": "E_aa = 2Σx² > 0 and D = 4[nΣx² − (Σx)²] > 0 (Cauchy–Schwarz, strictly positive unless all x are equal), so the test gives a minimum."
+   "question": "Derive the least-squares normal equations and show the solution is a minimum.",
+   "modelAnswer": "E = Σ(yᵢ − axᵢ − b)². E_a = −2Σxᵢ(yᵢ − axᵢ − b) = 0 and E_b = −2Σ(yᵢ − axᵢ − b) = 0 give aΣx² + bΣx = Σxy and aΣx + nb = Σy. E_aa = 2Σx² > 0 and D = 4[nΣx² − (Σx)²] > 0 unless all xᵢ are equal, so it's a minimum."
   },
   {
-   "question": "Verify ∂P/∂y = (∂P/∂V)(dV/dy) for P = nRT/V with V = Ay.",
-   "modelAnswer": "Directly, P = nRT/(Ay) gives ∂P/∂y = −nRT/(Ay²). Via the chain rule, ∂P/∂V = −nRT/(A²y²) and dV/dy = A, so the product is −nRT/(Ay²). ✓"
+   "question": "For x² + y² = 25, find dy/dx and d²y/dx², and check dy/dx geometrically.",
+   "modelAnswer": "2x + 2yy′ = 0 gives y′ = −x/y. y″ = −(y − xy′)/y² = −(x²+y²)/y³ = −25/y³. The radius has gradient y/x and the tangent is perpendicular to it, so its gradient is −x/y ✓."
+  },
+  {
+   "question": "Calculate dP/dh in a reservoir and explain why it doesn't depend on h.",
+   "modelAnswer": "P = P₀ + ρgh is linear in h, so dP/dh = ρg = 1000 × 9.8 = 9800 Pa/m everywhere. It would vary only if ρ or g varied with depth."
   }
  ],
  "quiz": [
@@ -113,7 +145,7 @@
     "9.8 Pa/m"
    ],
    "answer": 0,
-   "why": "P is linear in h, so the derivative is the constant ρg."
+   "why": "P is linear in h."
   },
   {
    "question": "What is ∂P/∂V for P = nRT/V?",
@@ -127,6 +159,17 @@
    "why": "Hold T constant and differentiate V⁻¹."
   },
   {
+   "question": "What does the ∂ symbol signal?",
+   "options": [
+    "Other variables exist and are held constant",
+    "An approximation",
+    "The function is discontinuous",
+    "A second derivative"
+   ],
+   "answer": 0,
+   "why": "That is the meaning of a partial derivative."
+  },
+  {
    "question": "At what frequency is the RLC impedance a minimum?",
    "options": [
     "ω = 1/√(LC)",
@@ -135,62 +178,73 @@
     "ω = R/L"
    ],
    "answer": 0,
-   "why": "That is where ωL = 1/(ωC)."
+   "why": "That is where the reactances cancel."
   },
   {
-   "question": "If D > 0 and f_xx < 0 at a stationary point, the point is a:",
+   "question": "At a stationary point, f_xx = 2, f_yy = 3 and f_xy = 4. The point is:",
    "options": [
-    "Maximum",
     "Inconclusive",
-    "Minimum",
-    "Saddle point"
+    "A saddle point",
+    "A minimum",
+    "A maximum"
+   ],
+   "answer": 1,
+   "why": "D = 6 − 16 = −10 < 0."
+  },
+  {
+   "question": "If D = 0 at a stationary point, then:",
+   "options": [
+    "The test is inconclusive",
+    "It is a saddle",
+    "It is a maximum",
+    "It is a minimum"
    ],
    "answer": 0,
-   "why": "Positive D with negative curvature means a maximum."
+   "why": "A higher-order analysis is needed."
   },
   {
    "question": "What is d/dx sin⁻¹(x)?",
    "options": [
     "cos⁻¹(x)",
     "1/√(1 − x²)",
-    "−1/√(1 − x²)",
-    "1/(1 + x²)"
+    "1/(1 + x²)",
+    "−1/√(1 − x²)"
    ],
    "answer": 1,
-   "why": "From cos y · y′ = 1."
+   "why": "From cos y·y′ = 1."
   },
   {
-   "question": "For x² + y² = 25, what is dy/dx?",
+   "question": "A suspension with ζ = 1 is:",
    "options": [
-    "−x/y",
-    "x/y",
-    "2x + 2y",
-    "−y/x"
-   ],
-   "answer": 0,
-   "why": "Differentiate implicitly: 2x + 2yy′ = 0."
-  },
-  {
-   "question": "What is the value of the RLC impedance at resonance?",
-   "options": [
-    "√(L/C)",
-    "R",
-    "L/C",
-    "0"
-   ],
-   "answer": 1,
-   "why": "The reactance term ωL − 1/(ωC) vanishes."
-  },
-  {
-   "question": "Where is the stationary point of f = 9 − 2x + 4y − x² − 4y²?",
-   "options": [
-    "(0, 0)",
-    "(−2, 4)",
-    "(1, −½)",
-    "(−1, ½)"
+    "Undamped",
+    "Unstable",
+    "Under-damped",
+    "Critically damped, returning fastest without oscillating"
    ],
    "answer": 3,
-   "why": "Solve f_x = 0 and f_y = 0."
+   "why": "ζ = 1 is the boundary between oscillating and not."
+  },
+  {
+   "question": "In MATLAB, what does x.*y do for two row vectors?",
+   "options": [
+    "Matrix multiplication",
+    "Gives an error",
+    "Dot product",
+    "Multiplies them element by element"
+   ],
+   "answer": 3,
+   "why": "The dot means element-wise."
+  },
+  {
+   "question": "The least-squares line always passes through:",
+   "options": [
+    "The origin",
+    "The largest data point",
+    "(x̄, ȳ)",
+    "The first data point"
+   ],
+   "answer": 2,
+   "why": "From b = ȳ − a x̄."
   }
  ],
  "sources": [
