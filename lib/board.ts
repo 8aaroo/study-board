@@ -11,6 +11,7 @@ export type Reading = { course: string; section: string; name: string; kind: str
 export type Grade = { course: string; grade: string; percent: number | null };
 export type BoardData = {
   demo: boolean;
+  tokenProblem?: boolean;
   name: string;
   generatedAt: string;
   studyDays: string[];
@@ -54,7 +55,7 @@ function percent(grade: string): number | null {
 }
 
 export async function loadBoard(): Promise<BoardData> {
-  if (!process.env.MOODLE_TOKEN) return sampleBoard();
+  if (!process.env.MOODLE_TOKEN?.trim()) return sampleBoard();
 
   const errors: string[] = [];
   const now = Date.now();
@@ -151,8 +152,9 @@ export async function safeLoadBoard(): Promise<BoardData> {
     return await loadBoard();
   } catch (e) {
     const b = sampleBoard();
+    b.tokenProblem = true;
     b.errors = [
-      `Could not reach Moodle: ${e instanceof MoodleError || e instanceof Error ? e.message : String(e)}. Showing sample data.`,
+      `Could not reach Moodle: ${e instanceof MoodleError || e instanceof Error ? e.message : String(e)}. Check MOODLE_TOKEN in Vercel is your current \"Moodle mobile web service\" key, then redeploy. Showing sample data.`,
     ];
     return b;
   }

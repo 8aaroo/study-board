@@ -5,7 +5,7 @@ const base = () => (process.env.MOODLE_BASE_URL ?? "https://moodle.ucl.ac.uk").r
 export class MoodleError extends Error {}
 
 export async function call<T>(wsfunction: string, params: Record<string, string | number> = {}): Promise<T> {
-  const token = process.env.MOODLE_TOKEN;
+  const token = process.env.MOODLE_TOKEN?.trim();
   if (!token) throw new MoodleError("MOODLE_TOKEN is not set");
   const body = new URLSearchParams({ wstoken: token, wsfunction, moodlewsrestformat: "json" });
   for (const [k, v] of Object.entries(params)) body.append(k, String(v));

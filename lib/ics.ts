@@ -71,7 +71,7 @@ export function parseIcs(text: string): CalEvent[] {
 }
 
 export async function fetchTimetable(): Promise<CalEvent[] | null> {
-  const url = process.env.TIMETABLE_ICS_URL;
+  const url = process.env.TIMETABLE_ICS_URL?.trim();
   if (!url) return null;
   const res = await fetch(url.replace(/^webcal:/, "https:"), { cache: "no-store" });
   if (!res.ok) throw new Error(`Timetable feed returned ${res.status}`);

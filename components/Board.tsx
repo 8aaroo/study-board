@@ -38,7 +38,7 @@ export default function Board({ data }: { data: BoardData }) {
           <p className="muted">{data.name} · updated {fmtTime(data.generatedAt)}</p>
         </div>
       </header>
-      {data.demo && <p className="banner">Sample data. Add MOODLE_TOKEN in Vercel to see your real Moodle.</p>}
+      {data.demo && !data.tokenProblem && <p className="banner">Sample data. Add MOODLE_TOKEN in Vercel to see your real Moodle.</p>}
       {data.errors.map((e) => <p key={e} className="banner warn">{e}</p>)}
 
       <nav>{TABS.map((t) => (
