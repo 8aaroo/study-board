@@ -2,105 +2,292 @@
  "id": "BARC0006-structures-2",
  "course": "BARC0006",
  "week": "Structural Mechanics: Lecture 2",
- "title": "Ways to represent stress",
+ "title": "Ways to represent stress: stress transformation, principal stresses and Mohr's circle",
  "summary": [
-  "Stress is internal force per unit area at a point: normal stress σ acts perpendicular to a surface, shear stress τ acts along it.",
-  "In plane stress, the state at a point is σx, σy and τxy; on a plane rotated by θ these become σx′ and τx′y′, from the transformation equations.",
-  "Principal stresses are the maximum and minimum normal stresses, found where shear stress is zero; Mohr's circle shows all of this graphically."
+  "**Stress** is the intensity of internal force per unit area at a point: σ = lim ΔF/ΔA, in Pa (N/m²) or MPa (N/mm²). The **normal** stress σ acts perpendicular to the area (tension pulls, compression pushes). The **shear** stress τ acts along it.",
+  "In 3D there are 9 stress components. Moment equilibrium of a tiny cube gives τxy = τyx, τxz = τzx and τyz = τzy, leaving 6 independent ones. **Plane stress** keeps just σx, σy and τxy.",
+  "On a plane rotated by θ (anticlockwise positive), equilibrium of a wedge gives the **transformation equations**:",
+  "**Principal stresses** (maximum and minimum normal stress, with zero shear) are σ₁,₂ = (σx+σy)/2 ± √[((σx−σy)/2)² + τxy²], on planes tan 2θp = τxy/((σx−σy)/2).",
+  "**Mohr's circle** draws all of this: centre (σavg, 0), radius R = √[((σx−σy)/2)² + τxy²]. Rotating the element by θ moves you 2θ around the circle in the same direction."
  ],
+ "notes": "> **Before you start: what this lecture builds on**\n> - 🟢 A-level Maths: resolving forces; equilibrium; trig identities: sin 2θ = 2 sin θ cos θ, cos²θ = (1 + cos 2θ)/2, sin²θ = (1 − cos 2θ)/2; differentiating to find maxima and minima; the circle equation (x − a)² + (y − b)² = r².\n> - 🟢 A-level Physics (if taken): stress = force/area, tensile vs compressive.\n> - 🔁 Lecture 1: equilibrium; internal forces from cutting a body; σ = F/A, σ = Eε.\n> - 🔁 ENGF0003 Week 6: rotations of axes; eigenvalues. Principal stresses are the eigenvalues of the stress matrix [[σx, τxy], [τxy, σy]].\n> - 🟠 New at university: **stress as a quantity at a point** with several components; the **stress tensor**; **stress transformation**; **principal stresses**; **Mohr's circle**. All taught from first principles below.\n\n### The big picture\nA beam, a column or a concrete wall carries load through **internal forces**. At any point inside, the material is being pulled, pushed and sheared, and how much depends on the **direction** you look in. Cracks in concrete beams near the supports run at about 45° because the largest tension there acts on a *diagonal* plane. Mohr's circle tells you which plane, and how big. FEM software produces colour plots of **maximum and minimum principal stress** (shown in the lecture for a beam). This lecture is what lets you read them.\n\n### Part 1: Materials and stresses\n- **Material behaviour** is described by its **stress–strain diagram** (see the Materials lectures) and where the current state sits on it.\n- **Simple case, an axially loaded prismatic element:** σ = F/A and ε = σ/E.\n- **Complex geometries and loads** (FEM software): understanding the meaning and behaviour of stresses is *indispensable* for understanding the software's results.\n\n**Internal equilibrium:**\n- A body in equilibrium has zero resultant force and moment (ΣFx = 0, ΣFy = 0, ΣM_O = 0).\n- To see what's happening *inside*, analyse **portions** of the body. **If a body in equilibrium is split into parts, each part must be in equilibrium.** The internal forces on the cut keep each part balanced, and the stresses are how those internal forces are distributed over the cut.\n\n### Definition of stress 🟠\n- Take a small area ΔA through a point, carrying force ΔF. **Stress = lim(ΔA→0) ΔF/ΔA**: the *intensity* of force at that point.\n- Units: **N/m² = Pa**, and **N/mm² = MPa**. Structural engineers mostly use MPa.\n- **Normal stress σ:** the intensity of force acting **normal** (perpendicular) to ΔA: σz = lim ΔFz/ΔA.\n  - If σ **pulls** on ΔA it is **tensile** (positive).\n  - If it **pushes**, it is **compressive** (negative).\n- **Shear stress τ:** the intensity of force acting **tangent** to ΔA:\n  - τzx = lim ΔFx/ΔA and τzy = lim ΔFy/ΔA\n  - **First subscript** = the orientation of ΔA (the direction of its normal, here z). **Second subscript** = the axis along which the shear acts.\n\n> **Why the limit?** Stress usually varies from point to point (e.g. bending: tension at the bottom of a beam, compression at the top). Shrinking ΔA to zero gives the value *at a point*, just as dy/dx gives the slope at a point.\n\n### General state of stress: 9 components, only 6 independent\n- A small cube with faces normal to x, y and z has, on each face, one normal and two shear stresses:\n  - σx, σy, σz\n  - τxy, τxz, τyx, τyz, τzx, τzy\n  - That's **9 components of stress**.\n- **Moment equilibrium of the cube** (rotation about the x-axis):\n  - Shear τzy acts on the top face (area dx·dy), with lever arm dz.\n  - Shear τyz acts on the side face (area dx·dz), with lever arm dy.\n  - ΣM = 0: −τzy(dy dx)dz + τyz(dx dz)dy = 0.\n  - So τzy dx dy dz = τyz dx dy dz, giving **τzy = τyz**.\n- Likewise **τxy = τyx** and **τzx = τxz**. Shear stresses on perpendicular faces are equal (\"complementary shear\"), so only **6 components are independent**.\n- 🟠 **The stress tensor:** these can be arranged in a symmetric 3×3 matrix:\n\n  [σx τxy τxz; τxy σy τyz; τxz τyz σz]\n\n### Plane stress\n- Many structural elements can be analysed **in a single plane** (thin plates, walls, the web of a beam), where the stresses perpendicular to the plane are zero: σz = τxz = τyz = 0.\n- The state of **plane stress** is then **two normal components and one shear component: σx, σy and τxy = τyx**.\n\n### Normal and shear stresses on inclined sections\n- A bar of cross-section A is pulled by a force P. Cut it at a point B:\n  - **Normal section:** only normal stress, **σ = P/A**.\n  - **Inclined section** at angle θ: its area is larger, **A/cos θ**. P resolves into a component normal to the cut, **N = P cos θ**, and one along it, **V = P sin θ**.\n  - So σ = N/(A/cos θ) = **(P/A)cos²θ** and τ = V/(A/cos θ) = **(P/A)sin θ cos θ = (P/2A)sin 2θ**.\n- **Insight:** even a simple pull produces **shear** on inclined planes, at most **P/(2A) at θ = 45°**. That's why ductile metals in a tensile test yield along ~45° slip planes: they fail in shear. (The formulas above are my working; the slide shows the resolution into N and V.)\n\n### Part 2: the plane-stress transformation equations\n**Why we need them:** the stresses are known in the x, y axes, but we may need them in rotated axes x′, y′. A material may yield or fail under combinations of σ and τ that occur on an **inclined** section.\n\n**Sign conventions** (learn these exactly):\n- The angle **θ is positive anticlockwise**, from x to x′.\n- **Normal stresses** σx and σx′ are positive if they act in the +x (+x′) direction on the positive face, i.e. **tension positive**.\n- **Shear stresses** τxy and τx′y′ are positive if they act in the +y (+y′) direction on the positive x (x′) face.\n- For plane stress, σz = 0.\n\n**Derivation, step by step** (from Dr Freddi's handwritten notes):\n1. Cut the element with a plane whose outward normal is x′, at angle θ to x. This gives a triangular **wedge**.\n   - The inclined face has area ΔA.\n   - The vertical face (normal x) has area **ΔA cos θ**.\n   - The horizontal face (normal y) has area **ΔA sin θ**.\n2. The forces on each face are stress × area:\n   - Inclined face: σx′ΔA (along x′) and τx′y′ΔA (along y′).\n   - Vertical face: σx ΔA cos θ and τxy ΔA cos θ.\n   - Horizontal face: σy ΔA sin θ and τxy ΔA sin θ.\n3. **ΣFx′ = 0:** resolve every force along x′. A force along x has component cos θ along x′; a force along y has component sin θ.\n   - σx′ΔA − (τxy ΔA sin θ)cos θ − (σy ΔA sin θ)sin θ − (τxy ΔA cos θ)sin θ − (σx ΔA cos θ)cos θ = 0\n4. Cancel ΔA and collect terms:\n   - **σx′ = σx cos²θ + σy sin²θ + τxy(2 sin θ cos θ)**\n5. Use the double-angle identities cos²θ = (1 + cos 2θ)/2, sin²θ = (1 − cos 2θ)/2 and 2 sin θ cos θ = sin 2θ:\n   - σx′ = σx(1 + cos 2θ)/2 + σy(1 − cos 2θ)/2 + τxy sin 2θ\n   - **σx′ = (σx + σy)/2 + (σx − σy)/2 · cos 2θ + τxy sin 2θ**\n6. **ΣFy′ = 0:** resolve along y′ (a force along x has component −sin θ; one along y has cos θ).\n   - τx′y′ΔA + (τxy ΔA sin θ)sin θ − (σy ΔA sin θ)cos θ − (τxy ΔA cos θ)cos θ + (σx ΔA cos θ)sin θ = 0\n7. This gives τx′y′ = (σy − σx)sin θ cos θ + τxy(cos²θ − sin²θ). With sin θ cos θ = (sin 2θ)/2 and cos²θ − sin²θ = cos 2θ:\n   - **τx′y′ = −(σx − σy)/2 · sin 2θ + τxy cos 2θ**\n8. **σy′:** the y′ axis is 90° from x′, so replace θ by θ + 90°. Then cos 2(θ + 90°) = −cos 2θ and sin 2(θ + 90°) = −sin 2θ (shifting 2θ by 180° flips the sign):\n   - **σy′ = (σx + σy)/2 − (σx − σy)/2 · cos 2θ − τxy sin 2θ**\n\n> **Why everything depends on 2θ:** a plane and the plane 180° away are the *same* plane (just the other face), so the stress must repeat every 180° of θ, i.e. every 360° of 2θ. Note σx′ + σy′ = σx + σy for every θ: this **invariant** is a quick check on your arithmetic.\n\n### Example 1 (Worksheet 2A, Problem 1): stresses on a rotated element\n**Given:** σx = −80 MPa (compression), σy = 40 MPa (tension), τxy = −30 MPa. Find the stresses on an element rotated **30° clockwise**, so **θ = −30°**.\n- (σx + σy)/2 = −20 and (σx − σy)/2 = −60. For θ = −30°: cos(−60°) = 0.5 and sin(−60°) = −0.866.\n- **Plane CD (x′ face):**\n  - σx′ = −20 + (−60)(0.5) + (−30)(−0.866) = −20 − 30 + 25.98 = **−24.02 MPa**\n  - τx′y′ = −(−60)(−0.866) + (−30)(0.5) = −51.96 − 15 = **−66.96 MPa**\n- **Plane BC (y′ face):** use the σy′ formula with θ = −30°, or the σx′ formula with θ = +60°:\n  - σy′ = −20 − (−60)(0.5) − (−30)(−0.866) = −20 + 30 − 25.98 = **−15.98 MPa**\n- **Check:** σx′ + σy′ = −40 = σx + σy ✓\n- **Meaning of the signs:** negative σx′ acts in the −x′ direction (compression); negative τx′y′ acts in the −y′ direction on the x′ face.\n- ⚠️ The lecture's final sketch labels one value \"24.2 MPa\"; the calculated value is 24.02 MPa.\n\n### Principal stresses: the maximum and minimum normal stress\n- **Engineering question:** at what orientation is the normal stress largest or smallest? That's where materials weak in tension (like concrete) crack.\n- 🟢 **Use calculus:** differentiate σx′ with respect to θ and set the result to zero:\n  - dσx′/dθ = (σx − σy)/2·(−2 sin 2θ) + τxy(2 cos 2θ) = 0\n  - So **tan 2θp = τxy / ((σx − σy)/2)**\n- tan repeats every 180°, so 2θp has two solutions 180° apart. **θp₁ and θp₂ are 90° apart**: the two principal planes are perpendicular.\n- **Substituting back** (form a right triangle with sides (σx − σy)/2 and τxy, hypotenuse R):\n  - **σ₁,₂ = (σx + σy)/2 ± √[((σx − σy)/2)² + τxy²]**, with σ₁ > σ₂\n- **On the principal planes, τx′y′ = 0.** Compare the condition dσx′/dθ = 0 with the τx′y′ formula: dσx′/dθ = 2τx′y′, so the maximum normal stress occurs exactly where the shear vanishes.\n- 🔁 **Link to ENGF0003 Week 6:** σ₁ and σ₂ are the **eigenvalues** of [[σx, τxy], [τxy, σy]], and the principal directions are its eigenvectors.\n\n### Example 2 (Worksheet 2A, Problem 2): principal stresses and their planes\n**Given:** σx = −20 MPa, σy = 90 MPa, τxy = 60 MPa.\n- **Principal stresses:**\n  - (σx + σy)/2 = 35 and (σx − σy)/2 = −55\n  - σ₁,₂ = 35 ± √(55² + 60²) = 35 ± √6625 = 35 ± 81.4\n  - **σ₁ = 116 MPa, σ₂ = −46.4 MPa**\n- **Orientation:** tan 2θp = 60/(−55), so 2θp = −47.49° and θp = **−23.7°**.\n- **Which principal stress is on that plane?** Substitute θ = −23.7° into σx′: 35 + (−55)cos(−47.49°) + 60 sin(−47.49°) = 35 − 37.16 − 44.23 = **−46.4 MPa = σ₂**. So **θp₂ = −23.7°**.\n- **The other plane:** θp₁ = θp₂ + 90° = **66.3°**, where σ₁ = 116 MPa acts. No shear stress acts on this element.\n\n### Part 3: Mohr's circle, a graphical solution\n**Derivation:**\n1. Rearrange the σx′ equation to put the average on the left:\n   - σx′ − (σx + σy)/2 = (σx − σy)/2 · cos 2θ + τxy sin 2θ … (1)\n   - τx′y′ = −(σx − σy)/2 · sin 2θ + τxy cos 2θ … (2)\n2. Square both and add.\n   - **Left side:** (σx′ − (σx + σy)/2)² + τx′y′² … (3)\n   - **Right side:** the cross terms ±2·((σx − σy)/2)τxy sin 2θ cos 2θ cancel, leaving ((σx − σy)/2)²(cos²2θ + sin²2θ) + τxy²(sin²2θ + cos²2θ) = **((σx − σy)/2)² + τxy²** … (4). **θ has disappeared.**\n3. So **(σx′ − σavg)² + (τx′y′ − 0)² = R²**, with:\n   - **σavg = (σx + σy)/2**\n   - **R = √[((σx − σy)/2)² + τxy²]**\n4. 🟢 This is the circle equation (x − a)² + (y − b)² = r², with **centre (σavg, 0)** and **radius R**: **Mohr's circle**, after the German engineer **Otto Mohr (1835–1918)**.\n\n**Reading it:**\n- **Each point on the circle is a pair (σx′, τx′y′)**: the stresses on one plane through the point, at one specific θ.\n- **A rotation θ of the element is a rotation 2θ on the circle, in the same direction.**\n- **Axes (as on the slides, following Hibbeler):** σ horizontal, positive to the right; **τ positive downward**.\n  - Point **A = (σx, τxy)** is the x face (θ = 0°). Point **G = (σy, −τxy)** is the y face (θ = 90°), diametrically opposite (2θ = 180°).\n\n**Construction, step by step** (as in the lecture):\n1. Plot the **centre C(σavg, 0)**.\n2. Plot the **reference point A(σx, τxy)**, for θ = 0°.\n3. Calculate the **radius R** (it equals the distance CA).\n4. **Principal stresses:** the circle crosses the σ axis at **B(σ₁, 0)** and **D(σ₂, 0)**, so σ₁ = σavg + R and σ₂ = σavg − R. The angle from CA to CB is 2θp₁, and from CA to CD is 2θp₂.\n5. **Stress on an arbitrary plane θ:** rotate 2θ from CA in the same sense to point **P**. Its coordinates are (σx′, τx′y′).\n- Bonus (not on these slides): the top and bottom points of the circle give the **maximum in-plane shear stress τmax = R**, on planes 45° from the principal planes.\n\n### Example 3 (Worksheet 2A, Problem 3): principal stresses by Mohr's circle\n**Given:** a point on a solid shaft with σx = −12 MPa, σy = 0 and τxy = −6 MPa.\n1. **Centre:** σavg = (−12 + 0)/2 = **−6 MPa**, so C(−6, 0).\n2. **Reference point:** A(−12, −6). With τ positive downward, A is plotted *above* the σ axis.\n3. **Radius:** R = √((−12 − 0)/2)² + (−6)²) = √(36 + 36) = **8.49 MPa**.\n4. **Principal stresses:**\n   - **σ₁ = −6 + 8.49 = 2.49 MPa** (point B)\n   - **σ₂ = −6 − 8.49 = −14.49 MPa** (point D)\n5. **Orientation:** the angle from CA to CD (anticlockwise) is 2θp₂ = tan⁻¹(6/(12 − 6)) = 45°, so **θp₂ = 22.5°**. The x′ axis, carrying σ₂, is 22.5° anticlockwise from x.\n\n### Example 4 (Worksheet 2A, Problem 4): stresses on a rotated element by Mohr's circle\n**Given:** σx = −8 MPa, σy = 12 MPa, τxy = −6 MPa. Rotate the element **30° anticlockwise**.\n1. **Centre:** σavg = (−8 + 12)/2 = 2, so C(2, 0).\n2. **Reference point:** A(−8, −6).\n3. **Radius:** R = √(10² + 6²) = **11.66 MPa**.\n4. **Point P (the x′ face):** rotate **2 × 30° = 60° anticlockwise** from CA.\n   - The angle of CA below the horizontal (on the left side) is φ = tan⁻¹(6/(8 + 2)) = 30.96°.\n   - The angle of CP from the horizontal is then ψ = 60° − 30.96° = 29.04°.\n   - **σx′ = −(11.66 cos 29.04° − 2) = −8.20 MPa** (the worksheet gives −8.19)\n   - **τx′y′ = 11.66 sin 29.04° = 5.66 MPa**\n5. **Point Q (the adjacent face, 90° further, i.e. 180° round the circle):**\n   - **σy′ = 2 + 11.66 cos 29.04° = 12.20 MPa** (12.19)\n   - τ = **−5.66 MPa**\n6. **Check with the equations:** σx′ = 2 + (−10)(0.5) + (−6)(0.866) = −8.20 ✓ and τx′y′ = 10(0.866) − 6(0.5) = 5.66 ✓.\n\n### Stresses in a beam (FEM) and how it all fits together\n- The lecture shows FEM contour plots of **maximum** and **minimum principal stresses** in a beam.\n  - Tension trajectories curve from the bottom at midspan up towards the supports.\n  - That's why reinforcement and cracks in concrete beams follow those curves.\n- **Chain of ideas:** external forces → equilibrium of a rigid body → **internal resultant loadings** (internal forces) → their decomposition (N, V, M; Lectures 3–4) → **stresses** → transformation and principal stresses → failure checks.\n\n### Textbook (Hibbeler, 4th ed.)\n- Ch. 7.1–7.3: general definition of stress.\n- Ch. 14.1–14.4: plane-stress transformation, general equations, principal stresses, Mohr's circle (plane stress).\n\n### ⚠️ Common mistakes and misconceptions\n- **Wrong sign for θ:** clockwise rotation is **negative** (Example 1 uses θ = −30°).\n- **Wrong sign for τxy:** check the shear arrow on the **right-hand (+x) face**. Pointing up (+y) means positive; pointing down means negative.\n- **Using θ instead of 2θ on Mohr's circle**, or rotating the wrong way.\n- **Plotting A with the τ axis upward.** The course draws τ positive **downward**. If you use upward, rotations on the circle reverse.\n- **Assuming the first root of tan 2θp gives σ₁.** Substitute back to see which principal stress it gives (Example 2: θp = −23.7° gives σ₂).\n- **Forgetting that the principal planes carry zero shear**, and are 90° apart on the element but 180° apart on the circle.\n- **\"Pure tension has no shear.\"** It has none on the normal section, but on 45° planes τ = P/(2A).\n\n### Assumptions and limitations\n- **Plane stress:** σz = τxz = τyz = 0. Valid for thin plates and walls, not for thick solids.\n- **Stress at a point** assumes a continuous material. At very small scales (grains, aggregate in concrete) this breaks down.\n- The transformation equations come from **equilibrium only**, so they hold for *any* material, elastic or not. Only *failure criteria* depend on the material.\n\n### Connections\n- **ENGF0003 Week 6:** principal stresses = eigenvalues; principal directions = eigenvectors; rotation of axes.\n- **Lectures 3–4:** shear force V and bending moment M produce σ and τ in beams; principal stresses show where cracks form.\n- **Materials (concrete, steel):** concrete is weak in tension, so it cracks perpendicular to σ₁. Steel yields in shear (≈45° slip). Failure criteria use σ₁, σ₂ or τmax.\n- **Architecture:** shell and form-finding design (e.g. Nervi's floor ribs following principal stress lines; isostatic rib patterns) literally draws Mohr's principal directions into the architecture. In Grasshopper/Karamba3D you can plot principal stress lines to generate rib layouts.\n\n### Try it in MATLAB: transformation and principal stresses\n```matlab\nsx = -20; sy = 90; txy = 60;            % MPa (Example 2)\navg = (sx + sy)/2;  R = sqrt(((sx - sy)/2)^2 + txy^2);\ns1 = avg + R, s2 = avg - R              % 116.4 and -46.4\nthp = 0.5*atand(txy/((sx - sy)/2))      % -23.7 degrees\nS = [sx txy; txy sy];\neig(S)                                  % same principal stresses (eigenvalues)\nth = -30;                               % rotate 30 deg clockwise (Example 1 data)\nsx = -80; sy = 40; txy = -30;\nsxp = (sx+sy)/2 + (sx-sy)/2*cosd(2*th) + txy*sind(2*th)     % -24.02\ntxyp = -(sx-sy)/2*sind(2*th) + txy*cosd(2*th)               % -66.96\n```\n- `atand` returns degrees; `cosd` and `sind` take degrees.\n- Writing `s1 = ..., s2 = ...` on one line, separated by a comma, prints both.\n- `eig(S)` confirms the principal stresses are the eigenvalues of the stress matrix.",
  "keyIdeas": [
-  "σ = F/A in N/mm² (MPa). Tension pulls on a surface (positive); compression pushes (negative).",
-  "General 3D stress has 9 components, but moment equilibrium makes τxy = τyx and so on, leaving 6 independent ones.",
-  "On an inclined cut, an axial load gives both normal and shear stress, because the area grows to A/cos θ.",
-  "σx′ = (σx+σy)/2 + (σx−σy)/2·cos 2θ + τxy·sin 2θ;  τx′y′ = −(σx−σy)/2·sin 2θ + τxy·cos 2θ. Anticlockwise θ is positive.",
-  "Principal directions: tan 2θp = τxy / ((σx−σy)/2); the two roots are 90° apart.",
-  "σ1,2 = (σx+σy)/2 ± √(((σx−σy)/2)² + τxy²).",
-  "Software such as finite element models outputs stresses, so you need to understand them to judge the results."
+  "Why stresses matter: materials fail when a combination of σ and τ gets too large, possibly on an *inclined* plane. Finite-element (FEM) software outputs stresses, and you need to understand them to judge its results.",
+  "A plane through a body that's in equilibrium cuts it into parts that are each in equilibrium. That's how internal stresses are found.",
+  "An axially loaded bar has only σ on a normal cut, but both σ and τ on an inclined cut.",
+  "Sign conventions (Freddi/Hibbeler): θ positive anticlockwise; σ positive in tension; τxy positive when it acts in +y on the +x face.",
+  "σx′ + σy′ = σx + σy: the sum of normal stresses doesn't depend on the orientation.",
+  "On Mohr's circle the τ axis points **downward**, and the reference point A = (σx, τxy) represents the x face (θ = 0°)."
  ],
  "flashcards": [
   {
-   "term": "Normal stress σ",
-   "definition": "Force per unit area acting perpendicular to a surface. Positive in tension."
+   "term": "Stress",
+   "definition": "The intensity of internal force at a point: lim(ΔA→0) ΔF/ΔA; units Pa = N/m², MPa = N/mm²."
   },
   {
-   "term": "Shear stress τ",
-   "definition": "Force per unit area acting parallel to a surface. τxy = τyx by moment equilibrium."
+   "term": "Normal vs shear stress",
+   "definition": "Normal σ acts perpendicular to the area; shear τ acts tangent to it."
+  },
+  {
+   "term": "Tensile vs compressive",
+   "definition": "σ pulling on the area = tension (+); pushing = compression (−)."
+  },
+  {
+   "term": "Shear subscripts τzx",
+   "definition": "The first subscript is the normal of the face (z); the second is the direction of the shear (x)."
+  },
+  {
+   "term": "Why only 6 independent stress components",
+   "definition": "Moment equilibrium of a small cube gives τxy = τyx, τyz = τzy and τzx = τxz."
   },
   {
    "term": "Plane stress",
-   "definition": "A state described by σx, σy and τxy only (σz = 0), used for thin elements."
+   "definition": "Only σx, σy and τxy are non-zero (σz = τxz = τyz = 0)."
+  },
+  {
+   "term": "Stresses on an inclined section of a bar",
+   "definition": "σ = (P/A)cos²θ and τ = (P/2A)sin 2θ; maximum shear P/2A at 45°."
+  },
+  {
+   "term": "Sign convention for θ",
+   "definition": "Positive anticlockwise from x to x′."
+  },
+  {
+   "term": "Sign convention for τxy",
+   "definition": "Positive when it acts in +y on the +x face."
+  },
+  {
+   "term": "σx′ transformation",
+   "definition": "(σx+σy)/2 + (σx−σy)/2·cos2θ + τxy sin2θ."
+  },
+  {
+   "term": "τx′y′ transformation",
+   "definition": "−(σx−σy)/2·sin2θ + τxy cos2θ."
+  },
+  {
+   "term": "σy′ transformation",
+   "definition": "(σx+σy)/2 − (σx−σy)/2·cos2θ − τxy sin2θ (θ → θ+90°)."
+  },
+  {
+   "term": "Stress invariant",
+   "definition": "σx′ + σy′ = σx + σy for every θ."
+  },
+  {
+   "term": "Principal plane angle",
+   "definition": "tan2θp = τxy/((σx−σy)/2); the two planes are 90° apart."
   },
   {
    "term": "Principal stresses",
-   "definition": "The maximum and minimum normal stresses at a point, on planes where shear stress is zero."
+   "definition": "σ₁,₂ = (σx+σy)/2 ± √[((σx−σy)/2)² + τxy²]."
   },
   {
-   "term": "Principal angle θp",
-   "definition": "tan 2θp = τxy / ((σx − σy)/2). Two solutions, 90° apart."
+   "term": "Shear on principal planes",
+   "definition": "Zero; dσx′/dθ = 2τx′y′."
   },
   {
-   "term": "Mohr's circle",
-   "definition": "A graph of σ against τ: centre (σx+σy)/2, radius √(((σx−σy)/2)² + τxy²). Each point is the stress on one plane."
+   "term": "Mohr's circle centre and radius",
+   "definition": "Centre (σavg, 0) with σavg = (σx+σy)/2; R = √[((σx−σy)/2)² + τxy²]."
+  },
+  {
+   "term": "Mohr's circle rotation rule",
+   "definition": "Rotating the element by θ moves 2θ around the circle, in the same direction."
+  },
+  {
+   "term": "Reference point A",
+   "definition": "(σx, τxy), the x face at θ = 0°; the y face is G(σy, −τxy), diametrically opposite."
+  },
+  {
+   "term": "τ axis on Mohr's circle (this course)",
+   "definition": "Positive downward (Hibbeler convention)."
+  },
+  {
+   "term": "Maximum in-plane shear",
+   "definition": "τmax = R, on planes 45° from the principal planes."
+  },
+  {
+   "term": "Principal stresses and eigenvalues",
+   "definition": "σ₁ and σ₂ are the eigenvalues of [[σx, τxy], [τxy, σy]]."
+  },
+  {
+   "term": "Otto Mohr",
+   "definition": "German engineer (1835–1918) who devised the graphical circle."
+  },
+  {
+   "term": "Why everything depends on 2θ",
+   "definition": "A plane and the plane 180° away are the same plane, so stresses repeat every 180° of θ."
   }
  ],
  "seminarQuestions": [
   {
-   "question": "Why can a bar in pure tension fail along an inclined plane?",
-   "modelAnswer": "On planes inclined to the axis, the axial load produces shear stress as well as normal stress, peaking at 45°. Materials weak in shear (e.g. ductile metals yielding) fail along those inclined planes, even though the load is purely axial."
+   "question": "Derive σx′ = (σx+σy)/2 + (σx−σy)/2·cos 2θ + τxy sin 2θ from equilibrium of a wedge.",
+   "modelAnswer": "The inclined face has area ΔA, the vertical face ΔA cos θ and the horizontal face ΔA sin θ. Resolving along x′: σx′ΔA = σxΔA cos²θ + σyΔA sin²θ + 2τxyΔA sin θ cos θ. Cancel ΔA and use cos²θ = (1+cos2θ)/2, sin²θ = (1−cos2θ)/2 and 2 sinθ cosθ = sin2θ."
   },
   {
-   "question": "Why calculate principal stresses rather than just σx and σy?",
-   "modelAnswer": "Failure depends on the largest stresses in any direction, not only the ones on your chosen axes. The principal stresses give the true maximum and minimum normal stress and where they act, which is what you compare with a failure criterion."
+   "question": "σx = −80, σy = 40, τxy = −30 MPa. Find the stresses on an element rotated 30° clockwise.",
+   "modelAnswer": "θ = −30°. σx′ = −20 − 60cos(−60°) − 30sin(−60°) = −24.02 MPa. τx′y′ = 60sin(−60°) − 30cos(−60°) = −66.96 MPa. σy′ = −20 + 60cos(−60°) + 30sin(−60°) = −15.98 MPa. Check: the sum is −40 ✓."
+  },
+  {
+   "question": "Find the principal stresses and planes for σx = −20, σy = 90, τxy = 60 MPa.",
+   "modelAnswer": "σ₁,₂ = 35 ± √(55² + 60²) = 35 ± 81.4, so 116.4 and −46.4 MPa. tan2θp = 60/(−55) gives θp = −23.7°. Substituting shows σx′ = −46.4, so θp₂ = −23.7° and θp₁ = 66.3°."
+  },
+  {
+   "question": "Show that the transformation equations describe a circle.",
+   "modelAnswer": "Write σx′ − σavg = a cos2θ + τxy sin2θ and τx′y′ = −a sin2θ + τxy cos2θ, with a = (σx−σy)/2. Squaring and adding cancels the cross terms, leaving (σx′ − σavg)² + τx′y′² = a² + τxy² = R², a circle with centre (σavg, 0) and radius R."
+  },
+  {
+   "question": "Use Mohr's circle to find the principal stresses for σx = −12, σy = 0, τxy = −6 MPa.",
+   "modelAnswer": "C = (−6, 0), A = (−12, −6), R = √(36+36) = 8.49. σ₁ = 2.49 MPa and σ₂ = −14.49 MPa. 2θp₂ = tan⁻¹(6/6) = 45°, so θp₂ = 22.5° anticlockwise."
+  },
+  {
+   "question": "Explain why a bar in pure tension can fail in shear.",
+   "modelAnswer": "On a plane inclined at θ, τ = (P/2A)sin2θ, which is P/2A at 45°. Ductile metals are weaker in shear than this suggests in tension, so they yield along 45° slip planes even though the load is purely axial."
+  },
+  {
+   "question": "Why is understanding stress transformation essential when using FEM software?",
+   "modelAnswer": "FEM gives stress components or principal stresses at points; judging failure needs the right combination and orientation (e.g. maximum tension σ₁ for concrete cracking). Without understanding transformation you can't interpret the contour plots or check whether the results make sense."
   }
  ],
  "quiz": [
   {
-   "question": "σx = −20 MPa, σy = 90 MPa, τxy = 60 MPa. What is the major principal stress σ1?",
+   "question": "A shear arrow on the right (+x) face points downward. τxy is:",
    "options": [
-    "≈81 MPa",
-    "≈116 MPa",
-    "≈35 MPa",
-    "≈90 MPa"
+    "Undefined",
+    "Negative",
+    "Zero",
+    "Positive"
    ],
    "answer": 1,
-   "why": "Centre 35, radius √(55² + 60²) ≈ 81.4, so σ1 ≈ 35 + 81.4 = 116.4 MPa (σ2 ≈ −46.4 MPa)."
+   "why": "Positive τxy acts in +y on the +x face."
+  },
+  {
+   "question": "An element rotated 30° clockwise has θ = :",
+   "options": [
+    "+30°",
+    "+60°",
+    "−60°",
+    "−30°"
+   ],
+   "answer": 3,
+   "why": "Anticlockwise is positive."
+  },
+  {
+   "question": "Which quantity is unchanged by rotating the axes?",
+   "options": [
+    "σx′ − σy′",
+    "σx′",
+    "σx′ + σy′",
+    "τx′y′"
+   ],
+   "answer": 2,
+   "why": "It always equals σx + σy."
   },
   {
    "question": "On the principal planes, the shear stress is:",
    "options": [
-    "At its maximum",
-    "Equal to σ1",
-    "Equal to (σ1+σ2)/2",
-    "Zero"
-   ],
-   "answer": 3,
-   "why": "Principal planes are defined as the planes with no shear stress."
-  },
-  {
-   "question": "How many independent stress components are there in a general 3D state?",
-   "options": [
-    "4",
-    "9",
-    "6",
-    "3"
-   ],
-   "answer": 2,
-   "why": "There are 9 components, but τxy = τyx, τyz = τzy and τzx = τxz leaves 6."
-  },
-  {
-   "question": "The two principal directions are separated by:",
-   "options": [
-    "90°",
-    "180°",
-    "30°",
-    "45°"
+    "Zero",
+    "Equal to σavg",
+    "Equal to R",
+    "Maximum"
    ],
    "answer": 0,
-   "why": "The two roots of tan 2θp give angles 90° apart."
+   "why": "Principal planes carry no shear."
+  },
+  {
+   "question": "What is the radius of Mohr's circle for σx = −12, σy = 0, τxy = −6 MPa?",
+   "options": [
+    "2.49 MPa",
+    "8.49 MPa",
+    "12 MPa",
+    "6 MPa"
+   ],
+   "answer": 1,
+   "why": "√(6² + 6²)."
+  },
+  {
+   "question": "Rotating the element by 30° corresponds on Mohr's circle to:",
+   "options": [
+    "60° the opposite way",
+    "60° in the same direction",
+    "30° the same way",
+    "15°"
+   ],
+   "answer": 1,
+   "why": "2θ, same sense."
+  },
+  {
+   "question": "What are the principal stresses for σx = −20, σy = 90, τxy = 60 MPa?",
+   "options": [
+    "60 and −60 MPa",
+    "116.4 and −46.4 MPa",
+    "90 and −20 MPa",
+    "35 and 81.4 MPa"
+   ],
+   "answer": 1,
+   "why": "35 ± 81.4."
+  },
+  {
+   "question": "The two principal planes on the element are separated by:",
+   "options": [
+    "45°",
+    "90°",
+    "30°",
+    "180°"
+   ],
+   "answer": 1,
+   "why": "They are 180° apart on the circle."
+  },
+  {
+   "question": "Under pure axial tension P, the maximum shear stress on an inclined plane is:",
+   "options": [
+    "P/A at 45°",
+    "0",
+    "P/(2A) at 45°",
+    "P/A at 0°"
+   ],
+   "answer": 2,
+   "why": "τ = (P/2A)sin2θ."
+  },
+  {
+   "question": "How many independent stress components are there in 3D?",
+   "options": [
+    "6",
+    "4",
+    "3",
+    "9"
+   ],
+   "answer": 0,
+   "why": "Complementary shears are equal."
   }
  ],
  "sources": [
-  "02_BARC0006_Lecture_2.pdf"
+  "02_BARC0006_Lecture_2.pdf",
+  "02_BARC0006_Notes - Derivation Eq Plane-Stress Transf - 2.pdf"
  ],
- "created": "2026-12-08"
+ "sourceFiles": [
+  {
+   "name": "02_BARC0006_Lecture_2.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565688/mod_resource/content/5/02_BARC0006_Lecture_2.pdf?forcedownload=1"
+  },
+  {
+   "name": "02_BARC0006_Notes - Derivation Eq Plane-Stress Transf - 2.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565690/mod_resource/content/3/02_BARC0006_Notes%20-%20Derivation%20Eq%20Plane-Stress%20Transf%20-%202.pdf?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "02A_BARC0006_Worksheet_2A.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565694/mod_resource/content/4/02A_BARC0006_Worksheet_2A.pdf?forcedownload=1"
+  },
+  {
+   "name": "02A_BARC0006_Worksheet_2A - Solutions.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565695/mod_resource/content/4/02A_BARC0006_Worksheet_2A%20-%20Solutions.pdf?forcedownload=1"
+  },
+  {
+   "name": "02A_BARC0006_Worksheet_2A - Solution Problem 1 - Mohrs Circle.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565696/mod_resource/content/4/02A_BARC0006_Worksheet_2A%20-%20Solution%20Problem%201%20-%20Mohrs%20Circle.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-08",
+ "lecturer": "Dr Fabio Freddi"
 }
