@@ -1,1 +1,745 @@
-[]
+[
+ {
+  "id": "BARC0001-week-12",
+  "course": "BARC0001",
+  "week": "Week 12 - Heat transfer: Radiation",
+  "title": "Radiation fundamentals",
+  "summary": [
+   "Everything above 0 K emits electromagnetic radiation; buildings care about short-wave (sun) and long-wave (surfaces, people).",
+   "Real surfaces emit less than a blackbody: E = εσT⁴, and incoming radiation splits into absorbed, reflected and transmitted parts (α + ρ + τ = 1).",
+   "Net exchange between a small surface and large surroundings is Q = εσA(Ts⁴ − Tsurr⁴), often linearised as a radiative coefficient hr."
+  ],
+  "keyIdeas": [
+   "A blackbody is a perfect emitter and absorber: it reflects nothing and emits the most possible at any temperature and wavelength.",
+   "Wien's law λmax = b/T (b ≈ 2.897×10⁻³ m·K): the sun (~5800 K) peaks near 0.5 μm (visible, short-wave); room-temperature surfaces peak near 10 μm (long-wave).",
+   "Stefan–Boltzmann: Eb = σT⁴ with σ = 5.67×10⁻⁸ W/m²K⁴; always use kelvin.",
+   "Opaque surfaces have τ = 0, so α + ρ = 1.",
+   "Kirchhoff: ε = α at the same wavelength. White paint has ε ≈ 0.9 for long-wave but α ≈ 0.1–0.2 for sunlight, so the grey assumption fails for solar.",
+   "Colour comes from selective reflection of visible light, so it says little about infrared behaviour (snow is white but absorbs IR strongly).",
+   "Design uses: passive solar gain, low-e glazing, cool roofs, radiant heating and cooling."
+  ],
+  "flashcards": [
+   {
+    "term": "Emissivity (ε)",
+    "definition": "How well a surface emits compared with a blackbody at the same temperature, 0 to 1. Polished aluminium ~0.05; brick, concrete, paint ~0.9."
+   },
+   {
+    "term": "Grey body",
+    "definition": "A surface whose emissivity is the same at all wavelengths. A useful simplification, but no real surface is perfectly grey."
+   },
+   {
+    "term": "Wien's displacement law",
+    "definition": "λmax = b/T, b ≈ 2.897×10⁻³ m·K. Hotter bodies peak at shorter wavelengths."
+   },
+   {
+    "term": "Stefan–Boltzmann law",
+    "definition": "Total emissive power of a blackbody Eb = σT⁴, σ = 5.67×10⁻⁸ W/m²K⁴. Real surface: E = εσT⁴."
+   },
+   {
+    "term": "Kirchhoff's law",
+    "definition": "At equilibrium, spectral emissivity equals spectral absorptivity: ελ = αλ. For a grey diffuse body, ε = α."
+   },
+   {
+    "term": "Selective surface",
+    "definition": "A surface with high solar absorptivity but low long-wave emissivity (α₆₀₀₀ > ε₃₀₀), e.g. solar collector absorbers."
+   },
+   {
+    "term": "Radiative heat transfer coefficient hr",
+    "definition": "q = hr(Ts − Tsurr). Lecture example: hr,e ≈ 4.6 W/m²K outside, ≈ 5.2 W/m²K inside for ε = 0.9."
+   }
+  ],
+  "seminarQuestions": [
+   {
+    "question": "How can radiation principles reduce heating loads in a cold climate?",
+    "modelAnswer": "Maximise useful short-wave gain and cut long-wave loss: south-facing glazing with thermal mass to store gains, low-emissivity coatings on glazing so inside surfaces lose less heat to cold panes, and dark high-absorptivity surfaces where solar gain is wanted."
+   },
+   {
+    "question": "How can radiation principles reduce cooling loads in a hot climate?",
+    "modelAnswer": "Reflect and reject short-wave: high-reflectance (cool) roofs and pale walls, shading and spectrally selective glazing that passes visible light but blocks near-IR, and radiant cooling panels that absorb long-wave heat from occupants."
+   }
+  ],
+  "quiz": [
+   {
+    "question": "The sun's surface is ~5772 K. Where does its spectrum peak?",
+    "options": [
+     "~50 μm",
+     "~10 μm",
+     "~0.5 μm (visible)",
+     "~5 μm"
+    ],
+    "answer": 2,
+    "why": "λmax = 2.897×10⁻³ / 5772 ≈ 5.0×10⁻⁷ m = 0.50 μm, in the visible range."
+   },
+   {
+    "question": "For an opaque wall surface, which relationship holds?",
+    "options": [
+     "α = 1 − ε always",
+     "ε + α = 1",
+     "α + ρ + τ = 1 with τ > 0",
+     "α + ρ = 1"
+    ],
+    "answer": 3,
+    "why": "Opaque means no transmission (τ = 0), so absorbed plus reflected fractions sum to 1."
+   },
+   {
+    "question": "Why does Kirchhoff's simple form ε = α fail for a white roof in sunshine?",
+    "options": [
+     "White surfaces are blackbodies",
+     "Kirchhoff's law only applies to metals",
+     "Sunlight is long-wave radiation",
+     "Its absorptivity for short-wave sunlight (~0.1–0.2) differs from its long-wave emissivity (~0.9)"
+    ],
+    "answer": 3,
+    "why": "ε = α only holds at the same wavelength; sunlight is short-wave while the roof emits long-wave."
+   },
+   {
+    "question": "Doubling a surface's absolute temperature multiplies its blackbody emissive power by:",
+    "options": [
+     "2",
+     "8",
+     "16",
+     "4"
+    ],
+    "answer": 2,
+    "why": "Eb = σT⁴, so 2⁴ = 16."
+   }
+  ],
+  "sources": [
+   "BARC0001_radiation fundamentals 2026 v2.pdf"
+  ],
+  "created": "2026-12-08"
+ },
+ {
+  "id": "BARC0001-week-13",
+  "course": "BARC0001",
+  "week": "Week 13 - Heat transfer: Solar radiation",
+  "title": "Solar radiation on buildings",
+  "summary": [
+   "Solar radiation adds to cooling loads, both through windows (Qsol) and by heating walls and roofs (captured by sol-air temperature).",
+   "To find the solar gain on a surface: get the sun's position, work out the incidence angle on that surface, then combine direct and diffuse irradiance.",
+   "Global irradiance on a surface: I = Idir·cos θi + Idif·(1 + cos θp)/2."
+  ],
+  "keyIdeas": [
+   "Solar constant I₀ ≈ 1373 W/m² outside the atmosphere (±3.3% with orbit); less reaches the ground depending on path length, particles and cloud.",
+   "Zenith angle θs is measured from vertical; solar altitude = 90° − θs. Azimuth conventions differ between tools, so use the same one for the sun and the wall.",
+   "Incidence angle on a plane: cos θi = sin θs·sin θp·cos(φs − φp) + cos θs·cos θp, where θp is the surface tilt (90° for a wall).",
+   "Direct radiation has a direction; diffuse comes from the whole sky dome; ground-reflected radiation is ignored in the module's calculations.",
+   "Clear-sky models give Idir = I₀(a₀ + a₁·e^(−k/cos θs)) and horizontal diffuse Idif = 0.271·I₀ − 0.2939·Idir·cos θs.",
+   "Sol-air temperature combines outdoor air temperature, global irradiance and surface absorptivity into one temperature for envelope heat flow."
+  ],
+  "flashcards": [
+   {
+    "term": "Solar constant",
+    "definition": "Irradiance just outside Earth's atmosphere at mean sun–earth distance, I₀ ≈ 1373 W/m²."
+   },
+   {
+    "term": "Zenith angle θs",
+    "definition": "Angle between the sun's rays and the vertical (normal to the ground). Altitude = 90° − θs."
+   },
+   {
+    "term": "Solar azimuth φs",
+    "definition": "Angle of the sun's horizontal projection from a reference direction (south or north, depending on tool convention)."
+   },
+   {
+    "term": "Incidence angle θi",
+    "definition": "Angle between the sun's rays and the normal to a building surface; sets how much direct radiation the surface receives."
+   },
+   {
+    "term": "Diffuse radiation",
+    "definition": "Sunlight scattered by the atmosphere, arriving from the whole sky. A surface sees a fraction (1 + cos θp)/2 of it."
+   },
+   {
+    "term": "Sol-air temperature",
+    "definition": "Equivalent outdoor temperature that gives the same heat flow into a surface as the real air temperature plus absorbed solar radiation."
+   }
+  ],
+  "seminarQuestions": [
+   {
+    "question": "Why do south-facing walls in London get much more direct solar gain than north-facing ones?",
+    "modelAnswer": "In the northern hemisphere the sun sits to the south for most of the day, so the incidence angle on a south wall is small (cos θi large), while a north wall faces away and mainly receives diffuse radiation."
+   },
+   {
+    "question": "Why does a dark roof raise cooling loads even without windows?",
+    "modelAnswer": "Its high solar absorptivity raises the surface (sol-air) temperature well above air temperature, increasing conduction through the roof into the building."
+   }
+  ],
+  "quiz": [
+   {
+    "question": "On 21 September at 2pm in London the solar altitude is 32°. What is the zenith angle?",
+    "options": [
+     "45°",
+     "122°",
+     "32°",
+     "58°"
+    ],
+    "answer": 3,
+    "why": "Zenith = 90° − altitude = 90° − 32° = 58°."
+   },
+   {
+    "question": "For a vertical wall, what is θp in the incidence formula?",
+    "options": [
+     "0°",
+     "90°",
+     "It depends on the sun",
+     "45°"
+    ],
+    "answer": 1,
+    "why": "θp is the surface tilt from horizontal; a vertical wall has θp = 90°."
+   },
+   {
+    "question": "What fraction of horizontal diffuse irradiance does a vertical wall see?",
+    "options": [
+     "1/4",
+     "1/2",
+     "0",
+     "1"
+    ],
+    "answer": 1,
+    "why": "(1 + cos 90°)/2 = (1 + 0)/2 = 0.5."
+   },
+   {
+    "question": "Which component is ignored in the module's solar calculations?",
+    "options": [
+     "The solar constant",
+     "Diffuse radiation",
+     "Ground-reflected radiation",
+     "Direct radiation"
+    ],
+    "answer": 2,
+    "why": "The lecture states reflected radiation is not considered in the calculations."
+   }
+  ],
+  "sources": [
+   "BARC0001_Buildings and Solar Radiation 2026.pdf"
+  ],
+  "created": "2026-12-08"
+ },
+ {
+  "id": "BARC0001-week-14",
+  "course": "BARC0001",
+  "week": "Week 14 - Heating and Cooling Design Loads",
+  "title": "Heating and cooling design loads",
+  "summary": [
+   "Design loads are found from an energy balance: transmission, ventilation, infiltration, solar and internal gains plus HVAC equal the change in stored heat.",
+   "Heating systems are sized for cold near-extreme conditions (99.6% or 99% design temperatures), cooling for hot ones (0.4%, 1% or 2%).",
+   "Internal gains (people, lighting, equipment) include sensible heat that changes temperature and latent heat that adds moisture."
+  ],
+  "keyIdeas": [
+   "Sensible heat changes temperature; latent heat changes phase (e.g. moisture) without changing temperature.",
+   "Latent loads matter in humid spaces (pools, gyms, tropics): HVAC must condense water vapour out, which takes energy.",
+   "Occupant gains depend on activity (CIBSE Guide A). Example: 50 people × 65 W = 3,250 W, or 54.2 W/m² in a 60 m² cinema.",
+   "All electrical power to lights and equipment ends up as heat in the space, usually allowed for as W/m².",
+   "Undersized plant can't keep conditions comfortable at peak; oversized plant costs more, cycles often and runs inefficiently.",
+   "Loads give useful heat needed, not fuel: divide by system efficiency (10,000 kWh ÷ 0.78 = 12,821 kWh of fuel).",
+   "Design data come from CIBSE Guide A, ASHRAE Fundamentals or weather-file .stat/.ddy files."
+  ],
+  "flashcards": [
+   {
+    "term": "Sensible heat",
+    "definition": "Heat that changes the temperature of air or materials; it can be felt."
+   },
+   {
+    "term": "Latent heat",
+    "definition": "Heat absorbed or released in a phase change (e.g. evaporating sweat) with no temperature change."
+   },
+   {
+    "term": "Heating design condition (99.6%)",
+    "definition": "The outdoor temperature exceeded for all but 0.4% of hours (~35 h/year colder); used to size heating plant."
+   },
+   {
+    "term": "Cooling design condition (0.4%)",
+    "definition": "The outdoor temperature exceeded for only 0.4% of hours (~35 h/year hotter); used to size cooling plant."
+   },
+   {
+    "term": "Internal heat gains",
+    "definition": "Heat from occupants, lighting, equipment and cooking, set by how the building is used."
+   },
+   {
+    "term": "Building energy balance",
+    "definition": "Q_trans + Q_vent + Q_inf + Q_sol + Q_int + Q_HVAC = ΔS. In steady state, losses = gains."
+   }
+  ],
+  "seminarQuestions": [
+   {
+    "question": "Why is latent heat from occupants usually left out of heating load calculations?",
+    "modelAnswer": "Heating systems mainly offset sensible losses through fabric, ventilation and infiltration. Occupant moisture doesn't need heating to remove it in winter; latent loads mainly matter for cooling and dehumidification."
+   },
+   {
+    "question": "What goes wrong if a boiler is sized from average rather than design-day temperatures?",
+    "modelAnswer": "It would be undersized for cold spells: it couldn't hold the set-point on the coldest days, causing discomfort and overworking the plant. Design-day conditions make sure peaks are covered."
+   }
+  ],
+  "quiz": [
+   {
+    "question": "50 people in a 60 m² cinema each give 65 W. What is the gain per floor area?",
+    "options": [
+     "≈3,250 W/m²",
+     "≈54 W/m²",
+     "≈1.2 W/m²",
+     "≈65 W/m²"
+    ],
+    "answer": 1,
+    "why": "3,250 W ÷ 60 m² ≈ 54.2 W/m²."
+   },
+   {
+    "question": "A building needs 10,000 kWh of useful heat with a 78% efficient boiler. How much fuel energy is needed?",
+    "options": [
+     "10,000 kWh",
+     "≈17,800 kWh",
+     "7,800 kWh",
+     "≈12,821 kWh"
+    ],
+    "answer": 3,
+    "why": "Fuel = useful heat ÷ efficiency = 10,000 ÷ 0.78."
+   },
+   {
+    "question": "Which design condition is typically used to size cooling plant?",
+    "options": [
+     "0.4%, 1% or 2% hot conditions",
+     "The annual mean temperature",
+     "The coldest month's mean",
+     "99.6% cold condition"
+    ],
+    "answer": 0,
+    "why": "Cooling plant is sized for temperatures exceeded only a small percentage of hours a year."
+   },
+   {
+    "question": "Water at 100 °C turning to steam absorbs which kind of heat?",
+    "options": [
+     "Conductive",
+     "Radiant",
+     "Latent",
+     "Sensible"
+    ],
+    "answer": 2,
+    "why": "It changes phase without changing temperature, so the heat is latent."
+   }
+  ],
+  "sources": [
+   "BARC0001_Heating and Cooling Design Loads 2026.pdf"
+  ],
+  "created": "2026-12-08"
+ },
+ {
+  "id": "BARC0006-lecture-4",
+  "course": "BARC0006",
+  "week": "Materials: Lecture 4",
+  "title": "Cement, concrete and reinforced concrete",
+  "summary": [
+   "Concrete is cement paste (cement + water) binding fine and coarse aggregates, sometimes with admixtures.",
+   "The water/cement ratio controls the trade-off between workability and strength: more water flows better but leaves more pores.",
+   "Concrete is strong in compression but has only ~10% of that strength in tension, so steel bars carry tension in reinforced concrete."
+  ],
+  "keyIdeas": [
+   "Lime is made by calcining limestone (CaCO₃ → CaO + CO₂), slaking it (CaO + H₂O → Ca(OH)₂), then letting it harden by carbonation (Ca(OH)₂ + CO₂ → CaCO₃ + H₂O).",
+   "Portland cement: limestone and clay are heated to ~1450 °C to make clinker, then ground. Types CEM I–V are set out in BS EN 197-1.",
+   "Strength classes 32.5, 42.5 and 52.5 MPa (28-day strength), with N, R or L for normal, rapid or low early strength.",
+   "w/c minimum ≈ 0.23; ≈ 0.42 for full hydration. A higher w/c gives more workability and porosity, and less strength.",
+   "About 50–60% of strength develops in 7 days; strength keeps rising for years.",
+   "Admixtures: plasticisers (less water, ~15% stronger), accelerators, retarders and air-entrainers.",
+   "Durability risks: frost in the first 2 days, sulphate attack (expansion and cracking). Steel works as reinforcement because of its high tensile strength and similar thermal expansion."
+  ],
+  "flashcards": [
+   {
+    "term": "Water/cement ratio",
+    "definition": "Weight of free water ÷ weight of cement. Controls workability, porosity and strength."
+   },
+   {
+    "term": "Pozzolana",
+    "definition": "Volcanic ash used by the Romans that lets lime-based cement set underwater (hydraulic)."
+   },
+   {
+    "term": "Hydraulic vs non-hydraulic lime",
+    "definition": "Hydraulic lime sets by reacting with water, even when wet; non-hydraulic (air) lime needs dry air and sets by carbonation."
+   },
+   {
+    "term": "Clinker",
+    "definition": "The nodules formed by heating limestone and clay to ~1450 °C, ground to make Portland cement."
+   },
+   {
+    "term": "Plasticiser",
+    "definition": "Water-reducing admixture: raises workability or lets you lower w/c for better durability and strength."
+   },
+   {
+    "term": "Sulphate attack",
+    "definition": "Sulphates react with tricalcium aluminate to form expansive compounds that crack concrete."
+   }
+  ],
+  "seminarQuestions": [
+   {
+    "question": "Lime mortar or cement mortar for repairing a historic brick wall?",
+    "modelAnswer": "Usually lime: it is more flexible with thermal and moisture movement, more breathable, softer than the bricks (so damage happens in replaceable joints), easier to recycle, and has lower embodied energy. Cement mortar is stronger but can trap moisture and damage softer historic masonry."
+   },
+   {
+    "question": "Why is steel the universal reinforcement for concrete?",
+    "modelAnswer": "It has high tensile strength to carry the tension concrete can't, it bonds well to concrete through ribbed bars, and its thermal expansion is close to concrete's, so the two don't crack apart with temperature changes. Alkaline concrete also protects it from corrosion."
+   }
+  ],
+  "quiz": [
+   {
+    "question": "Raising the water/cement ratio generally:",
+    "options": [
+     "Increases workability and reduces strength",
+     "Increases strength and reduces workability",
+     "Speeds up hardening",
+     "Has no effect on porosity"
+    ],
+    "answer": 0,
+    "why": "Extra water improves flow but evaporates to leave pores, lowering strength and durability."
+   },
+   {
+    "question": "Concrete's tensile strength is roughly what fraction of its compressive strength?",
+    "options": [
+     "About the same",
+     "~10%",
+     "~90%",
+     "~50%"
+    ],
+    "answer": 1,
+    "why": "That's why design assumes zero tensile strength and adds steel."
+   },
+   {
+    "question": "What does the 'R' in cement class 42.5R mean?",
+    "options": [
+     "Reinforced",
+     "Retarded set",
+     "Recycled content",
+     "Rapid (high) early strength"
+    ],
+    "answer": 3,
+    "why": "N, R and L mean normal, rapid and low early strength."
+   },
+   {
+    "question": "Which admixture lets formwork be removed earlier in cold weather?",
+    "options": [
+     "Retarder",
+     "Air-entrainer",
+     "Pozzolana",
+     "Accelerator"
+    ],
+    "answer": 3,
+    "why": "Accelerators speed up the cement–water reaction (but can corrode reinforcement)."
+   }
+  ],
+  "sources": [
+   "LECTURE 4 - Cement,concrete,reinforced concrete.pdf"
+  ],
+  "created": "2026-12-08"
+ },
+ {
+  "id": "BARC0006-lecture-5",
+  "course": "BARC0006",
+  "week": "Materials: Lecture 5",
+  "title": "Timber",
+  "summary": [
+   "Timber is an anisotropic natural material made of cellulose, hemicellulose and lignin, with properties that depend on grain direction and moisture.",
+   "Seasoning dries timber in a controlled way, ideally below 20% moisture, to limit movement, distortion and fungal attack.",
+   "Structural timber is specified by strength class (C for softwood, D for hardwood, number = bending strength in MPa) and service class."
+  ],
+  "keyIdeas": [
+   "Early wood (spring) has large thin-walled cells and is softer; late wood is denser.",
+   "Over 20% of UK new builds are timber-framed; 80% of construction timber is softwood (pine, spruce); UK-grown timber is mostly graded C16.",
+   "Removing water below the fibre saturation point causes shrinkage and hardening; above it, drying doesn't change dimensions.",
+   "Air seasoning takes months to years; kiln seasoning takes days to weeks. Drying too fast causes case hardening and cracks.",
+   "Moisture movement classes: small <3%, medium 3–4.5%, large >4.5%. Large-movement timber isn't used for cladding.",
+   "Service classes 1/2/3 relate to humidity and moisture content (≤12%, ≤20%, >20%).",
+   "Deterioration: weathering (greying), insects (death watch beetle, house longhorn) and fungi (wet and dry rot). Fire and preservation also covered."
+  ],
+  "flashcards": [
+   {
+    "term": "Anisotropic",
+    "definition": "Properties differ by direction; timber is much stronger along the grain than across it."
+   },
+   {
+    "term": "Fibre saturation point",
+    "definition": "Moisture content where cell walls are saturated but cell cavities are empty. Drying below it causes shrinkage."
+   },
+   {
+    "term": "Seasoning",
+    "definition": "Controlled drying of green timber to a suitable moisture content to reduce later movement and decay."
+   },
+   {
+    "term": "Strength class C24",
+    "definition": "Softwood with a characteristic bending strength of 24 MPa (C = coniferous/softwood, D = deciduous/hardwood)."
+   },
+   {
+    "term": "Service class",
+    "definition": "Expected moisture environment in use: 1 (≤12% MC, heated interiors), 2 (≤20%, covered), 3 (>20%, exposed)."
+   },
+   {
+    "term": "Finger jointing",
+    "definition": "Interlocking glued joints that join short lengths into longer timber members."
+   }
+  ],
+  "seminarQuestions": [
+   {
+    "question": "Why is winter felling traditionally preferred?",
+    "modelAnswer": "Not because the wood is drier (water content is similar all year), but because insect and fungal activity is lower in winter, reducing early attack while the timber seasons."
+   },
+   {
+    "question": "How would you choose timber for external cladding?",
+    "modelAnswer": "Pick a durable species with small moisture movement (e.g. western red cedar, or iroko/teak among hardwoods), seasoned properly, detailed to shed water and dry out, and treated or naturally durable for its service class. Avoid large-movement species like beech."
+   }
+  ],
+  "quiz": [
+   {
+    "question": "What does the 'D' in strength class D40 indicate?",
+    "options": [
+     "Douglas fir only",
+     "Dry timber",
+     "Durability class",
+     "Hardwood"
+    ],
+    "answer": 3,
+    "why": "C classes are softwoods and D classes are hardwoods; the number is bending strength in MPa."
+   },
+   {
+    "question": "Drying timber from 30% to 25% moisture (above its fibre saturation point) mainly causes:",
+    "options": [
+     "Strength loss",
+     "Case hardening",
+     "Large shrinkage",
+     "Little or no shrinkage"
+    ],
+    "answer": 3,
+    "why": "Shrinkage only starts once water leaves the cell walls, below the fibre saturation point."
+   },
+   {
+    "question": "What percentage of timber used in UK construction is softwood?",
+    "options": [
+     "~80%",
+     "~50%",
+     "~95%",
+     "~20%"
+    ],
+    "answer": 0,
+    "why": "The lecture states 80% of UK construction timber is softwood."
+   },
+   {
+    "question": "What is the main risk of seasoning timber too quickly?",
+    "options": [
+     "Rot",
+     "Insect attack",
+     "Case hardening and cracking",
+     "Increased strength"
+    ],
+    "answer": 2,
+    "why": "The outer layers shrink before the core, causing internal stress, case hardening and splits."
+   }
+  ],
+  "sources": [
+   "LECTURE 5 - Timber.pdf"
+  ],
+  "created": "2026-12-08"
+ },
+ {
+  "id": "ENGF0003-week-6",
+  "course": "ENGF0003",
+  "week": "Week 6: Matrices",
+  "title": "Matrices",
+  "summary": [
+   "Engineering problems such as heat distribution and motion fitting become linear systems written as A·x = b.",
+   "A 2D rotation matrix R(θ) rotates vectors; its inverse is R(−θ), which is also its transpose.",
+   "To solve a 3×3 system: check det(A) ≠ 0, build the inverse with minors and cofactors, then compute x = A⁻¹b."
+  ],
+  "keyIdeas": [
+   "Equilibrium temperature problem: each interior node equals the average of its four neighbours, which gives a linear system.",
+   "R(θ) = [[cos θ, −sin θ], [sin θ, cos θ]]; multiplying a position vector by it rotates the point about the origin.",
+   "Composing rotations: R(α)·R(β) = R(α + β). Comparing entries gives the identities cos(α+β) = cos α cos β − sin α sin β and sin(α+β) = sin α cos β + cos α sin β.",
+   "A system is non-singular (has a unique solution) when det(A) ≠ 0.",
+   "Inverse by cofactors: matrix of minors → apply the ± sign pattern → transpose (adjugate) → divide by det(A).",
+   "Fitting s = s₀ + ut + ½at² through known points gives a 3×3 system for s₀, u and a."
+  ],
+  "flashcards": [
+   {
+    "term": "Rotation matrix R(θ)",
+    "definition": "[[cos θ, −sin θ], [sin θ, cos θ]] — rotates a 2D vector anticlockwise by θ."
+   },
+   {
+    "term": "Inverse of a rotation",
+    "definition": "R(θ)⁻¹ = R(−θ) = R(θ)ᵀ: it undoes the rotation."
+   },
+   {
+    "term": "Determinant",
+    "definition": "A number from a square matrix; if it is zero the matrix has no inverse (singular system)."
+   },
+   {
+    "term": "Cofactor",
+    "definition": "A minor multiplied by (−1)^(i+j), following the checkerboard + − + sign pattern."
+   },
+   {
+    "term": "Adjugate",
+    "definition": "Transpose of the cofactor matrix. A⁻¹ = adj(A) / det(A)."
+   },
+   {
+    "term": "Non-singular system",
+    "definition": "A·x = b with det(A) ≠ 0, so there is exactly one solution x = A⁻¹b."
+   }
+  ],
+  "seminarQuestions": [
+   {
+    "question": "Why does R(α)R(β) prove the angle-sum identities?",
+    "modelAnswer": "Rotating by α then β is the same as rotating by α+β. Multiplying the two matrices gives entries like cos α cos β − sin α sin β, and setting them equal to the entries of R(α+β) gives the cos and sin addition formulas."
+   },
+   {
+    "question": "How do you know a 3×3 system has a unique solution before solving it?",
+    "modelAnswer": "Compute det(A). If it is non-zero the matrix is invertible and x = A⁻¹b is the unique solution; if it is zero there are no solutions or infinitely many."
+   }
+  ],
+  "quiz": [
+   {
+    "question": "What is the inverse of the rotation matrix R(30°)?",
+    "options": [
+     "R(−30°)",
+     "−R(30°)",
+     "R(60°)",
+     "R(30°)"
+    ],
+    "answer": 0,
+    "why": "Rotating by −30° undoes a 30° rotation; R(θ)⁻¹ = R(−θ) = R(θ)ᵀ."
+   },
+   {
+    "question": "A system A·x = b has det(A) = 0. Which is true?",
+    "options": [
+     "A has no inverse, so there isn't a unique solution",
+     "Any b gives exactly one solution",
+     "x = A⁻¹b as usual",
+     "The solution is x = 0"
+    ],
+    "answer": 0,
+    "why": "A zero determinant means A is singular."
+   },
+   {
+    "question": "R(α)·R(β) equals:",
+    "options": [
+     "R(αβ)",
+     "R(α − β)",
+     "R(α + β)",
+     "R(α) + R(β)"
+    ],
+    "answer": 2,
+    "why": "Applying two rotations one after another adds the angles."
+   },
+   {
+    "question": "In the cofactor method, after forming the cofactor matrix you:",
+    "options": [
+     "Transpose it and divide by det(A)",
+     "Add the identity matrix",
+     "Multiply it by A",
+     "Invert each entry"
+    ],
+    "answer": 0,
+    "why": "A⁻¹ = adj(A)/det(A), where adj(A) is the transposed cofactor matrix."
+   }
+  ],
+  "sources": [
+   "Week 6 - Matrices.pptx"
+  ],
+  "created": "2026-12-08"
+ },
+ {
+  "id": "ENGF0003-week-7",
+  "course": "ENGF0003",
+  "week": "Week 7: Complex Numbers",
+  "title": "Complex numbers",
+  "summary": [
+   "Complex numbers z = x + iy model impedance, waves and 2D flow; in exponential form z = r·e^(iθ).",
+   "A complex number can be written as the matrix [[x, −y], [y, x]], so complex arithmetic becomes matrix arithmetic, and |z| = 1 gives a rotation matrix.",
+   "A complex function f = u + iv is differentiable only if the Cauchy–Riemann equations hold: ∂u/∂x = ∂v/∂y and ∂u/∂y = −∂v/∂x."
+  ],
+  "keyIdeas": [
+   "Modulus |z| = √(x² + y²); argument θ = atan2(y, x); exponential form z = |z|e^(iθ).",
+   "LCR circuit: impedance Z = R + i(ωL − 1/(ωC)), magnitude |Z| = √(R² + (ωL − 1/ωC)²).",
+   "Euler's identity e^(iθ) = cos θ + i sin θ links complex exponentials to waves: the modulus gives the amplitude.",
+   "Pendulum θ'' + (g/L)θ = 0 with θ = e^(λt) gives λ = ±i√(g/L), meaning oscillation at angular frequency √(g/L).",
+   "Multiplying by e^(iθ) rotates a complex number by θ, just like the rotation matrix from week 6.",
+   "Potential flow: a complex potential w = φ + iψ gives a velocity field from the gradient of φ (e.g. a jet hitting a wall)."
+  ],
+  "flashcards": [
+   {
+    "term": "Exponential form",
+    "definition": "z = r·e^(iθ), where r = |z| and θ = arg z."
+   },
+   {
+    "term": "Euler's identity",
+    "definition": "e^(iθ) = cos θ + i·sin θ."
+   },
+   {
+    "term": "Matrix form of z = x + iy",
+    "definition": "[[x, −y], [y, x]]; with |z| = 1 it is the rotation matrix R(θ)."
+   },
+   {
+    "term": "Cauchy–Riemann equations",
+    "definition": "∂u/∂x = ∂v/∂y and ∂u/∂y = −∂v/∂x; needed for f = u + iv to be complex-differentiable."
+   },
+   {
+    "term": "Complex impedance",
+    "definition": "Z = R + iX for a circuit; the real part resists, the imaginary part (reactance) stores energy."
+   },
+   {
+    "term": "Angular frequency of a pendulum",
+    "definition": "ω = √(g/L), from λ = ±iω in the solution θ = e^(λt)."
+   }
+  ],
+  "seminarQuestions": [
+   {
+    "question": "Why do complex numbers suit waves and oscillations?",
+    "modelAnswer": "Euler's identity turns e^(iωt) into cos ωt + i sin ωt, so one exponential carries both amplitude (the modulus) and phase (the argument). Derivatives of exponentials are easy, so ODEs like the pendulum become algebra."
+   },
+   {
+    "question": "How does multiplying by e^(iθ) relate to last week's rotation matrices?",
+    "modelAnswer": "In matrix form, e^(iθ) = cos θ + i sin θ becomes [[cos θ, −sin θ], [sin θ, cos θ]], which is exactly R(θ). Multiplying a complex number by it rotates the point by θ in the plane."
+   }
+  ],
+  "quiz": [
+   {
+    "question": "What is the modulus of z = 3 + 4i?",
+    "options": [
+     "5",
+     "7",
+     "√7",
+     "1"
+    ],
+    "answer": 0,
+    "why": "|z| = √(3² + 4²) = 5."
+   },
+   {
+    "question": "e^(iπ/2) equals:",
+    "options": [
+     "−1",
+     "−i",
+     "i",
+     "1"
+    ],
+    "answer": 2,
+    "why": "cos(π/2) + i sin(π/2) = 0 + i."
+   },
+   {
+    "question": "For the pendulum θ'' + (g/L)θ = 0 with θ = e^(λt), λ is:",
+    "options": [
+     "±i√(g/L)",
+     "g/L",
+     "±√(g/L)",
+     "−g/L"
+    ],
+    "answer": 0,
+    "why": "λ² + g/L = 0, so λ = ±i√(g/L): pure oscillation."
+   },
+   {
+    "question": "The matrix form of a complex number with modulus 1 is:",
+    "options": [
+     "A rotation matrix",
+     "A singular matrix",
+     "A diagonal matrix",
+     "The identity matrix only"
+    ],
+    "answer": 0,
+    "why": "With x = cos θ and y = sin θ, [[x, −y], [y, x]] = R(θ)."
+   }
+  ],
+  "sources": [
+   "Week 7 - Complex Numbers.pptx"
+  ],
+  "created": "2026-12-08"
+ }
+]
