@@ -12,6 +12,7 @@ export type Grade = { course: string; grade: string; percent: number | null };
 export type BoardData = {
   demo: boolean;
   tokenProblem?: boolean;
+  realTimetable?: boolean;
   name: string;
   generatedAt: string;
   studyDays: string[];
@@ -133,11 +134,7 @@ export async function loadBoard(): Promise<BoardData> {
       }))
     : [];
 
-  const seminars: Seminar[] = timetableRes.status === "fulfilled" && timetableRes.value
-    ? timetableRes.value
-        .filter((e) => e.end.getTime() > now && e.start.getTime() < now + 14 * DAY)
-        .map((e) => ({ start: e.start.toISOString(), end: e.end.toISOString(), title: e.summary, location: e.location, detail: e.description }))
-    : [];
+  const seminars: Seminar[] = timetableRes.status === "fulfilled" ? upcomingSeminars(timetableRes.value) : [];
   if (!process.env.TIMETABLE_ICS_URL) errors.push("Timetable: add TIMETABLE_ICS_URL in Vercel to see seminar times.");
 
   return {
@@ -147,15 +144,33 @@ export async function loadBoard(): Promise<BoardData> {
   };
 }
 
+function upcomingSeminars(events: Awaited<ReturnType<typeof fetchTimetable>>): Seminar[] {
+  const now = Date.now();
+  return (events ?? [])
+    .filter((e) => e.end.getTime() > now && e.start.getTime() < now + 14 * DAY)
+    .map((e) => ({ start: e.start.toISOString(), end: e.end.toISOString(), title: e.summary, location: e.location, detail: e.description }));
+}
+
+// Moodle and the timetable load independently: one failing never hides the other.
 export async function safeLoadBoard(): Promise<BoardData> {
   try {
     return await loadBoard();
   } catch (e) {
     const b = sampleBoard();
-    b.tokenProblem = true;
-    b.errors = [
-      `Could not reach Moodle: ${e instanceof MoodleError || e instanceof Error ? e.message : String(e)}. Check MOODLE_TOKEN in Vercel is your current \"Moodle mobile web service\" key, then redeploy. Showing sample data.`,
-    ];
+    if (process.env.MOODLE_TOKEN?.trim()) {
+      b.tokenProblem = true;
+      b.errors = [
+        `Could not reach Moodle: ${e instanceof MoodleError || e instanceof Error ? e.message : String(e)}. Check MOODLE_TOKEN in Vercel is your current "Moodle mobile web service" key, then redeploy. Deadlines, readings and marks below are sample data.`,
+      ];
+    }
+    if (process.env.TIMETABLE_ICS_URL?.trim()) {
+      try {
+        b.seminars = upcomingSeminars(await fetchTimetable());
+        b.realTimetable = true;
+      } catch (te) {
+        b.errors.push(`Timetable: ${te instanceof Error ? te.message : String(te)}`);
+      }
+    }
     return b;
   }
 }
