@@ -2,104 +2,293 @@
  "id": "BARC0006-structures-4",
  "course": "BARC0006",
  "week": "Structural Mechanics: Lecture 4",
- "title": "Beams part B: internal forces and diagrams",
+ "title": "Beams Part B: internal forces N, V, M, shear force and bending moment diagrams",
  "summary": [
-  "Cutting a beam and drawing a free-body diagram reveals its internal forces: axial force N, shear force V and bending moment M.",
-  "Each piece of a beam in equilibrium must itself be in equilibrium, so N, V and M at a cut follow from ΣFx = 0, ΣFy = 0 and ΣM = 0.",
-  "Draw N, V and M diagrams along the beam. This module draws bending moments on the tension side, which tells you where reinforcement goes in RC beams."
+  "**Internal forces** hold a body together under load. Cut a beam anywhere and each side must be in equilibrium. The cut exposes three internal forces:",
+  "**Course sign convention:**",
+  "**Method:** find the reactions → cut at the points of interest (between every change of load) → apply ΣFx = 0, ΣFy = 0, ΣM_cut = 0 to one side → write N(x), V(x), M(x) → plot.",
+  "**Key relationships:** **dV/dx = w(x)** and **dM/dx = V(x)**.",
+  "**Point force:** a jump in V (and a kink in M). **Point moment:** a jump in M (no change in V).",
+  "**Supports:** at a pin or roller, M = 0; at a free end, V = M = 0; at a fixed support, V and M equal the reactions.",
+  "**Superposition** (for linear elastic behaviour): diagrams for combined loads = the sum of the diagrams for each load.",
+  "**Internal pins** transmit N and V but **no moment**. Each pin adds one equation (M = 0), so solve the **global** and **local** (per-element) equilibrium.",
+  "**Standard results:**"
  ],
+ "notes": "> **Before you start: what this lecture builds on**\n> - 🟢 A-level Maths: moments; equilibrium of a rigid body; differentiation and integration of polynomials; stationary points (dM/dx = 0 gives the maximum); sketching linear, quadratic and cubic graphs.\n> - 🔁 Lecture 3: reactions at supports; replacing distributed loads with resultants (wL at L/2; wL/2 at L/3); determinacy counting.\n> - 🔁 Lecture 2: stress = internal force per unit area. Internal forces are the **integrals of stresses** over a cross-section.\n> - 🔁 Lecture 1: superposition for linear elastic behaviour.\n> - 🟠 New at university: internal forces N, V and M in a beam; sign conventions for them; shear force and bending moment **diagrams**; the differential relationships dV/dx = w and dM/dx = V; internal hinges.\n\n### The big picture\n- Reactions (Lecture 3) tell you how the ground holds the beam up. To design the beam itself you need to know **what each cross-section has to carry**.\n- Imagine sawing the beam at x. Each half would fall unless the material at the cut provided:\n  - a force along the axis (**N**)\n  - a force across it (**V**)\n  - a twisting couple in the plane (**M**)\n- **These are the internal forces.** Plotting them along the beam gives the **N, V and M diagrams**, which tell you:\n  - where the beam is most stressed\n  - where it needs reinforcement\n  - where it might fail\n\n### Internal equilibrium and free body diagrams\n- A body is in equilibrium when ΣFx = 0, ΣFy = 0 and ΣM_O = 0 (\"statics as usual\").\n- **If a body in equilibrium is split into parts, each part must be in equilibrium.**\n- **The forces on one side of the cut are equal in magnitude and opposite in direction to those on the other side** (Newton's third law).\n- **Free body diagram (FBD):** a sketch of the beam (or part of it) isolated from its surroundings, showing **all** forces and moments acting on it: loads, reactions and the internal forces at any cuts.\n- The slides cut out an infinitesimal piece at each support to show that the reaction is what the beam \"feels\" there.\n\n### The three (four) internal forces 🟠\n- **Axial (normal) force N:** acts **parallel to the centre axis**. Tension pulls (+); compression pushes (−). σ = N/A.\n- **Bending moment M:** the **combination of tension and compression** across a section; one side is stretched and the other squashed.\n  - **Sagging** (smiling ∪ shape): **compression on top, tension at the bottom**.\n  - **Hogging** (frowning ∩ shape): **tension on top, compression at the bottom**.\n  - **Point of contraflexure:** a point where the bending changes from sagging to hogging (M = 0 and changing sign).\n- **Shear force V:** acts **tangentially** to the section, perpendicular to the axis. It tries to slide one side of the cut past the other.\n- **Torsion T:** twists the member about its axis. It's not used in these 2D beam problems.\n- **Link to stresses:** the internal force is the **integral of the stresses** over the section (e.g. N = ∫σ dA). A larger internal force means a larger stress. When the stress exceeds a limit (e.g. yielding), the element fails. Lecture 6 links V and M to stresses.\n\n### Sign convention for internal forces (copy exactly)\nThe slides show a small element marked \"+\" with the positive directions. In words:\n- **N: tension is positive** (arrows pointing *away* from the cut face). Compression is negative.\n- **V: positive** when it acts **downward on the right-hand face of the left segment** and **upward on the left-hand face of the right segment**. That's a clockwise-rotating pair on the element.\n- **M: positive** when **sagging**: anticlockwise on the right-hand face of the left segment, clockwise on the left-hand face of the right segment, giving tension at the bottom.\n- **Plotting:**\n  - ⊕ V is drawn above the axis and ⊖ below.\n  - **Bending moments are always drawn on the side of the beam in tension.** Sagging moments are drawn *below* the axis, hogging moments *above*. \"In some books this is different!\"\n- **At supports (from the slides):** upward reaction forces correspond to **positive shear at the left support** and **negative shear at the right support**. Clockwise reaction moments correspond to positive moment at the left support and negative moment at the right support.\n\n> **Why draw M on the tension side?** A reinforced-concrete beam needs steel wherever there is tension, because concrete cracks in tension. If the moment diagram is drawn on the tension side, **the diagram literally shows you where to put the bars**: along the bottom at midspan (sagging) and along the top over supports and cantilevers (hogging). The slide's sketch of a continuous beam's moment diagram shows \"positive bending (tension) at bottom\", with the longitudinal tension steel and shear stirrups in the reinforcement cage.\n\n### The method for N, V, M diagrams (step by step)\n1. **Reactions first** (Lecture 3 method).\n2. **Choose cuts:** one cut in each region between changes of loading (at point loads, point moments, supports, and the start or end of distributed loads). **Concentrated forces create discontinuities, so different equilibrium equations are needed on each side.**\n3. At each cut, draw the FBD of **one side** (whichever is simpler), with **N, V and M drawn in their positive directions** at the cut.\n4. Apply →+ ΣFx = 0, ↑+ ΣFy = 0 and ↺+ ΣM_cut = 0 (take moments **about the cut** so N and V drop out).\n5. Solve for N(x), V(x) and M(x). A negative answer means the force acts opposite to the positive convention.\n6. **Plot** them under the beam, aligned with it, and label the key values (at supports, under loads, maxima, contraflexure).\n\n**Useful shortcut definitions (from the slides):**\n- The **axial force** at a point = the algebraic sum of the axial forces of all forces to the right (or to the left) of that point.\n- The **shear force** at a point = the algebraic sum of all the transverse forces acting to the right (or to the left) of that point.\n- The **bending moment** at a point = the algebraic sum of the moments **about that point** of all the forces to the right (or to the left) of that point.\n\n### Example #1: axial force diagram\n- A bar loaded by F at A (pointing right, into the bar) and F at B (pointing left, into the bar). Both forces **push**, so the N diagram is **⊖ constant −F**: compression throughout.\n- **Variation of axial force:** 2F pushes at A (rightward), F acts leftward at an intermediate point, and F pushes at B (leftward).\n  - **Cut 1** (left of the intermediate load): the left part gives N = −2F.\n  - **Cut 2** (right of it): N = −F.\n  - The **N diagram steps** from −2F to −F at the intermediate load. A concentrated axial force produces a jump in N.\n\n### Example #2: simply supported beam with a point load F at a\n- Reactions (Lecture 3): **yA = F(L − a)/L**, **yB = Fa/L**, xA = 0.\n- **Cut 1** (0 < x < a), left segment:\n  - →+ ΣFx = 0: N = 0\n  - ↑+ ΣFy = 0: −V + yA = 0, so **V = yA** (constant)\n  - ↺+ ΣM_cut = 0: M − yA·x = 0, so **M(x) = yA·x** (linear)\n- **Cut 2** (a < x < L), left segment including F:\n  - ΣFy: −V − F + yA = 0, so **V = yA − F** (constant)\n  - ΣM_cut: M + F(x − a) − yA·x = 0, so **M(x) = yA·x − F(x − a)** (linear)\n- **With a = L/3:** yA = 2F/3 and yB = F/3.\n  - **N = 0** everywhere.\n  - **V = 2F/3** (⊕) from A to the load, then **V = −F/3** (⊖) to B. **The jump is F**, equal to the point load.\n  - **M(x) = (2F/3)x** on the left and **M(x) = (F/3)(L − x)** on the right (measured from B).\n  - **M_max = 2FL/9** under the load (sagging, drawn **below**, on the tension side).\n- **General result:** M_max = F·a(L − a)/L under the load. For a = L/2, **M_max = FL/4**.\n\n### Example #3: two equal point loads F at L/3 and 2L/3\n- Reactions: F at each support.\n- **V:** +F from A to L/3; **0** in the middle third; −F from 2L/3 to B.\n- **M:** rises linearly to **FL/3** at L/3, is **constant FL/3** in the middle third, then falls linearly to 0.\n- *Meaning:* the middle third is in **pure bending** (M constant, V = 0). It's the classic \"four-point bending\" test used to test materials, including in your Materials lab.\n\n### Example #5: a point moment M̄ at midspan\n- Reactions **M̄/L** (equal and opposite, forming a couple).\n- **V = M̄/L** constant along the whole beam (a point moment doesn't change V).\n- **M** rises linearly from 0 at A to **M̄/2** just left of midspan, **jumps by M̄** at the applied moment, to M̄/2 of the opposite sign, then returns linearly to 0 at B.\n- **Rule:** a concentrated moment causes a sudden jump in the bending moment diagram equal to the applied moment.\n\n### Example #6: uniformly distributed load w over L\n- Reactions: **wL/2** at each end.\n- **Cut at x** (left segment; the load on it is wx, acting at x/2):\n  - ΣFy: −V + wL/2 − wx = 0, so **V = w(L/2 − x)** (linear)\n  - ΣM_cut: M − (wL/2)x + wx(x/2) = 0, so **M = (w/2)(Lx − x²)** (parabolic)\n- **Maximum moment** where V = 0, i.e. x = L/2:\n  - **M_max = (w/2)(L²/2 − L²/4) = wL²/8**\n- V goes from +wL/2 to −wL/2 (a total change of wL, the total load). M is a parabola, sagging, drawn below.\n- 🟢 **Check with calculus:** dM/dx = (w/2)(L − 2x) = w(L/2 − x) = V ✓\n\n> **wL²/8 is the most-used formula in structural engineering.** A 6 m floor beam carrying 10 kN/m has M_max = 10 × 36/8 = 45 kNm at midspan.\n\n### Example #7: triangular load q(x) = w(1 − x/L), largest at A\n- Reactions: **yA = wL/3** and **yB = wL/6** (Lecture 3).\n- **Cut 1**, using the **right segment**, with **x measured from B** towards the left:\n  - The load on that segment is a triangle of height q = w·x/L at the cut. Its resultant is (w·x/L)(x/2), acting x/3 from the cut.\n  - ↑+ ΣFy: V + wL/6 − w(x/L)(x/2) = 0, so **V = wx²/(2L) − wL/6** (parabolic)\n  - ↺+ ΣM_C: M − (wL/6)x + w(x/L)(x/2)(x/3) = 0, so **M = −wx³/(6L) + wLx/6** (cubic)\n- **\"Find the value and position of M_max\"** (the slide's exercise; my working):\n  - dM/dx = 0: wL/6 − wx²/(2L) = 0, so x² = L²/3 and **x = L/√3 ≈ 0.577L from B** (≈ 0.423L from A).\n  - That's exactly where V = 0 ✓\n  - **M_max = (wL/6)(L/√3) − w(L/√3)³/(6L) = wL²/(6√3) − wL²/(18√3) = wL²/(9√3) ≈ 0.0642 wL²**\n- The maximum sits **closer to the heavier end** (A), but not as close as you might expect.\n\n### Example #9: cantilever, fixed at A, point load F at distance a\n- Reactions: yA = F and mA = F·a.\n- **V = F** from A to the load, **0** beyond it.\n- **M = −F·a at A** (**hogging**, drawn **on top**, the tension side), decreasing linearly to **0** at the load. **M = 0 and V = 0** from the load to the free end B.\n- *Meaning:* a cantilever's steel goes on **top**, and the critical section is at the support.\n\n### Example #10/#14 style: cantilevers and frames\n**Example #14:** an L-shaped frame. A column AC of height L, fixed at A, joined by a **rigid connection** at C to a beam CB of length 2L carrying UDL w.\n- **Reactions:**\n  - **xA = 0**\n  - ↑: yA − w(2L) = 0, so **yA = 2wL**\n  - ↺+A: MA − w(2L)L = 0, so **MA = 2wL²**\n- **Internal forces** (my working, consistent with the slide's reactions):\n  - The beam CB is a cantilever from C: V(s) = ws and M(s) = −ws²/2 (hogging), with s measured from the tip B. At C: V = 2wL and M = −2wL².\n  - The rigid joint carries M round the corner, so the column has **constant M = 2wL²** with tension on the **outer** face (the outside of the corner).\n  - Column: **N = −2wL** (compression) and V = 0.\n- A rigid joint transmits moment. A pin wouldn't (and this frame would then collapse).\n\n### Part 2: the relationships among V, M and the load w 🟢→🟠\n**Derivation** (FBD of a small segment Δx with distributed load w(x), taken **positive upward** as on the slides):\n1. **ΣFy = 0:** V + w(x)Δx − (V + ΔV) = 0, so **ΔV = w(x)Δx**. Divide by Δx and let Δx → 0:\n   - **dV(x)/dx = w(x)**: *\"the distributed load is the derivative of the shear.\"*\n2. **ΣM_O = 0** (about the right end of the segment): −VΔx − M − w(x)Δx·(Δx/2) + (M + ΔM) = 0, so ΔM = VΔx + ½w(x)(Δx)². Divide by Δx and let Δx → 0 (the ½wΔx term vanishes):\n   - **dM(x)/dx = V(x)**: *\"the shear is the derivative of the bending moment.\"*\n\n> **Why this is so powerful:** it's the same calculus as displacement → velocity → acceleration. Load, shear and moment are linked by integration. You can sketch the diagrams' **shapes** without writing any equations, then use areas to get the values.\n\n**Consequences (memorise these):**\n- dM/dx = V:\n  - M parabolic → V linear\n  - M linear → V constant\n  - M constant → V = 0\n  - **M_max or M_min → V(x) = 0**\n- dV/dx = w:\n  - V parabolic → w linear (triangular load)\n  - V linear → w constant (distributed load)\n  - V constant → w = 0 (only concentrated loads)\n- **Each diagram is one order higher than the one before:**\n  - w(x) = 0 → V constant → M linear\n  - w(x) = constant → V linear → M parabolic\n  - w(x) = linear → V parabolic → M cubic\n\n### Tips for drawing the diagrams (from the slides)\n**Shear force diagrams:**\n- The **slope of the V diagram = the intensity of the distributed load** at that point (w positive upwards).\n- The **change in shear between C and D = the area under the load diagram** (plus any concentrated forces) between them: ΔV = V_D − V_C = ∫ w(x) dx.\n- With no load, V is a horizontal line.\n\n**Bending moment diagrams:**\n- The **slope of the M diagram = the shear V** at that point. **Where V = 0, M is a maximum or minimum.**\n- The **change in moment between C and D = the area under the shear diagram**: ΔM = M_D − M_C = ∫ V(x) dx.\n  - Example: under a UDL, the area of the V triangle from 0 to L/2 is ½ · (wL/2) · (L/2) = wL²/8 = M_max ✓\n- Where V = 0 over a stretch, M is a horizontal line.\n\n**Concentrated forces and moments:**\n- A **concentrated force** creates a **sudden jump in the shear diagram**: an upward force shifts it up and a downward force shifts it down. The moment diagram has **no jump**, only a **change of slope (kink)**.\n- A **concentrated moment** creates a **sudden jump in the bending moment diagram**. The shear diagram doesn't change there.\n\n**Shear forces and moments at supports:**\n- **Fixed support:** |V| = the reaction force and |M| = the reaction moment.\n- **Simple support (pin or roller):** |V| = the reaction force and **M = 0**.\n- **Free end:** **V = 0 and M = 0**.\n\n**Others:**\n- Point loads give **straight-line M diagrams** that change direction under the loads. UDLs give **parabolic** M diagrams.\n- Point loads on horizontal beams give **horizontal V lines with vertical jumps**. UDLs give **sloping straight V lines**.\n- **The maximum bending moment occurs where the shear force is zero** (or changes sign at a point load).\n\n### Principle of superposition (🔁 Lecture 1)\n- Where behaviour is **linear elastic**, the effect of several loads acting together = **the sum of the effects of each load acting alone**. This applies to displacements and to **all internal forces** (N, V, M).\n- **Slide example:** two point loads F at the thirds (M = FL/3 flat middle) + a UDL w (M = wL²/8 parabola) = reactions **wL/2 + F** and an M diagram that is the **sum** of the two shapes.\n- *Use:* break complicated loading into standard cases you already know.\n\n### Intermediate supports: internal pins (hinges)\n- Complex structures are made of elements joined by **internal supports**.\n- **An internal pin transfers shear and axial force but no moment (M = 0 at the pin).**\n- Solve **globally** (the whole structure) **and locally** (each element isolated, with the interaction forces at the pin, equal and opposite on the two sides). Draw the N, V and M diagrams element by element.\n\n### Example #12: beam with an internal pin (fully worked, slide values)\n**Setup:**\n- **Fixed at A** (xA, yA, MA); internal pin at B (4 m from A); roller at C (2 m beyond B).\n- A **10 kN inclined load** at 2 m from A, with slope **3-4-5**: vertical component 10 × 4/5 = 8 kN, horizontal component 10 × 3/5 = 6 kN.\n- A **4 kN/m UDL** on BC.\n\n**Step 1, global:**\n- →+: xA − 10 × (3/5) = 0\n- ↑+: yA + yC − 10 × (4/5) − 4 × 2 = 0\n- ↺+A: −MA − 10 × (4/5) × 2 − 4 × 2 × 5 + yC·6 = 0\n- **Four unknowns (xA, yA, MA, yC) and three equations.** Is it indeterminate? No: **\"What additional information do we have?\"** The pin at B gives **M_B = 0**, one more equation. With n = 2 parts and r = 4 + 2 pin forces = 6 = 3n, it is **determinate**.\n\n**Step 2, separate the elements:**\n- **Segment BC:**\n  - →+: xB = 0\n  - ↑+: yB − 4 × 2 + yC = 0\n  - ↺+B: −4 × 2 × 1 + yC·2 = 0, so **yC = 4 kN** and **yB = 4 kN**\n- **Segment AB:**\n  - →+: xA − 10(3/5) − xB = 0, so **xA = 6 kN**\n  - ↑+: yA − 10(4/5) − yB = 0, so **yA = 12 kN**\n  - ↺+A: −MA − 10(4/5)·2 − yB·4 = 0, so **MA = −32 kNm** (acts opposite to the assumed direction)\n- **Global check:** yA + yC = 16 = 8 + 8 ✓\n\n**Diagrams:**\n- **N:** **−6 kN** (compression, ⊖) from A to the load, then **0**.\n- **V:** **+12 kN** from A to the load; **+4 kN** from the load to B; on BC, **linear from +4 kN at B to −4 kN at C**.\n- **M (with x measured from B towards A):**\n  - **M(x) = 4x** for 0 ≤ x ≤ 2, so **8 kNm** at the load\n  - **M(x) = 4x + 8(x − 2) = 12x − 16** for 2 ≤ x ≤ 4, so **32 kNm** at A\n  - Both are **hogging** (drawn on top), as the slide shows.\n  - **M = 0 at B** (pin).\n  - On BC, a sagging parabola with **M_max = 4 × 2²/8 = 2 kNm** at its midspan.\n\n### Worksheet 4: practice problems\n⚠️ **No official solutions for Worksheet 4 were on Moodle when these notes were written.** The answers below are my own, checked numerically. Compare them with the official ones when they appear. The reactions match the official Worksheet 3 solutions. **Try each problem before reading the answer.**\n\n**Problem 1:** simply supported beam with UDL w over L.\n- Reactions wL/2 each.\n- **V = w(L/2 − x)**: from +wL/2 to −wL/2, zero at midspan.\n- **M = (w/2)(Lx − x²)**: parabola, **M_max = wL²/8** at L/2, sagging.\n\n**Problem 2.1:** 8 m span; 10, 20 and 30 kN at 2, 4 and 6 m. Reactions **yA = 25 kN** and **yB = 35 kN**.\n- **V:** +25 (0–2 m), +15 (2–4), −5 (4–6), −35 (6–8). The jumps equal the loads.\n- **M:** 0, **50** (2 m), **80** (4 m), **70** (6 m), 0 kNm.\n- **M_max = 80 kNm at 4 m**, where V changes sign. All sagging.\n\n**Problem 2.2:** B at 6 m; 100 kN at 3 m; 20 kN at the 8 m tip. Reactions **yA = 43.33 kN** and **yB = 76.67 kN**.\n- **V:** +43.33 (0–3), −56.67 (3–6), +20 (6–8).\n- **M:**\n  - **+130 kNm at 3 m** (sagging)\n  - **−40 kNm at B** (hogging: 20 × 2)\n  - 0 at the tip\n- **Contraflexure at x ≈ 5.29 m**: 130 − 56.67(x − 3) = 0.\n\n**Problem 2.3:** UDL 2 kN/m over 6 m; B at 4 m. Reactions **yA = 3 kN** and **yB = 9 kN**.\n- **V:** 3 − 2x, so zero at **x = 1.5 m**, −5 just left of B, **+4** just right of B, then down to 0 at the tip.\n- **M:**\n  - M = 3x − x², so **M_max = 2.25 kNm at 1.5 m** (sagging)\n  - **−4 kNm at B** (hogging: 2 × 2 × 1)\n  - **Contraflexure at x = 3 m**\n\n**Problem 2.4:** B at 7 m; 20 kN at 2 m; 30 kN at 5 m; 5 kN/m from 5 to 9 m. Reactions **yA = 22.86 kN** and **yB = 47.14 kN**.\n- **V:**\n  - +22.86 (0–2)\n  - +2.86 (2–5)\n  - −27.14 at 5⁺, sloping (−5 kN/m) to **−37.14 just left of B**\n  - **+10.0** just right of B, sloping to 0 at 9 m\n- **M:**\n  - **45.71 kNm** (2 m)\n  - **M_max = 54.29 kNm at 5 m** (V changes sign)\n  - **−10.0 kNm at B** (hogging: 5 × 2 × 1)\n  - **Contraflexure at x ≈ 6.73 m**\n\n**Problem 3:** three-pinned portal frame.\n- Pins at the bases **A** and **E**; an **internal pin at C** (midspan of the 8 m beam BD); 10 kN at C. I assumed both columns are 3 m (only DE's height is labelled; the drawing shows them equal).\n- **Determinacy:** 4 reactions (xA, yA, xE, yE) and 3 global equations + 1 from M_C = 0, so **determinate**.\n- **Reactions:**\n  - By symmetry, **yA = yE = 5 kN**.\n  - Left part ABC, moments about C: yA·4 − xA·3 = 0, so **xA = 6.67 kN** (inward).\n  - Likewise **xE = 6.67 kN** (inward).\n  - Like an arch, the frame pushes **outward** on its supports, so the supports push **inward**.\n- **Internal forces:**\n  - **Columns:** N = −5 kN (compression); |V| = 6.67 kN; M linear from 0 at the base to **20 kNm** at B and D (6.67 × 3), tension on the **outer** face.\n  - **Beam:** N = −6.67 kN (compression); V = +5 kN on BC and −5 kN on CD; M = 20 − 5s (s from B), so **20 kNm hogging** at B and D, falling linearly to **0 at C** (the pin).\n\n### ⚠️ Common mistakes and misconceptions\n- **Taking moments about a support instead of about the cut** when finding M(x). Take moments **about the cut** so N and V vanish.\n- **Forgetting the jump** in V at a point load or support reaction (or adding a jump in M at a point *force*: there's only a kink).\n- **Using the wrong resultant for the partial load** on a cut segment: on a cut of length x under a UDL the load is **wx at x/2**, not wL.\n- **Looking for M_max at midspan** for unsymmetrical loading. It's where **V = 0** (Example 7: 0.423L from A; Problem 2.3: 1.5 m).\n- **Drawing M on the compression side.** This course draws M on the **tension side** (hogging above, sagging below).\n- **Ignoring hogging moments** over supports of overhanging beams. These are often the governing design moments (Problem 2.2: −40 kNm).\n- **Giving an internal pin a moment.** M = 0 at a hinge.\n\n### Assumptions and limitations\n- **Linear elastic, small deflections:** needed for superposition and for writing equilibrium on the undeformed shape.\n- **Statically determinate structures only.** Indeterminate beams (fixed–fixed, continuous) need compatibility equations (later modules).\n- **Slender beams:** the 1D line model (N, V, M) ignores local stress concentrations at supports and loads.\n\n### Connections\n- **Lecture 2:** N, V and M produce the stresses whose principal values decide cracking and yielding. Bending gives σ = My/I (Lecture 6).\n- **Lecture 3:** the reactions are always step 1.\n- **ENGF0003:** dM/dx = V and dV/dx = w are differential equations. Integrating twice more gives the deflection (EI y″ = M), an ODE you'll meet in Mechanics.\n- **Materials:** concrete cracks in tension, so the steel follows the tension side of the M diagram; steel I-sections put material far from the neutral axis where bending stress is largest.\n- **Architecture:** structural depth follows the moment diagram. Fish-belly and tapered beams, deep sections over supports, and bridge girders deeper at the piers are all M diagrams made visible. The three-pinned frame (Problem 3) behaves like an **arch**, pushing outwards on its feet.\n- **Computation:** Grasshopper/Karamba3D or any FEM program draws these diagrams. Your hand diagram is the check that the model is right.\n\n### Try it in MATLAB: plot V and M for Worksheet 4, Problem 2.4\n```matlab\nL = 9; B = 7;                          % pin at x=0, roller at x=7 m\nx  = linspace(0, L, 2001);\nyA = 22.857; yB = 47.143;              % reactions (kN) from Worksheet 3\nH  = @(z) double(z > 0);               % step function: 1 to the right of a point\nl  = min(max(x - 5, 0), 4);            % loaded length of the 5 kN/m UDL left of x\nV  = yA + yB*H(x-B) - 20*H(x-2) - 30*H(x-5) - 5*l;\nM  = yA*x + yB*(x-B).*H(x-B) - 20*(x-2).*H(x-2) - 30*(x-5).*H(x-5) - 5*l.*(x-5-l/2);\nsubplot(2,1,1), plot(x, V), grid on, ylabel('V (kN)')\nsubplot(2,1,2), plot(x, -M), grid on, ylabel('M (kNm), tension side down')\n[Mmax, i] = max(M)                     % 54.29 kNm at x(i) = 5 m\n```\n- `H(z)` is a **Heaviside (step) function**: each load only \"switches on\" to the right of where it acts. That's the \"sum of forces to the left of the cut\" rule written as code.\n- `l` is how much of the UDL lies left of x (clipped between 0 and 4 m). Its resultant is 5·l, acting at the middle of that loaded length.\n- Plotting **−M** puts sagging moments below the axis, matching the course's tension-side convention.",
  "keyIdeas": [
-  "Find support reactions first: for a point load F at distance a on a simply supported span L, yA = F(L−a)/L and yB = Fa/L.",
-  "Shear at a point = algebraic sum of the forces on one side; moment = algebraic sum of the moments of the forces on one side.",
-  "Under point loads, V is constant between loads and jumps at each load; M is linear between loads.",
-  "With F at L/3: V = 2F/3 then −F/3; peak M = 2FL/9 under the load.",
-  "Sagging puts the bottom in tension; hogging puts the top in tension. Where it switches is the point of contraflexure.",
-  "Internal forces are integrals of stresses over the section, so bigger internal forces mean bigger stresses; past the limit, the material yields."
+  "Load path: **external load → reactions → internal forces → stresses** (σ = N/A for axial; bending stresses in Lecture 6).",
+  "**Hogging** (tension at the top) vs **sagging** (tension at the bottom). A **point of contraflexure** is where M changes sign.",
+  "Drawing M on the tension side tells a reinforced-concrete designer where to put the **steel bars** (bottom at midspan, top over supports).",
+  "The shear and bending moment diagrams are *the* calculation skill of this module. Practise until you can sketch them from the load diagram alone."
  ],
  "flashcards": [
   {
-   "term": "Free-body diagram",
-   "definition": "A sketch of a body (or part of one) isolated from its surroundings, showing all forces and moments on it."
+   "term": "Three internal forces in a 2D beam",
+   "definition": "N (axial/normal), V (shear) and M (bending moment); also torsion T in 3D."
   },
   {
-   "term": "Axial (normal) force N",
-   "definition": "Internal force parallel to the member's axis. Tension positive, compression negative."
+   "term": "Sign convention for N",
+   "definition": "Tension positive, compression negative."
   },
   {
-   "term": "Shear force V",
-   "definition": "Internal force perpendicular to the member's axis = sum of transverse forces on one side of the cut."
+   "term": "Sign convention for V",
+   "definition": "Positive when downward on the right-hand face of the left segment (upward on the left face of the right segment)."
   },
   {
-   "term": "Bending moment M",
-   "definition": "Internal moment = sum of moments on one side of the cut; causes tension on one face and compression on the other."
+   "term": "Sign convention for M",
+   "definition": "Positive = sagging (tension at the bottom)."
+  },
+  {
+   "term": "Which side are moment diagrams drawn on?",
+   "definition": "The tension side: sagging below the axis, hogging above."
   },
   {
    "term": "Sagging vs hogging",
-   "definition": "Sagging: concave up, bottom in tension. Hogging: concave down, top in tension."
+   "definition": "Sagging: tension at the bottom, compression on top (∪). Hogging: tension on top (∩)."
   },
   {
    "term": "Point of contraflexure",
-   "definition": "Where the bending moment changes sign, i.e. bending switches between sagging and hogging."
+   "definition": "Where the bending moment changes sign (sagging ↔ hogging); M = 0."
+  },
+  {
+   "term": "dV/dx",
+   "definition": "= w(x), the distributed load (positive upward)."
+  },
+  {
+   "term": "dM/dx",
+   "definition": "= V(x), the shear force."
+  },
+  {
+   "term": "Where is M maximum?",
+   "definition": "Where V = 0 (or changes sign at a point load)."
+  },
+  {
+   "term": "ΔV between two points",
+   "definition": "= the area under the load diagram (plus concentrated forces)."
+  },
+  {
+   "term": "ΔM between two points",
+   "definition": "= the area under the shear diagram."
+  },
+  {
+   "term": "Order of the diagrams",
+   "definition": "w = 0 → V constant → M linear; w constant → V linear → M parabolic; w linear → V parabolic → M cubic."
+  },
+  {
+   "term": "Effect of a point force",
+   "definition": "A jump in V; a kink (change of slope) in M, but no jump."
+  },
+  {
+   "term": "Effect of a point moment",
+   "definition": "A jump in M; no change in V."
+  },
+  {
+   "term": "M at a pin or roller support",
+   "definition": "Zero (M = 0); V equals the reaction."
+  },
+  {
+   "term": "Free end",
+   "definition": "V = 0 and M = 0."
+  },
+  {
+   "term": "UDL on a simply supported beam",
+   "definition": "V = w(L/2 − x); M = (w/2)(Lx − x²); M_max = wL²/8 at midspan."
+  },
+  {
+   "term": "Point load F at a on span L",
+   "definition": "M_max = Fa(L − a)/L under the load; FL/4 at midspan; 2FL/9 at a = L/3."
+  },
+  {
+   "term": "Cantilever, tip load F at distance a",
+   "definition": "V = F; M = −Fa at the fixed end (hogging)."
+  },
+  {
+   "term": "Triangular load w(1 − x/L): M_max",
+   "definition": "wL²/(9√3) ≈ 0.064wL², at L/√3 from the zero end (0.423L from the heavy end)."
+  },
+  {
+   "term": "Internal pin",
+   "definition": "Transfers N and V but no moment; gives an extra equation M = 0."
+  },
+  {
+   "term": "Principle of superposition",
+   "definition": "For linear elastic behaviour, effects of loads add: diagrams for combined loads = the sum of the individual diagrams."
+  },
+  {
+   "term": "Why draw M on the tension side?",
+   "definition": "It shows where reinforced-concrete beams need tension steel (bottom at midspan, top over supports)."
   }
  ],
  "seminarQuestions": [
   {
-   "question": "Why draw bending moment diagrams on the tension side?",
-   "modelAnswer": "It shows at a glance which face of the beam is in tension, which is where concrete cracks and where steel reinforcement must go. Some textbooks use the opposite convention, so always state yours."
+   "question": "Derive V(x) and M(x) for a simply supported beam with a UDL w and find M_max.",
+   "modelAnswer": "Reactions wL/2. Cut at x (left segment): −V + wL/2 − wx = 0 gives V = w(L/2 − x). M − (wL/2)x + wx·x/2 = 0 gives M = (w/2)(Lx − x²). V = 0 at x = L/2, so M_max = wL²/8."
   },
   {
-   "question": "How do you draw shear and moment diagrams for a simply supported beam with one point load?",
-   "modelAnswer": "1) Find the reactions from equilibrium. 2) Cut the beam either side of the load and write V and M for each segment. 3) V is constant in each segment and jumps by F under the load. 4) M rises linearly from zero at each support to its peak under the load (Fa(L−a)/L), drawn on the tension (bottom) side."
+   "question": "Derive dV/dx = w and dM/dx = V from a small beam element.",
+   "modelAnswer": "ΣFy on Δx: V + wΔx − (V + ΔV) = 0, so ΔV/Δx = w → dV/dx = w. Moments: −VΔx − M − wΔx·Δx/2 + M + ΔM = 0, so ΔM/Δx = V + ½wΔx → dM/dx = V as Δx → 0."
+  },
+  {
+   "question": "A simply supported beam (L) has F at a = L/3. Give the V and M diagrams.",
+   "modelAnswer": "yA = 2F/3 and yB = F/3. V = +2F/3 for x < L/3 and −F/3 after (a jump of F). M = (2F/3)x rising to 2FL/9 under the load, then (F/3)(L − x) back to 0. Sagging, drawn below."
+  },
+  {
+   "question": "Worksheet 4, 2.2: B at 6 m, 100 kN at 3 m, 20 kN at 8 m. Find the key moments and the contraflexure point.",
+   "modelAnswer": "yA = 43.33 and yB = 76.67 kN. M(3) = 130 kNm sagging; M(B) = −40 kNm hogging (20 × 2). Between 3 and 6 m, M = 130 − 56.67(x − 3) = 0 at x ≈ 5.29 m."
+  },
+  {
+   "question": "For the triangular load w(1 − x/L) on a simply supported beam, find M_max.",
+   "modelAnswer": "With x from B: M = wLx/6 − wx³/(6L). dM/dx = 0 gives x = L/√3 (0.577L from B, 0.423L from A). M_max = wL²/(9√3) ≈ 0.0642wL²."
+  },
+  {
+   "question": "Example 12: why is the beam with a fixed end, an internal pin and a roller determinate even though it has 4 reactions?",
+   "modelAnswer": "The internal pin adds the condition M_B = 0. Splitting at B gives 2 parts × 3 equations = 6 equations, for 4 reactions + 2 pin forces (xB, yB) = 6 unknowns."
+  },
+  {
+   "question": "Why does a concentrated moment cause a jump in M but not in V?",
+   "modelAnswer": "Equilibrium of a tiny element around the point: ΣFy has no contribution from a couple, so V is continuous. ΣM includes the applied moment, so M jumps by that amount."
+  },
+  {
+   "question": "Worksheet 4, Problem 3: find the reactions for the three-pinned portal (8 m span, 3 m columns, 10 kN at the crown pin).",
+   "modelAnswer": "Symmetry gives yA = yE = 5 kN. Moments about C for the left half: 5·4 − xA·3 = 0, so xA = 6.67 kN inward; same at E. Columns: M up to 20 kNm at the knees, which decreases to 0 at C."
   }
  ],
  "quiz": [
   {
-   "question": "Simply supported beam of span L with point load F at L/3 from support A. What is reaction yA?",
+   "question": "What is the maximum bending moment in a simply supported beam with UDL w over span L?",
    "options": [
-    "F/3",
-    "2F/3",
-    "F",
-    "F/2"
+    "wL²/2",
+    "wL²/8",
+    "wL²/4",
+    "wL/4"
    ],
    "answer": 1,
-   "why": "yA = F(L−a)/L = F(2L/3)/L = 2F/3."
+   "why": "At midspan, where V = 0."
   },
   {
-   "question": "For the same beam, the maximum bending moment is:",
+   "question": "dM/dx equals:",
    "options": [
-    "FL/4",
-    "FL/9",
-    "FL/3",
-    "2FL/9"
+    "w(x)",
+    "0",
+    "N(x)",
+    "V(x)"
    ],
    "answer": 3,
-   "why": "M = yA × a = (2F/3)(L/3) = 2FL/9, under the load."
+   "why": "The shear is the derivative of the moment."
   },
   {
-   "question": "Between two point loads with no load in between, the shear force is:",
+   "question": "A concentrated downward force on a beam causes:",
    "options": [
-    "Constant",
-    "Parabolic",
-    "Linear",
-    "Zero"
+    "A downward jump in V and a kink in M",
+    "No change in V",
+    "A jump in M",
+    "A jump in N"
    ],
    "answer": 0,
-   "why": "With no load between them, V doesn't change; M varies linearly."
+   "why": "The jump in V equals the force."
   },
   {
-   "question": "A point where bending changes from sagging to hogging is called:",
+   "question": "A concentrated (point) moment causes:",
    "options": [
-    "Principal plane",
-    "Support reaction",
-    "Point of contraflexure",
-    "Neutral axis"
+    "Nothing",
+    "A kink in V",
+    "A jump in M, no change in V",
+    "A jump in V"
    ],
    "answer": 2,
-   "why": "That's the definition of contraflexure."
+   "why": "Couples don't affect the force balance."
+  },
+  {
+   "question": "In this course, bending moment diagrams are drawn:",
+   "options": [
+    "Always below the axis",
+    "On the compression side",
+    "Always above the axis",
+    "On the tension side"
+   ],
+   "answer": 3,
+   "why": "Sagging below, hogging above."
+  },
+  {
+   "question": "What is M at a pin or roller end support?",
+   "options": [
+    "Maximum",
+    "0",
+    "wL²/8",
+    "The reaction"
+   ],
+   "answer": 1,
+   "why": "Simple supports carry no moment."
+  },
+  {
+   "question": "What shape is the M diagram under a uniformly distributed load?",
+   "options": [
+    "Parabolic",
+    "Cubic",
+    "Constant",
+    "Linear"
+   ],
+   "answer": 0,
+   "why": "One order higher than V (linear)."
+  },
+  {
+   "question": "An internal pin transmits:",
+   "options": [
+    "Nothing",
+    "Only M",
+    "N, V and M",
+    "N and V, no M"
+   ],
+   "answer": 3,
+   "why": "M = 0 at a hinge."
+  },
+  {
+   "question": "Cantilever with tip load F at distance a: the moment at the fixed end is:",
+   "options": [
+    "F/a",
+    "Fa, hogging",
+    "0",
+    "Fa, sagging"
+   ],
+   "answer": 1,
+   "why": "Tension on top."
+  },
+  {
+   "question": "Under a triangular load, V is ___ and M is ___:",
+   "options": [
+    "Parabolic, cubic",
+    "Cubic, quartic",
+    "Constant, linear",
+    "Linear, parabolic"
+   ],
+   "answer": 0,
+   "why": "Each integration raises the order by 1."
   }
  ],
  "sources": [
   "04_BARC0006_Lecture_4.pdf"
  ],
- "created": "2026-12-08"
+ "sourceFiles": [
+  {
+   "name": "04_BARC0006_Lecture_4.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565704/mod_resource/content/5/04_BARC0006_Lecture_4.pdf?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "04_BARC0006_Worksheet_4.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565707/mod_resource/content/4/04_BARC0006_Worksheet_4.pdf?forcedownload=1"
+  },
+  {
+   "name": "03_BARC0006_Lecture_3.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565697/mod_resource/content/7/03_BARC0006_Lecture_3.pdf?forcedownload=1"
+  },
+  {
+   "name": "03_BARC0006_Worksheet_3 - Solutions.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565702/mod_resource/content/5/03_BARC0006_Worksheet_3%20-%20Solutions.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-08",
+ "lecturer": "Dr Fabio Freddi"
 }

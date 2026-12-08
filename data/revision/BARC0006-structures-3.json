@@ -2,105 +2,291 @@
  "id": "BARC0006-structures-3",
  "course": "BARC0006",
  "week": "Structural Mechanics: Lecture 3",
- "title": "Beams part A: loads, limit states and structural forms",
+ "title": "Beams Part A: loads, supports, reactions, determinacy and stability",
  "summary": [
-  "Loads are dead (permanent self-weight), live (changeable use, from design standards) or environmental (wind, snow, temperature, earthquake, flood).",
-  "Any distributed load can be replaced by a single resultant: its magnitude is the area under the load diagram, acting at that area's centroid.",
-  "Structures are designed against Ultimate Limit States (collapse or instability) and Serviceability Limit States (too much deflection or vibration)."
+  "**Loads** come in three categories: **dead** (permanent self-weight), **live** (people and furniture; values from design codes) and **environmental** (wind, snow, temperature, earthquake, floods).",
+  "Loads can be **point loads** (N, kN), **line loads** (N/mm, kN/m) or **area loads** (N/mm², kN/m²).",
+  "Any **distributed load** q(x) can be replaced by a single **resultant**:",
+  "**Limit states:** the **ULS** (collapse or instability) and the **SLS** (deflection or vibration: unusable but not dangerous).",
+  "**Supports:**",
+  "**Method for reactions:** identify the supports → name the unknowns → resolve forces → apply ΣFx = 0, ΣFy = 0, ΣM_A = 0.",
+  "**Determinacy:** r = 3n means determinate; r > 3n means indeterminate (degree r − 3n).",
+  "**Stability:** r < 3n means unstable. Even with r ≥ 3n, a structure is unstable if the reactions are all **parallel** or **concurrent**."
  ],
+ "notes": "> **Before you start: what this lecture builds on**\n> - 🟢 A-level Maths (Mechanics): moments = force × perpendicular distance; equilibrium of a rigid body; resolving forces; centre of mass of a uniform rod or triangle.\n> - 🟢 A-level Maths (Pure): integration of polynomials; area under a curve.\n> - 🔵 Further Maths (Mechanics, if covered): centre of mass by integration, x̄ = ∫x dm / ∫dm. That's exactly the resultant-position formula here.\n> - 🔁 Lecture 1: forces as vectors; resultants; moments; equilibrium ΣF = 0, ΣM = 0.\n> - 🟠 New at university: load categories and design codes; limit states; idealised supports and their reactions; free body diagrams of beams; static determinacy and stability counting.\n\n### The big picture\nEvery structure has one job: carry **external loads** safely to the ground. Analysis follows a chain:\n1. **Loads**: what acts on the structure.\n2. **Reactions**: how the supports push back.\n3. **Internal forces** (Lecture 4): how the load travels through each member.\n4. **Stresses** (Lecture 2): whether the material can take it.\n\nThis lecture covers steps 1–2. Example: the Forth Bridge (cantilever truss): its loads go through its members to its piers.\n\n### Part 1: Loads\n#### Dead loads (self-weight, permanent partitions, finishes)\n- **Permanent** loads that act on the structure for its entire life span.\n- **Self-weight of a member = volume × unit weight.**\n- **Worked example (from the slide):** a 5 m reinforced-concrete beam with cross-section 0.25 m × 0.50 m and unit weight 25 kN/m³.\n  - Self-weight per metre = 0.25 × 0.50 × 25 = **3.125 kN/m**\n  - Units check: m × m × kN/m³ = kN/m ✓\n  - The whole beam weighs 3.125 × 5 = 15.6 kN.\n  - Note the answer is **per metre**: a dead load on a beam is a **line load** (kN/m).\n\n#### Live (imposed) loads (people, cars, movable partitions and furniture)\n- **Temporary and changeable** in magnitude and position.\n- **Assumed by the designer**, using minimum values from **design standards** (Eurocode 1 in the UK), depending on use:\n  - office: 2.5 kN/m²\n  - dance floor: 5 kN/m² (people jumping and crowding)\n- Why designers must think about the **worst arrangement**: live loads can be anywhere, so you check different patterns.\n\n#### Environmental loads\n- From weather, topography and other natural phenomena:\n  - wind\n  - snow\n  - temperature changes (thermal expansion and contraction push on the supports)\n  - earthquakes\n  - floods and hydrostatic pressure\n\n#### Load types by geometry\n- **Concentrated (point) load:** N or kN, acting at a point (an idealisation: a column landing on a beam).\n- **Distributed load across a length:** N/mm or kN/m (a floor strip carried by a beam).\n- **Distributed load over an area:** N/mm² or kN/m² (a floor slab).\n\n> **Area load → line load:** a beam carrying a strip of floor of width b (\"tributary width\") gets w = (area load) × b. An office floor at 2.5 kN/m² over a 3 m strip gives 7.5 kN/m on the beam.\n\n### Resultant of a distributed load 🟢🔵\n**Any distributed load has a resultant with a magnitude and a position.** For a load intensity q(x) (or p(x)):\n- **Magnitude:** **R = ∫₀ᴸ q(x) dx** (the area under the load diagram)\n- **Position:** **x̄ = ∫₀ᴸ x q(x) dx / ∫₀ᴸ q(x) dx** (the centroid of the load diagram)\n\n> **Why the position formula works:** the resultant must produce the *same moment* about the origin as the real load. Each slice q(x)dx at distance x gives a moment x·q(x)dx, so the total is ∫x q(x)dx. Setting R·x̄ equal to that moment gives x̄ = ∫x q dx / R. It's the same as finding a centre of mass, with q playing the role of mass per length.\n\n**Derivations** (from Dr Freddi's handwritten notes, *Integration of distributed loads*):\n\n**1) Uniform load, q(x) = w (constant):**\n- R = ∫₀ᴸ w dx = w[x]₀ᴸ = **wL**\n- x̄ = ∫₀ᴸ wx dx / ∫₀ᴸ w dx = w(L²/2)/(wL) = **L/2**\n\n**2) Linear load increasing from 0 at x = 0 to w at x = L, q(x) = w x/L:**\n- R = ∫₀ᴸ w(x/L) dx = (w/L)[x²/2]₀ᴸ = wL²/(2L) = **wL/2**\n- x̄ = ∫₀ᴸ (w/L)x² dx / ∫₀ᴸ (w/L)x dx = (L³/3)/(L²/2) = **2L/3**: the resultant sits two-thirds of the way towards the large end.\n\n**3) Linear load decreasing from w at x = 0 to 0 at x = L, q(x) = w(1 − x/L):**\n- Check the ends: x = 0 gives q = w; x = L gives q = 0 ✓\n- R = w[∫₀ᴸ dx − ∫₀ᴸ (x/L) dx] = w[L − L²/(2L)] = **wL/2**\n- x̄ = [∫₀ᴸ x dx − ∫₀ᴸ (x²/L) dx] / [∫₀ᴸ dx − ∫₀ᴸ (x/L) dx] = (L²/2 − L²/3)/(L − L/2) = (L²/6)/(L/2) = **L/3**\n- **Rule:** a triangular load's resultant is **½ × base × height**, acting **⅓ of the length from the tall end**.\n\n**4) Combined (uniform w₁ plus triangular w₂ decreasing from A):** treat each part separately (superposition):\n- w₁L at L/2\n- w₂L/2 at L/3 from A\n\n**Worksheet 3, Problem 3** (official answer: **6.480 kN, 6 m**):\n- **Question:** p(x) = 160x N/m on a 9 m beam (from 0 at x = 0 to 1440 N/m at x = 9 m).\n- F_R = area of the triangle = ½ × 9 m × 1440 N/m = **6480 N = 6.480 kN**\n- x̄ = ∫₀⁹ x(160x) dx / ∫₀⁹ 160x dx = 2L/3 = **6 m**\n- Check by integration: ∫₀⁹ 160x² dx = 160 × 243 = 38 880 N·m, and 38 880/6480 = 6 m ✓\n\n### What do we design for? Limit states 🟠\n- **Failure** is defined through **limit states**: conditions we don't want the structure to reach or exceed.\n- **Ultimate Limit State (ULS) = collapse or instability:**\n  - **Collapse** comes from material failure (excessive stress, see Lecture 2).\n  - **Instability** is failure to maintain equilibrium, or the structure becoming a **mechanism**.\n- **Serviceability Limit State (SLS):** the structure is unusable but not dangerous, e.g. **excessive deflection** or **vibration** (the lecture shows a stadium vibrating under crowds).\n- 🔁 Materials lectures: ULS uses strength (f_y, f_ck); SLS uses stiffness (E).\n\n### Structural forms and members\n- **Forms:**\n  - **Trusses** (e.g. Warren truss): triangulated bars carrying axial forces.\n  - **Cable-stayed** (Millau Viaduct; Renault Centre, Swindon).\n  - **Beams:** bending about the **neutral axis**, with compression on one side and tension on the other.\n  - **Frames:** beams and columns rigidly joined.\n  - **Suspension structures** (cables in tension with horizontal pull H; Tacoma Narrows Bridge collapse = dynamic instability).\n  - **Arches** (compression, with horizontal thrust H at the supports).\n  - **3D structures/shells**.\n- **Combinations:** many structures mix forms (\"arch or truss?\", \"beam or frame?\", \"shell or truss?\"), taking advantage of each.\n- **Members:**\n  - **Bars:** axial force only. **Ties** are in tension; **struts** are in compression.\n  - **Beams:** usually straight horizontal members carrying mainly vertical loads, classified by how they are supported.\n  - **Columns:** vertical, mainly axial compression, often with bending moments as well.\n\n### Idealised structures and supports 🟠\n- Exact analysis is impossible (uncertain loads, strengths and connection behaviour), so we **idealise**:\n  - members become **lines** (their centroidal axes)\n  - connections become standard **support symbols**\n- **Supports** (with y up, x along the beam, z the rotation axis out of the page):\n\n| Joint | Constrains | Leaves free | Imposes (reactions) |\n|---|---|---|---|\n| Roller | y | x, z | R_y (1 unknown) |\n| Pin (hinge) | x, y | z | R_x, R_y (2 unknowns) |\n| Fixed | x, y, z | n/a | R_x, R_y, M (3 unknowns) |\n| Fixed with free translation | y, z | x | R_y, M (2 unknowns) |\n\n- **The logic:** *every movement a support prevents produces a reaction*:\n  - preventing a translation produces a force\n  - preventing a rotation produces a moment\n  - wherever motion is allowed, the reaction in that direction is zero\n- Roller reaction: **perpendicular to the supporting surface** (into or away from it).\n- Real connections are in between these ideals. Choosing the model takes engineering judgement and experience (the lecture shows real bearings and bolted connections).\n\n### Part 2: Types of beams\n- **Simply supported beam:** pin at A plus roller at B.\n- **Cantilevered beam:** fixed at A and free at B.\n- **Overhanging beam:** pin and roller, with part of the beam extending beyond a support.\n\n### Method: finding reactions (the 4 steps from the slides)\n1. **Identify the types of supports.**\n2. **Define the unknown reaction forces** (e.g. pin at A → xA, yA; roller at B → yB).\n3. **Resolve forces** into components along perpendicular axes (replace distributed loads by their resultants).\n4. **Apply equilibrium** in the resolved directions:\n   - →+ ΣFx = 0\n   - ↑+ ΣFy = 0\n   - ↺+A ΣM_A = 0\n\n> **Why take moments about A?** A is a support, so xA and yA pass through it and drop out of the moment equation. That leaves a single unknown. **Pick the moment point to eliminate as many unknowns as possible.**\n\n### Worked examples from the lecture (notation as on the slides)\n**Example #1:** simply supported beam (pin A, roller B, span L) with a horizontal force F at B.\n- ΣFx = 0: xA − F = 0, so **xA = F**\n- ΣFy = 0: yA + yB = 0\n- ΣM_A = 0: yB·L = 0, so **yB = 0** and **yA = 0**\n- *Meaning:* a horizontal load is taken entirely by the pin; the roller can't resist horizontal force.\n\n**Example #2:** point load F at distance a from A.\n- ΣFx: **xA = 0**\n- ΣM_A: yB·L − F·a = 0, so **yB = Fa/L**\n- ΣFy: yA + yB − F = 0, so **yA = F(L − a)/L**\n- *Physical meaning (from the slide):* \"if the guy walks toward the weight scale, the weight measured increases\". As a increases, yB grows and yA shrinks. The reactions share the load in **inverse proportion to distance**.\n- **Check:** a = L/2 gives yA = yB = F/2 ✓\n\n**Example #3:** two point loads, F₁ at a and F₂ at b.\n- yB·L − F₁a − F₂b = 0, so **yB = (F₁a + F₂b)/L**\n- **yA = F₁ + F₂ − yB**\n\n**Example #4:** inclined force F at L/2, at angle α to the beam.\n- Resolve it into F cos α (horizontal) and F sin α (vertical).\n- xA − F cos α = 0, so **xA = F cos α**\n- yB·L − (F sin α)(L/2) = 0, so **yB = F sin α/2**\n- **yA = F sin α/2**\n\n**Example #5:** concentrated moment (couple) M at L/2.\n- **xA = 0**\n- ΣFy: yA + yB = 0\n- ΣM_A: M + yB·L = 0\n- So **yB = −M/L** and **yA = M/L**\n- ⚠️ A pure couple needs **equal and opposite** reactions forming another couple (M/L × L = M). The minus sign means yB acts downward. **The position of M doesn't matter** (a couple has the same moment about every point).\n\n**Example #6:** uniform load w over L, with resultant wL at L/2.\n- yB·L − (wL)(L/2) = 0, so **yB = wL/2** and **yA = wL/2**\n\n**Example #7:** triangular load w(1 − x/L), largest at A, with resultant wL/2 at L/3.\n- yB·L − (wL/2)(L/3) = 0, so **yB = wL/6**\n- **yA = wL/2 − wL/6 = wL/3**\n- The support nearer the heavy end takes more.\n\n**Example #8:** uniform w₁ plus triangular w₂ (largest at A).\n- yA + yB − w₁L − w₂(L/2) = 0\n- yB·L − (w₁L)(L/2) − (w₂L/2)(L/3) = 0\n- So **yB = w₁L/2 + w₂L/6** and **yA = w₁L/2 + w₂L/3**\n\n**Example #9:** cantilever fixed at A (xA, yA, mA), with point load F at distance a.\n- ΣFy: yA − F = 0, so **yA = F**\n- ΣM_A: mA − F·a = 0, so **mA = F·a**\n- The fixed end must provide a **moment** to stop the rotation.\n\n**Example #10:** cantilever with uniform load w over L.\n- **xA = 0**\n- **yA = wL**\n- mA − (wL)(L/2) = 0, so **mA = wL²/2**\n\n**Example #11 (\"try to solve this\"):** **fixed at A *and* roller at B**, a \"propped cantilever\", with F at a.\n- Unknowns: xA, yA, mA and yB, so **4 unknowns but only 3 equations**. It **can't be solved by statics alone**: it's **statically indeterminate** (r = 4 > 3n = 3).\n- That's the point of the exercise. It leads into the next section.\n\n**Example #12 (\"try to solve this\"):** **pin at A only**, B free, with F at a.\n- Unknowns: xA and yA, so **2 unknowns for 3 equations**.\n- ΣM_A = −F·a ≠ 0 can't be satisfied: the beam **rotates about A**.\n- It's **unstable** (partial constraint, r = 2 < 3n = 3).\n\n### Determinate vs indeterminate structures 🟠\n- **Statically determinate:** all forces can be found from the equilibrium equations alone.\n- **Statically indeterminate:** more unknown forces than equilibrium equations.\n- **Counting:** draw free body diagrams of all parts. In 2D each part gives **at most 3 equations**. With **n parts** and **r reaction components** (forces and moments, including the forces transmitted at internal hinges):\n  - **r = 3n → statically determinate**\n  - **r > 3n → statically indeterminate**, with **degree r − 3n**\n- **Examples from the slide:**\n  - cantilever: r = 3 = 3n ✓ determinate\n  - simply supported: r = 3 ✓ determinate\n  - fixed plus roller: r = 4 > 3 (degree 1)\n  - fixed plus pin: r = 5 > 3\n  - fixed–fixed: r = 6 > 3\n  - pin plus two rollers: r = 4 > 3\n  - pin–pin: r = 4 > 3\n  - a fixed–fixed beam with two internal hinges B and C (n = 3 parts): r = 10 > 3n = 9 (degree 1)\n- Indeterminate structures need **compatibility equations** (relating loads and reactions to displacements and slopes). You won't study them in this module; they come later in the course.\n- **Why engineers often *like* indeterminate structures:** redundancy. If one support or member fails, the load can find another path.\n\n### Stable vs unstable structures\n- Satisfying equilibrium isn't enough: the members must be **properly constrained by their supports, however the structure is loaded**.\n- **Partial constraints:** fewer reactions than equilibrium equations (**r < 3n → unstable**).\n- **Improper constraints:** enough reactions (r ≥ 3n), but still unstable if the reactions' lines of action are:\n  - **all parallel** (e.g. three rollers on a beam: nothing resists a horizontal force), or\n  - **all concurrent** (they meet at one point, so nothing resists a moment about that point; the slide's L-shaped frame rotates about where they meet).\n- **Rules:**\n  - **r < 3n → unstable**\n  - **r ≥ 3n → stable unless the reactions are concurrent or parallel**\n- **Slide examples:**\n  - A beam on rollers at A, C and B: r = 3 = 3n but **unstable** (all parallel).\n  - Rollers at A and C plus a horizontal roller at B: r = 3, **stable**.\n  - An L-frame with pin A and an inclined roller at B whose reaction passes through A: **unstable** (concurrent).\n  - The same frame with B's reaction horizontal: **stable**.\n- **An unstable structure must not be used in practice**, so whether it is determinate doesn't matter.\n\n### Worksheet 3: practice problems with the official solutions\n⚠️ The worksheet solutions take **moments clockwise-positive** about the stated point (shown by a \"+\" arrow). The answers don't depend on the convention.\n\n**Problem 1: find the unknowns**\n- **1.1:** simply supported, 5 m span, 20 kN at 2 m from A.\n  - ↑: VA − 20 + VB = 0\n  - ↻+A: 20·2 − VB·5 = 0\n  - So **VB = 8 kN** and **VA = 12 kN**\n- **1.2:** 3 kN/m over 6 m; supports at A and at 4 m (B), with a 2 m overhang.\n  - VA + VB − 3·6 = 0\n  - 3·6·3 − VB·4 = 0\n  - So **VB = 13.5 kN** and **VA = 4.5 kN**\n- **1.3:** supports at A and at 5 m (B); 20 kN at the tip of a 3 m overhang.\n  - −VB·5 + 20·8 = 0, so **VB = 32 kN**\n  - **VA = −12 kN**: the minus sign means the *opposite direction*, i.e. **A is pulled down** (it must be held down)\n- **1.4:** a cut cantilever segment: 10 kN up at A, 4 kN/m over 4 m, with unknown V and M at B.\n  - 10 − 4·4 + V = 0, so **V = 6 kN**\n  - About B: −M − 4·4·2 + 10·4 = 0, so **M = 8 kNm**\n- **1.5:** fixed at A (V, M), 20 kN at 3 m.\n  - **V = 20 kN**\n  - −M + 20·3 = 0, so **M = 60 kNm**\n- **1.6:** 30 kNm couple and 10 kN up at A; 25 kN at 1 m; unknown V and M at 2 m.\n  - 10 − 25 + V = 0, so **V = 15 kN**\n  - 30 + 25·1 − V·2 − M = 0, so **M = 25 kNm**\n- **1.7:** 30 kN up at A; 20 kN at 2 m and at 4 m; unknown V and M at 6 m.\n  - 30 − 20 − 20 + V = 0, so **V = 10 kN**\n  - 20·2 + 20·4 − V·6 − M = 0, so **M = 60 kNm**\n- **1.8:** L-frame fixed at A: a 4 m column, a 2 m arm, 10 kN horizontal at the top.\n  - XA + 10 = 0, so **XA = −10 kN**\n  - **YA = 0**\n  - −MA + 10·4 = 0, so **MA = 40 kNm**\n- **1.9:** the same frame with 20 kN down at the arm tip (2 m) and 5 kN horizontal (leftward).\n  - XA − 5 = 0, so **XA = 5 kN**\n  - **YA = 20 kN**\n  - −MA − 5·4 + 20·2 = 0, so **MA = 20 kNm**\n- **1.10:** 3 kN/m horizontally along the 4 m column; 2 kN/m on the 1.5 m arm.\n  - XA + 3·4 = 0, so **XA = −12 kN**\n  - YA − 2·1.5 = 0, so **YA = 3 kN**\n  - −MA + 3·4·2 + 2·1.5·(1.5/2) = 0, so **MA = 26.25 kNm**\n\n**Problem 2: reactions** (pin A, roller B)\n- **2.1:** 8 m span; 10, 20 and 30 kN at 2, 4 and 6 m.\n  - 10·2 + 20·4 + 30·6 − yB·8 = 0, so **yB = 35 kN**\n  - **yA = 25 kN**\n  - **xA = 0**\n- **2.2:** B at 6 m; 100 kN at 3 m; 20 kN at the overhang tip (8 m).\n  - 100·3 − yB·6 + 20·8 = 0, so **yB = 76.67 kN**\n  - **yA = 43.33 kN**\n- **2.3:** 2 kN/m over 6 m; B at 4 m.\n  - 2·6·3 − yB·4 = 0, so **yB = 9 kN**\n  - **yA = 3 kN**\n- **2.4:** spans 2 + 3 + 2 m to B, plus a 2 m overhang; 20 kN at 2 m; 30 kN at 5 m; 5 kN/m from 5 m to 9 m (resultant 20 kN at 7 m).\n  - 20·2 + 30·5 + 5·4·7 − yB·7 = 0, so **yB = 47.14 kN**\n  - **yA = 22.86 kN**\n\n**Problem 3:** see the resultant section above (**6.480 kN at 6 m**).\n\n### ⚠️ Common mistakes and misconceptions\n- **Forgetting to replace a distributed load by its resultant**, or putting a triangle's resultant at the middle instead of ⅓ from the tall end.\n- **Using the load intensity (kN/m) as if it were a force (kN):** multiply by length first.\n- **Giving a roller a horizontal reaction**, or forgetting the **moment** at a fixed support.\n- **Mixing moment sign conventions mid-problem.** State your \"+\" arrow first (the lecture uses ↺+, the worksheet solutions ↻+).\n- **\"A negative reaction means I made a mistake.\"** No: it means the reaction acts **opposite to the direction you assumed** (Worksheet 1.3: VA = −12 kN, held down).\n- **Thinking a couple's position matters for reactions.** It doesn't: a couple's moment is the same about every point.\n- **\"r = 3n so it's fine.\"** Check for **parallel or concurrent reactions** too.\n\n### Assumptions and limitations\n- **Rigid bodies:** we ignore deformation when writing the equilibrium equations (small displacements).\n- **Idealised supports:** real bearings are partly fixed. The model choice affects the results.\n- **Static loads:** dynamic effects (vibration, the Tacoma Narrows wind, crowds) need dynamic analysis.\n- **2D (coplanar) analysis**, which has 3 equations per part. In 3D there are 6.\n\n### Connections\n- **Lecture 4 (Beams Part B):** once the reactions are known, cut the beam to find the internal **N, V and M** (shear force and bending moment diagrams). That's where the moment calculations carry the most marks.\n- **ENGF0003:** the resultant and centroid are **integrals** (Week 4). Solving several equilibrium equations is a **linear system** A x = b (Week 6).\n- **Materials:** self-weight comes from density; limit states link to strength (ULS) and stiffness (SLS).\n- **Architecture:** structural form follows load path. Arches and cables carry load by axial force (efficient), beams by bending (less efficient), which is why long spans use trusses, arches or cables. Support choice also shapes details: expansion joints use rollers to allow thermal movement.\n\n### Try it in MATLAB/Python: reactions and resultants\n```matlab\n% Worksheet 3, Problem 2.4: pin A at x=0, roller B at x=7 m\nP  = [20 30];  xP = [2 5];        % point loads (kN) and positions (m)\nw  = 5; x1 = 5; x2 = 9;           % 5 kN/m from 5 m to 9 m\nRw = w*(x2 - x1);  xw = (x1 + x2)/2;   % resultant 20 kN at 7 m\nyB = (sum(P.*xP) + Rw*xw)/7       % moments about A -> 47.14 kN\nyA = sum(P) + Rw - yB             % vertical equilibrium -> 22.86 kN\n% Resultant of p(x) = 160x on 0..9 m by integration\np  = @(x) 160*x;\nFR = integral(p, 0, 9)                        % 6480 N\nxb = integral(@(x) x.*p(x), 0, 9)/FR          % 6 m\n```\n- `P.*xP` multiplies element by element (the moment of each load); `sum` adds them up.\n- `@(x) 160*x` is an **anonymous function**; `integral(f, a, b)` integrates it numerically.\n- `x.*p(x)` uses `.*` so it works on vectors of x values, which `integral` needs.",
  "keyIdeas": [
-  "Dead load = volume × unit weight. A 0.25 × 0.50 m RC beam at 25 kN/m³ weighs 3.125 kN/m.",
-  "Typical live loads: office 2.5 kN/m², dance floor 5 kN/m².",
-  "Load units: point loads in N or kN; line loads in kN/m; area loads in kN/m².",
-  "Uniform load w over length L: resultant wL at L/2. Triangular load rising from 0 to w: resultant wL/2, at 2L/3 from the zero end.",
-  "Structural forms: trusses, cable-stayed, beams, frames, suspension, arches and shells, and many hybrids.",
-  "Members: ties (tension only), struts (compression only), beams (mainly bending under vertical load), columns (mainly axial compression).",
-  "Real structures are idealised as lines with ideal supports and connections, which brings uncertainty in loads and materials."
+  "Structural analysis chain: **external load → reactions at supports → internal forces**.",
+  "Self-weight per metre = cross-sectional area × unit weight (reinforced concrete 25 kN/m³).",
+  "Imposed (live) loads come from design standards, e.g. office 2.5 kN/m² and dance floor 5 kN/m².",
+  "Structural forms: trusses, cable-stayed, beams, frames, suspension, arches, 3D structures/shells, and combinations.",
+  "Members: **bars** (axial force only), split into **ties** (tension) and **struts** (compression); **beams** (mainly vertical loads, bending); **columns** (mainly axial compression, often with bending too).",
+  "Lecture sign convention: **→+, ↑+, and ↺+ (anticlockwise positive) for ΣM_A**. The worksheet solutions use a stated **clockwise-positive** moment about A. Either is fine if you state it and stick to it."
  ],
  "flashcards": [
   {
-   "term": "Dead load",
-   "definition": "Permanent load for the structure's whole life (self-weight, fixed partitions) = volume × unit weight."
+   "term": "Three categories of load",
+   "definition": "Dead (permanent self-weight), live/imposed (people, furniture; from design codes) and environmental (wind, snow, temperature, earthquake, flood)."
   },
   {
-   "term": "Live (imposed) load",
-   "definition": "Temporary load that varies in size and position (people, furniture); minimum values come from design standards."
+   "term": "Self-weight per metre of a 0.25 × 0.5 m RC beam",
+   "definition": "0.25 × 0.5 × 25 kN/m³ = 3.125 kN/m."
   },
   {
-   "term": "Resultant of a distributed load",
-   "definition": "Magnitude = area under the load diagram; acts through the centroid of that area."
+   "term": "Office and dance-floor imposed loads",
+   "definition": "2.5 kN/m² and 5 kN/m²."
+  },
+  {
+   "term": "Units of point, line and area loads",
+   "definition": "kN; kN/m (N/mm); kN/m² (N/mm²)."
+  },
+  {
+   "term": "Magnitude of the resultant of q(x)",
+   "definition": "R = ∫₀ᴸ q(x) dx, the area under the load diagram."
+  },
+  {
+   "term": "Position of the resultant",
+   "definition": "x̄ = ∫ x q(x) dx / ∫ q(x) dx, the centroid of the load diagram."
+  },
+  {
+   "term": "Uniform load resultant",
+   "definition": "wL at L/2."
+  },
+  {
+   "term": "Triangular load resultant",
+   "definition": "wL/2, at L/3 from the tall end (2L/3 from the zero end)."
   },
   {
    "term": "ULS",
-   "definition": "Ultimate Limit State: collapse (material failure from too much stress) or instability (loss of equilibrium or becoming a mechanism)."
+   "definition": "Ultimate Limit State: collapse (material failure from excessive stress) or instability (loss of equilibrium, mechanism)."
   },
   {
    "term": "SLS",
-   "definition": "Serviceability Limit State: structure unusable but not dangerous, e.g. too much deflection or vibration."
+   "definition": "Serviceability Limit State: unusable but not dangerous, e.g. excessive deflection or vibration."
   },
   {
    "term": "Tie vs strut",
-   "definition": "A tie carries only tension; a strut carries only compression."
+   "definition": "Bars in axial tension only vs axial compression only."
+  },
+  {
+   "term": "Roller reactions",
+   "definition": "1 (R_y, perpendicular to the surface); free in x and rotation."
+  },
+  {
+   "term": "Pin reactions",
+   "definition": "2 (R_x, R_y); free to rotate."
+  },
+  {
+   "term": "Fixed support reactions",
+   "definition": "3 (R_x, R_y, M)."
+  },
+  {
+   "term": "Fixed with free translation reactions",
+   "definition": "2 (R_y, M); free in x."
+  },
+  {
+   "term": "Four steps for reactions",
+   "definition": "Identify supports; define unknowns; resolve forces; apply ΣFx = 0, ΣFy = 0, ΣM_A = 0."
+  },
+  {
+   "term": "Point load F at a on span L: reactions",
+   "definition": "yA = F(L − a)/L and yB = Fa/L."
+  },
+  {
+   "term": "Couple M on a simply supported beam",
+   "definition": "yA = M/L and yB = −M/L (equal and opposite), independent of where M acts."
+  },
+  {
+   "term": "Cantilever with UDL w over L",
+   "definition": "yA = wL and mA = wL²/2."
+  },
+  {
+   "term": "Statically determinate condition",
+   "definition": "r = 3n (n parts, r reaction components, 2D)."
+  },
+  {
+   "term": "Statically indeterminate",
+   "definition": "r > 3n; degree = r − 3n; needs compatibility equations."
+  },
+  {
+   "term": "Stability rule",
+   "definition": "r < 3n is unstable; r ≥ 3n is stable unless the reactions are all parallel or concurrent."
+  },
+  {
+   "term": "Propped cantilever (fixed A plus roller B)",
+   "definition": "r = 4 > 3, statically indeterminate (degree 1)."
+  },
+  {
+   "term": "Negative reaction answer",
+   "definition": "The reaction acts opposite to the assumed direction; not an error."
   }
  ],
  "seminarQuestions": [
   {
-   "question": "Is excessive floor bounce in a stadium a ULS or SLS problem?",
-   "modelAnswer": "Usually SLS: the vibration makes the structure uncomfortable or unusable without immediate danger. If dynamic amplification overloaded members, it could become a ULS concern, so both may need checking."
+   "question": "Derive the magnitude and position of the resultant of q(x) = w(1 − x/L) on 0 ≤ x ≤ L.",
+   "modelAnswer": "R = w∫(1 − x/L)dx = w(L − L/2) = wL/2. x̄ = ∫x(1 − x/L)dx / ∫(1 − x/L)dx = (L²/2 − L²/3)/(L/2) = (L²/6)/(L/2) = L/3 from the tall end."
   },
   {
-   "question": "Why do designers idealise structures as lines and ideal supports?",
-   "modelAnswer": "Exact analysis is impossible because loads, material strengths and connection behaviour are uncertain. Idealised models make analysis possible, with safety factors and limit-state checks covering the gap between model and reality."
+   "question": "A simply supported beam of span L carries a point load F at distance a from A. Find the reactions and explain what happens as a increases.",
+   "modelAnswer": "ΣM_A: yB·L − Fa = 0, so yB = Fa/L; yA = F(L − a)/L; xA = 0. As a increases, more of the load goes to B (the \"person walking towards the scale\")."
+  },
+  {
+   "question": "Worksheet 3, 2.2: pin A, roller B at 6 m, 100 kN at 3 m and 20 kN at 8 m. Find the reactions.",
+   "modelAnswer": "Clockwise + about A: 100·3 − yB·6 + 20·8 = 0, so yB = 460/6 = 76.67 kN. ↑: yA = 120 − 76.67 = 43.33 kN. xA = 0."
+  },
+  {
+   "question": "Worksheet 3, 1.10: an L-frame fixed at A with 3 kN/m horizontally on the 4 m column and 2 kN/m on the 1.5 m arm. Find XA, YA and MA.",
+   "modelAnswer": "The column load resultant is 12 kN at 2 m height; the arm load resultant is 3 kN at 0.75 m. XA = −12 kN; YA = 3 kN; MA = 12·2 + 3·0.75 = 26.25 kNm."
+  },
+  {
+   "question": "Classify: a beam fixed at A with a roller at B. Can it be solved by statics alone?",
+   "modelAnswer": "r = 4 (xA, yA, mA, yB) and n = 1, so 3n = 3. r > 3n, so it is statically indeterminate (degree 1) and needs compatibility (deflection) equations."
+  },
+  {
+   "question": "Why is a beam on three rollers unstable, even though r = 3n?",
+   "modelAnswer": "All three reactions are vertical (parallel), so none can resist a horizontal force: improper constraint. The beam would slide."
+  },
+  {
+   "question": "Convert an office floor load to a beam line load if the beam supports a 3 m wide strip, and add the self-weight of a 0.25 × 0.5 m RC beam.",
+   "modelAnswer": "2.5 kN/m² × 3 m = 7.5 kN/m imposed; self-weight 3.125 kN/m. Total (unfactored) 10.625 kN/m."
   }
  ],
  "quiz": [
   {
-   "question": "Self-weight per metre of a 0.25 m × 0.50 m reinforced concrete beam (25 kN/m³)?",
+   "question": "How many reaction components does a pin support provide?",
    "options": [
-    "3.125 kN/m",
-    "6.25 kN/m",
-    "0.3125 kN/m",
-    "12.5 kN/m"
+    "2",
+    "0",
+    "3",
+    "1"
    ],
    "answer": 0,
-   "why": "0.25 × 0.50 × 25 = 3.125 kN/m."
+   "why": "R_x and R_y; free to rotate."
   },
   {
-   "question": "A triangular load rising from 0 to w over span L has a resultant of:",
+   "question": "Where does the resultant of a triangular load act?",
    "options": [
-    "wL/3 at L/3",
-    "wL/2 at 2L/3 from the zero end",
-    "wL at L/2",
-    "wL/2 at L/2"
+    "At the tall end",
+    "At L/3 from the tall end",
+    "At L/2",
+    "At L/3 from the zero end"
    ],
    "answer": 1,
-   "why": "Area = ½wL; the centroid of a triangle is two-thirds of the way towards the high end."
+   "why": "The centroid of a triangle."
   },
   {
-   "question": "A member carrying only compression is called a:",
+   "question": "What is the resultant of p(x) = 160x N/m over 9 m?",
    "options": [
-    "Cable",
-    "Beam",
-    "Strut",
-    "Tie"
+    "6.48 kN at 3 m",
+    "1.44 kN at 9 m",
+    "6.48 kN at 6 m",
+    "12.96 kN at 4.5 m"
    ],
    "answer": 2,
-   "why": "Ties carry tension; struts carry compression."
+   "why": "½ × 9 × 1440 = 6480 N, at 2L/3 = 6 m."
   },
   {
-   "question": "Excessive deflection that makes a floor unusable but not unsafe is a:",
+   "question": "Which limit state covers excessive deflection?",
    "options": [
-    "Ultimate Limit State",
-    "Instability failure",
-    "Material failure",
-    "Serviceability Limit State"
+    "ULS",
+    "Both",
+    "Neither",
+    "SLS"
    ],
    "answer": 3,
-   "why": "SLS covers usability: deflection, vibration and cracking."
+   "why": "Serviceability."
+  },
+  {
+   "question": "A beam fixed at both ends (2D) is:",
+   "options": [
+    "Unstable",
+    "Indeterminate, degree 1",
+    "Determinate",
+    "Indeterminate, degree 3"
+   ],
+   "answer": 3,
+   "why": "r = 6, 3n = 3."
+  },
+  {
+   "question": "A pure couple M on a simply supported beam of span L gives reactions:",
+   "options": [
+    "M each",
+    "0",
+    "M/2 each, up",
+    "M/L up and M/L down"
+   ],
+   "answer": 3,
+   "why": "The reactions form an equal and opposite couple."
+  },
+  {
+   "question": "A computed reaction comes out as −12 kN. This means:",
+   "options": [
+    "It acts opposite to the assumed direction",
+    "The support has failed",
+    "There's an error",
+    "It's a moment"
+   ],
+   "answer": 0,
+   "why": "Just a direction."
+  },
+  {
+   "question": "Cantilever with UDL w over length L: the fixed-end moment is:",
+   "options": [
+    "wL²/2",
+    "wL²/8",
+    "wL",
+    "wL/2"
+   ],
+   "answer": 0,
+   "why": "wL × L/2."
+  },
+  {
+   "question": "A beam with r = 3 reactions that all pass through one point is:",
+   "options": [
+    "Determinate and stable",
+    "Stable",
+    "Indeterminate",
+    "Unstable"
+   ],
+   "answer": 3,
+   "why": "Concurrent reactions: improper constraint."
+  },
+  {
+   "question": "What is the self-weight of a 0.25 m × 0.50 m RC beam (25 kN/m³)?",
+   "options": [
+    "12.5 kN/m",
+    "31.25 kN/m",
+    "3.125 kN/m",
+    "15.6 kN/m"
+   ],
+   "answer": 2,
+   "why": "Area × unit weight."
   }
  ],
  "sources": [
-  "03_BARC0006_Lecture_3.pdf"
+  "03_BARC0006_Lecture_3.pdf",
+  "03_BARC0006_Notes - Integration of distributed loads.pdf"
  ],
- "created": "2026-12-08"
+ "sourceFiles": [
+  {
+   "name": "03_BARC0006_Lecture_3.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565697/mod_resource/content/7/03_BARC0006_Lecture_3.pdf?forcedownload=1"
+  },
+  {
+   "name": "03_BARC0006_Notes - Integration of distributed loads.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565700/mod_resource/content/2/03_BARC0006_Notes%20-%20Integration%20of%20distributed%20loads.pdf?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "03_BARC0006_Worksheet_3.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565701/mod_resource/content/5/03_BARC0006_Worksheet_3.pdf?forcedownload=1"
+  },
+  {
+   "name": "03_BARC0006_Worksheet_3 - Solutions.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565702/mod_resource/content/5/03_BARC0006_Worksheet_3%20-%20Solutions.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-08",
+ "lecturer": "Dr Fabio Freddi"
 }
