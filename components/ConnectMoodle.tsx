@@ -3,7 +3,11 @@ import { useMemo, useState } from "react";
 
 // Gets a Moodle mobile key through the same sign-in the official Moodle app uses.
 // Decoding happens in this browser; the key is only sent to the board's own server to test it.
-export default function ConnectMoodle({ base }: { base: string }) {
+export type EnvKeyStatus =
+  | { present: false }
+  | { present: true; length: number; ending: string; works: boolean; name?: string; error?: string };
+
+export default function ConnectMoodle({ base, envKey }: { base: string; envKey: EnvKeyStatus }) {
   const passport = useMemo(() => Math.random().toString(36).slice(2, 10), []);
   const launch = `${base}/admin/tool/mobile/launch.php?service=moodle_mobile_app&passport=${passport}&urlscheme=moodlemobile`;
   const [pasted, setPasted] = useState("");
@@ -30,7 +34,19 @@ export default function ConnectMoodle({ base }: { base: string }) {
   return (
     <main>
       <h1>Connect Moodle</h1>
-      <p className="muted">Use a laptop with Chrome or Edge for this.</p>
+      <section className={envKey.present && envKey.works ? "card ok" : "card bad"}>
+        <h3>Key saved in Vercel right now</h3>
+        {!envKey.present && <p>None. Add MOODLE_TOKEN in Vercel, then redeploy.</p>}
+        {envKey.present && envKey.works && <p>Working. Moodle says you are <strong>{envKey.name}</strong>. <a href="/">Back to board</a></p>}
+        {envKey.present && !envKey.works && (
+          <>
+            <p>Not working: {envKey.error}</p>
+            <p className="muted small">{envKey.length} characters, ending …{envKey.ending}
+              {envKey.length !== 32 && " — a Moodle key is 32 characters, so extra text was probably pasted."}</p>
+          </>
+        )}
+      </section>
+      <p className="muted">To get a new key, use a laptop with Chrome or Edge.</p>
       <section className="card">
         <h3>1. Open the Moodle sign-in</h3>
         <p>Press <strong>F12</strong> to open developer tools and click the <strong>Console</strong> tab. Keep it open, then click:</p>
@@ -54,7 +70,13 @@ export default function ConnectMoodle({ base }: { base: string }) {
                 <button className="rec" onClick={() => { navigator.clipboard.writeText(token); setCopied(true); }}>{copied ? "Copied" : "Copy key"}</button>
               </div>
               {result && (result.ok
-                ? <p>Works: Moodle says you are <strong>{result.name}</strong>. Paste it into MOODLE_TOKEN in Vercel and redeploy.</p>
+                ? <>
+                    <p>Works: Moodle says you are <strong>{result.name}</strong>.</p>
+                    {envKey.present && envKey.ending === token.slice(-4)
+                      ? (envKey.works ? <p>This is already the key in Vercel. All set.</p>
+                        : <p className="error">Vercel has this same key but it was rejected when the page loaded. Reload this page; if it persists, the key was reset after you copied it.</p>)
+                      : <p className="error"><strong>Vercel has a different key{envKey.present ? ` (ending …${envKey.ending})` : ""}.</strong> Click Copy key, then in Vercel open MOODLE_TOKEN, paste into Value, click Save, then Deployments → ⋯ → Redeploy. Come back and reload this page: the box at the top should turn green.</p>}
+                  </>
                 : <p className="error">Didn&apos;t work: {result.error}</p>)}
             </>
           ) : <p className="error">I couldn&apos;t find a key in that. Make sure you copied the whole red line.</p>}
