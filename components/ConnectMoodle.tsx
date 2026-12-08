@@ -11,7 +11,7 @@ export default function ConnectMoodle({ base }: { base: string }) {
   const [copied, setCopied] = useState(false);
 
   const token = useMemo(() => {
-    const raw = pasted.trim().replace(/^.*?token=/, "").replace(/['"\s].*$/, "");
+    const raw = (pasted.match(/token=([A-Za-z0-9+/=%]+)/)?.[1] ?? pasted.trim());
     if (!raw) return "";
     try {
       const parts = atob(decodeURIComponent(raw)).split(":::");
