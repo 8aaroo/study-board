@@ -29,3 +29,21 @@ details summary { cursor:pointer; color:var(--accent); font-weight:600; margin:6
 .login input { font-size:18px; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
 .login button { font-size:16px; padding:10px; border-radius:10px; border:0; background:var(--accent); color:#fff; font-weight:600; }
 .error { color:#c0392b; }
+
+/* Day-by-day calendar */
+.strip { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scroll-snap-type:x mandatory; }
+.dayb { flex:0 0 52px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 0; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+.dayb .wd { font-size:12px; color:var(--muted); } .dayb .dn { font-size:20px; font-weight:700; }
+.dayb.on { background:var(--accent); border-color:var(--accent); color:#fff; } .dayb.on .wd { color:#fff; }
+.dot { width:6px; height:6px; border-radius:50%; background:var(--accent); } .dayb.on .dot { background:#fff; } .dot.none { visibility:hidden; }
+.dayhead { font-size:18px; margin:14px 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.tag { font-size:12px; font-weight:600; background:#e7f5ec; color:#1e7b45; border-radius:999px; padding:2px 8px; }
+.agenda { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.slot { display:grid; grid-template-columns:92px 1fr; gap:10px; padding:10px 12px; border-radius:10px; background:var(--bg); border-left:5px solid var(--muted); }
+.slot .time { font-weight:700; font-variant-numeric:tabular-nums; font-size:14px; padding-top:1px; }
+.slot .what { display:flex; flex-direction:column; gap:2px; }
+.k-lecture { border-left-color:#2f6fd6; } .k-workshop { border-left-color:#1e9e5a; } .k-seminar { border-left-color:#8a4fd6; }
+.k-trip { border-left-color:#e08a00; } .k-other { border-left-color:#7a8796; }
+.k-due { border-left-color:#d23c3c; background:color-mix(in srgb, #d23c3c 10%, var(--bg)); } .k-start { border-left-color:#e0b100; }
+.empty { padding:8px 2px; }
+.card.today { border:2px solid var(--accent); }

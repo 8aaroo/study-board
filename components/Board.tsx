@@ -2,15 +2,10 @@
 import { useEffect, useState } from "react";
 import type { BoardData } from "@/lib/board";
 import VoiceNote from "./VoiceNote";
+import { DayView, WeekView } from "./Calendar";
 import { fmtDay, fmtDayTime, fmtTime, daysUntil } from "./format";
 
-const TABS = ["Today", "Deadlines", "Timetable", "Readings", "Marks"] as const;
-
-// "Materials Level 4 [Lecture]" -> { name: "Materials Level 4", kind: "Lecture" }
-function splitKind(title: string) {
-  const m = title.match(/^(.*?)\s*\[([^\]]+)\]\s*$/);
-  return m ? { name: m[1], kind: m[2] } : { name: title, kind: "Class" };
-}
+const TABS = ["Today", "Week", "Deadlines", "Readings", "Marks"] as const;
 type Tab = (typeof TABS)[number];
 
 function useTicks(key: string) {
@@ -34,7 +29,6 @@ export default function Board({ data }: { data: BoardData }) {
   const bookNow = upcoming.flatMap((d) =>
     d.bookOfficeHours.filter((b) => Math.abs(new Date(b).getTime() - now) < 3 * 86400000)
       .map((b) => ({ id: `oh-${d.title}-${b}`, d, when: b })));
-  const seminarsSoon = data.seminars.filter((s) => new Date(s.start).getTime() < now + 2 * 86400000);
 
   return (
     <main>
@@ -53,6 +47,7 @@ export default function Board({ data }: { data: BoardData }) {
 
       {tab === "Today" && (
         <>
+          <DayView data={data} />
           {next ? (
             <section className="card hero">
               <div className="big" suppressHydrationWarning>{daysUntil(next.due)}</div>
@@ -64,7 +59,7 @@ export default function Board({ data }: { data: BoardData }) {
             </section>
           ) : <section className="card"><p>{data.tokenProblem ? "Deadlines will show here once your Moodle key works." : "No upcoming deadlines found."}</p></section>}
           <section className="card">
-            <h3>Coming up</h3>
+            <h3>To do</h3>
             {startNow.map((d) => (
               <Check key={`s-${d.title}`} id={`start-${d.title}`} done={done} toggle={toggle}
                 text={`Start: ${d.title}`} side={`due ${fmtDay(d.due)}`} />
@@ -73,14 +68,7 @@ export default function Board({ data }: { data: BoardData }) {
               <Check key={id} id={id} done={done} toggle={toggle}
                 text={`Book office hours for ${d.course}`} side={`${d.title.slice(0, 24)}…`} />
             ))}
-            {seminarsSoon.map((s) => {
-              const { name, kind } = splitKind(s.title);
-              return (
-                <Check key={s.start + s.title} id={`prep-${s.start}-${s.title}`} done={done} toggle={toggle}
-                  text={`${kind}: ${name}`} side={fmtDayTime(s.start)} />
-              );
-            })}
-            {startNow.length + bookNow.length + seminarsSoon.length === 0 && <p className="muted">Nothing urgent. Good day to get ahead.</p>}
+            {startNow.length + bookNow.length === 0 && <p className="muted">Nothing urgent. Good day to get ahead.</p>}
           </section>
           {thisWeek.length > 0 && (
             <section className="card">
@@ -103,13 +91,7 @@ export default function Board({ data }: { data: BoardData }) {
         </section>
       ))}
 
-      {tab === "Timetable" && (data.seminars.length ? data.seminars.map((s) => (
-        <section key={s.start + s.title} className="card">
-          <div className="row"><strong>{splitKind(s.title).name}</strong><span className="pill">{fmtDay(s.start)}</span></div>
-          <p className="muted">{splitKind(s.title).kind} · {fmtTime(s.start)}–{fmtTime(s.end)}{s.location ? ` · ${s.location}` : ""}</p>
-          {s.detail && <p className="pre small">{s.detail}</p>}
-        </section>
-      )) : <section className="card"><p className="muted">No timetable events in the next two weeks.</p></section>)}
+      {tab === "Week" && <WeekView data={data} />}
 
       {tab === "Readings" && (data.readings.length ? data.readings.map((r) => (
         <section key={r.course + r.name + r.updated} className="card">
