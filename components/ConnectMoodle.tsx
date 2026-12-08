@@ -48,6 +48,7 @@ export default function ConnectMoodle({ base }: { base: string }) {
           {token ? (
             <>
               <p className="keybox">{token}</p>
+              <p className="muted small">{token.length} characters, ending …{token.slice(-4)}. After you update Vercel and redeploy, the board should show the same ending.</p>
               <div className="row">
                 <button className="rec" onClick={test}>Test it</button>
                 <button className="rec" onClick={() => { navigator.clipboard.writeText(token); setCopied(true); }}>{copied ? "Copied" : "Copy key"}</button>

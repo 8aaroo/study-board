@@ -165,7 +165,9 @@ export async function safeLoadBoard(): Promise<BoardData> {
     }
     if (process.env.MOODLE_TOKEN?.trim()) {
       b.tokenProblem = true;
+      const t = process.env.MOODLE_TOKEN.trim();
       b.errors = [
+        `Key in use: ${t.length} characters, ending …${t.slice(-4)}.`,
         `Could not reach Moodle: ${e instanceof MoodleError || e instanceof Error ? e.message : String(e)}. Check MOODLE_TOKEN in Vercel is your current "Moodle mobile web service" key, then redeploy. Deadlines, readings and marks will appear once it works.`,
       ];
     }
