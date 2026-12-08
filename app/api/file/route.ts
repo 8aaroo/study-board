@@ -6,7 +6,7 @@ export const maxDuration = 60;
 
 const PART = 4 * 1024 * 1024;
 
-// /api/file?u=<fileurl>&view=1  -> streams the whole file to open in the browser
+// /api/file?u=<fileurl>&view=1  -> streams the whole file to open in the browser (view=dl saves it instead)
 // /api/file?u=<fileurl>&part=N  -> 4 MB parts (for scripts); headers give X-Parts
 export async function GET(req: NextRequest) {
   const u = req.nextUrl.searchParams.get("u") ?? "";
@@ -16,11 +16,12 @@ export async function GET(req: NextRequest) {
   if (!res.ok || !res.body) return NextResponse.json({ error: `Moodle returned ${res.status}` }, { status: 502 });
   const type = res.headers.get("content-type") ?? "application/octet-stream";
 
-  if (req.nextUrl.searchParams.get("view")) {
+  const view = req.nextUrl.searchParams.get("view");
+  if (view) {
     const name = decodeURIComponent(new URL(u).pathname.split("/").pop() ?? "file");
     const headers: Record<string, string> = {
       "Content-Type": type, "Cache-Control": "private, max-age=3600",
-      "Content-Disposition": `inline; filename*=UTF-8''${encodeURIComponent(name)}`,
+      "Content-Disposition": `${view === "dl" ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent(name)}`,
     };
     const len = res.headers.get("content-length");
     if (len) headers["Content-Length"] = len;

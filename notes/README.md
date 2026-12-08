@@ -28,7 +28,9 @@ Read `lib/student-profile.ts` first. In short: a first-year UCL MEng Engineering
 5. **Assumptions and limitations** of each model.
 6. **Connections** across maths, engineering, architecture and computational design (MATLAB, Python, Rhino/Grasshopper).
 7. **Try it in MATLAB or Python**, where useful. Use a fenced code block, then explain it line by line. Assume no advanced programming.
-8. Where the slides have errors or typos, mark them with ⚠️ and give the correct version. Never silently change a fact.
+8. **Course notation, exactly:** copy symbols, subscripts, sign conventions and units as they appear on the slides. Mention a textbook alternative at most once, then use the lecturer's form.
+9. **Practice problems:** include the module's worksheet and tutorial problems for that lecture, each with the question first, a "try it first" prompt, then the official solution worked step by step. Link the worksheet and solution files under `related`.
+10. Where the slides have errors or typos, mark them with ⚠️ and give the correct version. Never silently change a fact.
 
 ## Flashcards, questions and quiz
 

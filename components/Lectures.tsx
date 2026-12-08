@@ -13,6 +13,7 @@ export default function Lectures() {
   const [err, setErr] = useState("");
   const [mod, setMod] = useState("");
   const [q, setQ] = useState("");
+  const [dl, setDl] = useState("");
   useEffect(() => {
     fetch("/api/slides").then((r) => r.json()).then((d) => {
       if (d.error) setErr(d.error); else setSecs(d.sections);
@@ -26,6 +27,20 @@ export default function Lectures() {
     .filter((s) => !mod || s.course === mod)
     .map((s) => ({ ...s, files: s.files.filter((f) => words.every((w) => `${f.filename} ${f.module} ${s.section}`.toLowerCase().includes(w))) }))
     .filter((s) => s.files.length);
+  const all = shown.flatMap((s) => s.files);
+  const BIG = 100 * 1048576;
+  const toSave = all.filter((f) => f.size <= BIG);
+  // Saves each file to the device's Downloads folder, one after another (the browser may ask once to allow multiple downloads).
+  async function downloadAll() {
+    for (let i = 0; i < toSave.length; i++) {
+      setDl(`Saving ${i + 1} of ${toSave.length}: ${toSave[i].filename}`);
+      const a = document.createElement("a");
+      a.href = `${toSave[i].download}&view=dl`; a.download = toSave[i].filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    setDl(`Done: ${toSave.length} files sent to your Downloads folder.`);
+  }
   return (
     <>
       <section className="card">
@@ -34,6 +49,13 @@ export default function Lectures() {
           {modules.map((m) => <button key={m} className={m === mod ? "chip on" : "chip"} onClick={() => setMod(m)}>{short(m)}</button>)}
         </div>
         <input className="search" placeholder="Search e.g. lecture 3, steel, worksheet" value={q} onChange={(e) => setQ(e.target.value)} />
+        {mod && toSave.length > 0 && (
+          <p className="small">
+            <button className="chip" onClick={downloadAll} disabled={dl.startsWith("Saving")}>⬇ Download all {toSave.length} {short(mod)} files ({mb(toSave.reduce((n, f) => n + f.size, 0))})</button>
+            {all.length > toSave.length && <span className="muted"> · {all.length - toSave.length} file(s) over 100 MB skipped; open them individually</span>}
+            {dl && <><br /><span className="muted">{dl}</span></>}
+          </p>
+        )}
       </section>
       {shown.map((s) => (
         <section key={s.course + s.sectionIndex} className="card">
