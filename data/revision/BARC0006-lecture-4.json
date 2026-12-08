@@ -1,0 +1,106 @@
+{
+ "id": "BARC0006-lecture-4",
+ "course": "BARC0006",
+ "week": "Materials: Lecture 4",
+ "title": "Cement, concrete and reinforced concrete",
+ "summary": [
+  "Concrete is cement paste (cement + water) binding fine and coarse aggregates, sometimes with admixtures.",
+  "The water/cement ratio controls the trade-off between workability and strength: more water flows better but leaves more pores.",
+  "Concrete is strong in compression but has only ~10% of that strength in tension, so steel bars carry tension in reinforced concrete."
+ ],
+ "keyIdeas": [
+  "Lime is made by calcining limestone (CaCO₃ → CaO + CO₂), slaking it (CaO + H₂O → Ca(OH)₂), then letting it harden by carbonation (Ca(OH)₂ + CO₂ → CaCO₃ + H₂O).",
+  "Portland cement: limestone and clay are heated to ~1450 °C to make clinker, then ground. Types CEM I–V are set out in BS EN 197-1.",
+  "Strength classes 32.5, 42.5 and 52.5 MPa (28-day strength), with N, R or L for normal, rapid or low early strength.",
+  "w/c minimum ≈ 0.23; ≈ 0.42 for full hydration. A higher w/c gives more workability and porosity, and less strength.",
+  "About 50–60% of strength develops in 7 days; strength keeps rising for years.",
+  "Admixtures: plasticisers (less water, ~15% stronger), accelerators, retarders and air-entrainers.",
+  "Durability risks: frost in the first 2 days, sulphate attack (expansion and cracking). Steel works as reinforcement because of its high tensile strength and similar thermal expansion."
+ ],
+ "flashcards": [
+  {
+   "term": "Water/cement ratio",
+   "definition": "Weight of free water ÷ weight of cement. Controls workability, porosity and strength."
+  },
+  {
+   "term": "Pozzolana",
+   "definition": "Volcanic ash used by the Romans that lets lime-based cement set underwater (hydraulic)."
+  },
+  {
+   "term": "Hydraulic vs non-hydraulic lime",
+   "definition": "Hydraulic lime sets by reacting with water, even when wet; non-hydraulic (air) lime needs dry air and sets by carbonation."
+  },
+  {
+   "term": "Clinker",
+   "definition": "The nodules formed by heating limestone and clay to ~1450 °C, ground to make Portland cement."
+  },
+  {
+   "term": "Plasticiser",
+   "definition": "Water-reducing admixture: raises workability or lets you lower w/c for better durability and strength."
+  },
+  {
+   "term": "Sulphate attack",
+   "definition": "Sulphates react with tricalcium aluminate to form expansive compounds that crack concrete."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Lime mortar or cement mortar for repairing a historic brick wall?",
+   "modelAnswer": "Usually lime: it is more flexible with thermal and moisture movement, more breathable, softer than the bricks (so damage happens in replaceable joints), easier to recycle, and has lower embodied energy. Cement mortar is stronger but can trap moisture and damage softer historic masonry."
+  },
+  {
+   "question": "Why is steel the universal reinforcement for concrete?",
+   "modelAnswer": "It has high tensile strength to carry the tension concrete can't, it bonds well to concrete through ribbed bars, and its thermal expansion is close to concrete's, so the two don't crack apart with temperature changes. Alkaline concrete also protects it from corrosion."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Raising the water/cement ratio generally:",
+   "options": [
+    "Increases workability and reduces strength",
+    "Increases strength and reduces workability",
+    "Speeds up hardening",
+    "Has no effect on porosity"
+   ],
+   "answer": 0,
+   "why": "Extra water improves flow but evaporates to leave pores, lowering strength and durability."
+  },
+  {
+   "question": "Concrete's tensile strength is roughly what fraction of its compressive strength?",
+   "options": [
+    "About the same",
+    "~10%",
+    "~90%",
+    "~50%"
+   ],
+   "answer": 1,
+   "why": "That's why design assumes zero tensile strength and adds steel."
+  },
+  {
+   "question": "What does the 'R' in cement class 42.5R mean?",
+   "options": [
+    "Reinforced",
+    "Retarded set",
+    "Recycled content",
+    "Rapid (high) early strength"
+   ],
+   "answer": 3,
+   "why": "N, R and L mean normal, rapid and low early strength."
+  },
+  {
+   "question": "Which admixture lets formwork be removed earlier in cold weather?",
+   "options": [
+    "Retarder",
+    "Air-entrainer",
+    "Pozzolana",
+    "Accelerator"
+   ],
+   "answer": 3,
+   "why": "Accelerators speed up the cement–water reaction (but can corrode reinforcement)."
+  }
+ ],
+ "sources": [
+  "LECTURE 4 - Cement,concrete,reinforced concrete.pdf"
+ ],
+ "created": "2026-12-08"
+}

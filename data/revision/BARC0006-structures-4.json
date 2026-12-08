@@ -1,0 +1,105 @@
+{
+ "id": "BARC0006-structures-4",
+ "course": "BARC0006",
+ "week": "Structural Mechanics: Lecture 4",
+ "title": "Beams part B: internal forces and diagrams",
+ "summary": [
+  "Cutting a beam and drawing a free-body diagram reveals its internal forces: axial force N, shear force V and bending moment M.",
+  "Each piece of a beam in equilibrium must itself be in equilibrium, so N, V and M at a cut follow from ΣFx = 0, ΣFy = 0 and ΣM = 0.",
+  "Draw N, V and M diagrams along the beam. This module draws bending moments on the tension side, which tells you where reinforcement goes in RC beams."
+ ],
+ "keyIdeas": [
+  "Find support reactions first: for a point load F at distance a on a simply supported span L, yA = F(L−a)/L and yB = Fa/L.",
+  "Shear at a point = algebraic sum of the forces on one side; moment = algebraic sum of the moments of the forces on one side.",
+  "Under point loads, V is constant between loads and jumps at each load; M is linear between loads.",
+  "With F at L/3: V = 2F/3 then −F/3; peak M = 2FL/9 under the load.",
+  "Sagging puts the bottom in tension; hogging puts the top in tension. Where it switches is the point of contraflexure.",
+  "Internal forces are integrals of stresses over the section, so bigger internal forces mean bigger stresses; past the limit, the material yields."
+ ],
+ "flashcards": [
+  {
+   "term": "Free-body diagram",
+   "definition": "A sketch of a body (or part of one) isolated from its surroundings, showing all forces and moments on it."
+  },
+  {
+   "term": "Axial (normal) force N",
+   "definition": "Internal force parallel to the member's axis. Tension positive, compression negative."
+  },
+  {
+   "term": "Shear force V",
+   "definition": "Internal force perpendicular to the member's axis = sum of transverse forces on one side of the cut."
+  },
+  {
+   "term": "Bending moment M",
+   "definition": "Internal moment = sum of moments on one side of the cut; causes tension on one face and compression on the other."
+  },
+  {
+   "term": "Sagging vs hogging",
+   "definition": "Sagging: concave up, bottom in tension. Hogging: concave down, top in tension."
+  },
+  {
+   "term": "Point of contraflexure",
+   "definition": "Where the bending moment changes sign, i.e. bending switches between sagging and hogging."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why draw bending moment diagrams on the tension side?",
+   "modelAnswer": "It shows at a glance which face of the beam is in tension, which is where concrete cracks and where steel reinforcement must go. Some textbooks use the opposite convention, so always state yours."
+  },
+  {
+   "question": "How do you draw shear and moment diagrams for a simply supported beam with one point load?",
+   "modelAnswer": "1) Find the reactions from equilibrium. 2) Cut the beam either side of the load and write V and M for each segment. 3) V is constant in each segment and jumps by F under the load. 4) M rises linearly from zero at each support to its peak under the load (Fa(L−a)/L), drawn on the tension (bottom) side."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Simply supported beam of span L with point load F at L/3 from support A. What is reaction yA?",
+   "options": [
+    "F/3",
+    "2F/3",
+    "F",
+    "F/2"
+   ],
+   "answer": 1,
+   "why": "yA = F(L−a)/L = F(2L/3)/L = 2F/3."
+  },
+  {
+   "question": "For the same beam, the maximum bending moment is:",
+   "options": [
+    "FL/4",
+    "FL/9",
+    "FL/3",
+    "2FL/9"
+   ],
+   "answer": 3,
+   "why": "M = yA × a = (2F/3)(L/3) = 2FL/9, under the load."
+  },
+  {
+   "question": "Between two point loads with no load in between, the shear force is:",
+   "options": [
+    "Constant",
+    "Parabolic",
+    "Linear",
+    "Zero"
+   ],
+   "answer": 0,
+   "why": "With no load between them, V doesn't change; M varies linearly."
+  },
+  {
+   "question": "A point where bending changes from sagging to hogging is called:",
+   "options": [
+    "Principal plane",
+    "Support reaction",
+    "Point of contraflexure",
+    "Neutral axis"
+   ],
+   "answer": 2,
+   "why": "That's the definition of contraflexure."
+  }
+ ],
+ "sources": [
+  "04_BARC0006_Lecture_4.pdf"
+ ],
+ "created": "2026-12-08"
+}

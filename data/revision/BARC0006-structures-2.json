@@ -1,0 +1,106 @@
+{
+ "id": "BARC0006-structures-2",
+ "course": "BARC0006",
+ "week": "Structural Mechanics: Lecture 2",
+ "title": "Ways to represent stress",
+ "summary": [
+  "Stress is internal force per unit area at a point: normal stress σ acts perpendicular to a surface, shear stress τ acts along it.",
+  "In plane stress, the state at a point is σx, σy and τxy; on a plane rotated by θ these become σx′ and τx′y′, from the transformation equations.",
+  "Principal stresses are the maximum and minimum normal stresses, found where shear stress is zero; Mohr's circle shows all of this graphically."
+ ],
+ "keyIdeas": [
+  "σ = F/A in N/mm² (MPa). Tension pulls on a surface (positive); compression pushes (negative).",
+  "General 3D stress has 9 components, but moment equilibrium makes τxy = τyx and so on, leaving 6 independent ones.",
+  "On an inclined cut, an axial load gives both normal and shear stress, because the area grows to A/cos θ.",
+  "σx′ = (σx+σy)/2 + (σx−σy)/2·cos 2θ + τxy·sin 2θ;  τx′y′ = −(σx−σy)/2·sin 2θ + τxy·cos 2θ. Anticlockwise θ is positive.",
+  "Principal directions: tan 2θp = τxy / ((σx−σy)/2); the two roots are 90° apart.",
+  "σ1,2 = (σx+σy)/2 ± √(((σx−σy)/2)² + τxy²).",
+  "Software such as finite element models outputs stresses, so you need to understand them to judge the results."
+ ],
+ "flashcards": [
+  {
+   "term": "Normal stress σ",
+   "definition": "Force per unit area acting perpendicular to a surface. Positive in tension."
+  },
+  {
+   "term": "Shear stress τ",
+   "definition": "Force per unit area acting parallel to a surface. τxy = τyx by moment equilibrium."
+  },
+  {
+   "term": "Plane stress",
+   "definition": "A state described by σx, σy and τxy only (σz = 0), used for thin elements."
+  },
+  {
+   "term": "Principal stresses",
+   "definition": "The maximum and minimum normal stresses at a point, on planes where shear stress is zero."
+  },
+  {
+   "term": "Principal angle θp",
+   "definition": "tan 2θp = τxy / ((σx − σy)/2). Two solutions, 90° apart."
+  },
+  {
+   "term": "Mohr's circle",
+   "definition": "A graph of σ against τ: centre (σx+σy)/2, radius √(((σx−σy)/2)² + τxy²). Each point is the stress on one plane."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why can a bar in pure tension fail along an inclined plane?",
+   "modelAnswer": "On planes inclined to the axis, the axial load produces shear stress as well as normal stress, peaking at 45°. Materials weak in shear (e.g. ductile metals yielding) fail along those inclined planes, even though the load is purely axial."
+  },
+  {
+   "question": "Why calculate principal stresses rather than just σx and σy?",
+   "modelAnswer": "Failure depends on the largest stresses in any direction, not only the ones on your chosen axes. The principal stresses give the true maximum and minimum normal stress and where they act, which is what you compare with a failure criterion."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "σx = −20 MPa, σy = 90 MPa, τxy = 60 MPa. What is the major principal stress σ1?",
+   "options": [
+    "≈81 MPa",
+    "≈116 MPa",
+    "≈35 MPa",
+    "≈90 MPa"
+   ],
+   "answer": 1,
+   "why": "Centre 35, radius √(55² + 60²) ≈ 81.4, so σ1 ≈ 35 + 81.4 = 116.4 MPa (σ2 ≈ −46.4 MPa)."
+  },
+  {
+   "question": "On the principal planes, the shear stress is:",
+   "options": [
+    "At its maximum",
+    "Equal to σ1",
+    "Equal to (σ1+σ2)/2",
+    "Zero"
+   ],
+   "answer": 3,
+   "why": "Principal planes are defined as the planes with no shear stress."
+  },
+  {
+   "question": "How many independent stress components are there in a general 3D state?",
+   "options": [
+    "4",
+    "9",
+    "6",
+    "3"
+   ],
+   "answer": 2,
+   "why": "There are 9 components, but τxy = τyx, τyz = τzy and τzx = τxz leaves 6."
+  },
+  {
+   "question": "The two principal directions are separated by:",
+   "options": [
+    "90°",
+    "180°",
+    "30°",
+    "45°"
+   ],
+   "answer": 0,
+   "why": "The two roots of tan 2θp give angles 90° apart."
+  }
+ ],
+ "sources": [
+  "02_BARC0006_Lecture_2.pdf"
+ ],
+ "created": "2026-12-08"
+}

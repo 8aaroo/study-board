@@ -1,5 +1,5 @@
 import { safeLoadBoard, type BoardData } from "./board";
-import { revision } from "./revision";
+import { revision, getWeek } from "./revision";
 import { listSlides, extractPages } from "./slides";
 
 const TZ = "Europe/London";
@@ -69,12 +69,17 @@ export const tools: Tool[] = [
   },
   {
     name: "revision",
-    description: "Revision notes made from lecture slides: weekly summaries, key ideas, flashcards, seminar questions with model answers and quizzes. Call without arguments to list weeks; pass id to get one week in full. Use it to quiz the student.",
-    inputSchema: { type: "object", properties: { id: { type: "string", description: "Week id from the list" }, module: { type: "string", description: "Optional module code filter" } } },
+    description: "The student's revision notes, one per lecture: full lecture notes (Markdown, covering everything on the slides), summary, key ideas, flashcards, seminar questions with model answers and a quiz, plus links to the original Moodle files (sourceFiles, related). Call without id to list lectures (filter by module or search); pass id for one lecture in full. To check or extend a note, read the original with read_lecture_file using a sourceFiles link. Use these to teach, quiz and test the student.",
+    inputSchema: { type: "object", properties: {
+      id: { type: "string", description: "Lecture id from the list" },
+      module: { type: "string", description: "Optional module code filter, e.g. BARC0006" },
+      search: { type: "string", description: "Optional words to find in titles, e.g. 'mohr' or 'timber'" } } },
     run: (a) => {
-      if (a.id) return revision.find((w) => w.id === a.id) ?? { error: "No week with that id" };
+      if (a.id) return getWeek(String(a.id)) ?? { error: "No lecture with that id" };
+      const words = String(a.search ?? "").toLowerCase().split(/\s+/).filter(Boolean);
       return revision.filter((w) => !a.module || w.course.toLowerCase().includes(String(a.module).toLowerCase()))
-        .map((w) => ({ id: w.id, module: w.course, week: w.week, title: w.title }));
+        .filter((w) => words.every((x) => `${w.title} ${w.week} ${w.keyIdeas.join(" ")}`.toLowerCase().includes(x)))
+        .map((w) => ({ id: w.id, module: w.course, week: w.week, title: w.title, kind: w.kind ?? "lecture", full_notes: !!w.notes }));
     },
   },
 ];

@@ -1,0 +1,106 @@
+{
+ "id": "BARC0006-structures-3",
+ "course": "BARC0006",
+ "week": "Structural Mechanics: Lecture 3",
+ "title": "Beams part A: loads, limit states and structural forms",
+ "summary": [
+  "Loads are dead (permanent self-weight), live (changeable use, from design standards) or environmental (wind, snow, temperature, earthquake, flood).",
+  "Any distributed load can be replaced by a single resultant: its magnitude is the area under the load diagram, acting at that area's centroid.",
+  "Structures are designed against Ultimate Limit States (collapse or instability) and Serviceability Limit States (too much deflection or vibration)."
+ ],
+ "keyIdeas": [
+  "Dead load = volume × unit weight. A 0.25 × 0.50 m RC beam at 25 kN/m³ weighs 3.125 kN/m.",
+  "Typical live loads: office 2.5 kN/m², dance floor 5 kN/m².",
+  "Load units: point loads in N or kN; line loads in kN/m; area loads in kN/m².",
+  "Uniform load w over length L: resultant wL at L/2. Triangular load rising from 0 to w: resultant wL/2, at 2L/3 from the zero end.",
+  "Structural forms: trusses, cable-stayed, beams, frames, suspension, arches and shells, and many hybrids.",
+  "Members: ties (tension only), struts (compression only), beams (mainly bending under vertical load), columns (mainly axial compression).",
+  "Real structures are idealised as lines with ideal supports and connections, which brings uncertainty in loads and materials."
+ ],
+ "flashcards": [
+  {
+   "term": "Dead load",
+   "definition": "Permanent load for the structure's whole life (self-weight, fixed partitions) = volume × unit weight."
+  },
+  {
+   "term": "Live (imposed) load",
+   "definition": "Temporary load that varies in size and position (people, furniture); minimum values come from design standards."
+  },
+  {
+   "term": "Resultant of a distributed load",
+   "definition": "Magnitude = area under the load diagram; acts through the centroid of that area."
+  },
+  {
+   "term": "ULS",
+   "definition": "Ultimate Limit State: collapse (material failure from too much stress) or instability (loss of equilibrium or becoming a mechanism)."
+  },
+  {
+   "term": "SLS",
+   "definition": "Serviceability Limit State: structure unusable but not dangerous, e.g. too much deflection or vibration."
+  },
+  {
+   "term": "Tie vs strut",
+   "definition": "A tie carries only tension; a strut carries only compression."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Is excessive floor bounce in a stadium a ULS or SLS problem?",
+   "modelAnswer": "Usually SLS: the vibration makes the structure uncomfortable or unusable without immediate danger. If dynamic amplification overloaded members, it could become a ULS concern, so both may need checking."
+  },
+  {
+   "question": "Why do designers idealise structures as lines and ideal supports?",
+   "modelAnswer": "Exact analysis is impossible because loads, material strengths and connection behaviour are uncertain. Idealised models make analysis possible, with safety factors and limit-state checks covering the gap between model and reality."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Self-weight per metre of a 0.25 m × 0.50 m reinforced concrete beam (25 kN/m³)?",
+   "options": [
+    "3.125 kN/m",
+    "6.25 kN/m",
+    "0.3125 kN/m",
+    "12.5 kN/m"
+   ],
+   "answer": 0,
+   "why": "0.25 × 0.50 × 25 = 3.125 kN/m."
+  },
+  {
+   "question": "A triangular load rising from 0 to w over span L has a resultant of:",
+   "options": [
+    "wL/3 at L/3",
+    "wL/2 at 2L/3 from the zero end",
+    "wL at L/2",
+    "wL/2 at L/2"
+   ],
+   "answer": 1,
+   "why": "Area = ½wL; the centroid of a triangle is two-thirds of the way towards the high end."
+  },
+  {
+   "question": "A member carrying only compression is called a:",
+   "options": [
+    "Cable",
+    "Beam",
+    "Strut",
+    "Tie"
+   ],
+   "answer": 2,
+   "why": "Ties carry tension; struts carry compression."
+  },
+  {
+   "question": "Excessive deflection that makes a floor unusable but not unsafe is a:",
+   "options": [
+    "Ultimate Limit State",
+    "Instability failure",
+    "Material failure",
+    "Serviceability Limit State"
+   ],
+   "answer": 3,
+   "why": "SLS covers usability: deflection, vibration and cracking."
+  }
+ ],
+ "sources": [
+  "03_BARC0006_Lecture_3.pdf"
+ ],
+ "created": "2026-12-08"
+}

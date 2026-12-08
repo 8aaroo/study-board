@@ -1,0 +1,105 @@
+{
+ "id": "ENGF0003-week-7",
+ "course": "ENGF0003",
+ "week": "Week 7: Complex Numbers",
+ "title": "Complex numbers",
+ "summary": [
+  "Complex numbers z = x + iy model impedance, waves and 2D flow; in exponential form z = r·e^(iθ).",
+  "A complex number can be written as the matrix [[x, −y], [y, x]], so complex arithmetic becomes matrix arithmetic, and |z| = 1 gives a rotation matrix.",
+  "A complex function f = u + iv is differentiable only if the Cauchy–Riemann equations hold: ∂u/∂x = ∂v/∂y and ∂u/∂y = −∂v/∂x."
+ ],
+ "keyIdeas": [
+  "Modulus |z| = √(x² + y²); argument θ = atan2(y, x); exponential form z = |z|e^(iθ).",
+  "LCR circuit: impedance Z = R + i(ωL − 1/(ωC)), magnitude |Z| = √(R² + (ωL − 1/ωC)²).",
+  "Euler's identity e^(iθ) = cos θ + i sin θ links complex exponentials to waves: the modulus gives the amplitude.",
+  "Pendulum θ'' + (g/L)θ = 0 with θ = e^(λt) gives λ = ±i√(g/L), meaning oscillation at angular frequency √(g/L).",
+  "Multiplying by e^(iθ) rotates a complex number by θ, just like the rotation matrix from week 6.",
+  "Potential flow: a complex potential w = φ + iψ gives a velocity field from the gradient of φ (e.g. a jet hitting a wall)."
+ ],
+ "flashcards": [
+  {
+   "term": "Exponential form",
+   "definition": "z = r·e^(iθ), where r = |z| and θ = arg z."
+  },
+  {
+   "term": "Euler's identity",
+   "definition": "e^(iθ) = cos θ + i·sin θ."
+  },
+  {
+   "term": "Matrix form of z = x + iy",
+   "definition": "[[x, −y], [y, x]]; with |z| = 1 it is the rotation matrix R(θ)."
+  },
+  {
+   "term": "Cauchy–Riemann equations",
+   "definition": "∂u/∂x = ∂v/∂y and ∂u/∂y = −∂v/∂x; needed for f = u + iv to be complex-differentiable."
+  },
+  {
+   "term": "Complex impedance",
+   "definition": "Z = R + iX for a circuit; the real part resists, the imaginary part (reactance) stores energy."
+  },
+  {
+   "term": "Angular frequency of a pendulum",
+   "definition": "ω = √(g/L), from λ = ±iω in the solution θ = e^(λt)."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why do complex numbers suit waves and oscillations?",
+   "modelAnswer": "Euler's identity turns e^(iωt) into cos ωt + i sin ωt, so one exponential carries both amplitude (the modulus) and phase (the argument). Derivatives of exponentials are easy, so ODEs like the pendulum become algebra."
+  },
+  {
+   "question": "How does multiplying by e^(iθ) relate to last week's rotation matrices?",
+   "modelAnswer": "In matrix form, e^(iθ) = cos θ + i sin θ becomes [[cos θ, −sin θ], [sin θ, cos θ]], which is exactly R(θ). Multiplying a complex number by it rotates the point by θ in the plane."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "What is the modulus of z = 3 + 4i?",
+   "options": [
+    "5",
+    "7",
+    "√7",
+    "1"
+   ],
+   "answer": 0,
+   "why": "|z| = √(3² + 4²) = 5."
+  },
+  {
+   "question": "e^(iπ/2) equals:",
+   "options": [
+    "−1",
+    "−i",
+    "i",
+    "1"
+   ],
+   "answer": 2,
+   "why": "cos(π/2) + i sin(π/2) = 0 + i."
+  },
+  {
+   "question": "For the pendulum θ'' + (g/L)θ = 0 with θ = e^(λt), λ is:",
+   "options": [
+    "±i√(g/L)",
+    "g/L",
+    "±√(g/L)",
+    "−g/L"
+   ],
+   "answer": 0,
+   "why": "λ² + g/L = 0, so λ = ±i√(g/L): pure oscillation."
+  },
+  {
+   "question": "The matrix form of a complex number with modulus 1 is:",
+   "options": [
+    "A rotation matrix",
+    "A singular matrix",
+    "A diagonal matrix",
+    "The identity matrix only"
+   ],
+   "answer": 0,
+   "why": "With x = cos θ and y = sin θ, [[x, −y], [y, x]] = R(θ)."
+  }
+ ],
+ "sources": [
+  "Week 7 - Complex Numbers.pptx"
+ ],
+ "created": "2026-12-08"
+}

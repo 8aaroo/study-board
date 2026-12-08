@@ -1,0 +1,106 @@
+{
+ "id": "BARC0006-lecture-5",
+ "course": "BARC0006",
+ "week": "Materials: Lecture 5",
+ "title": "Timber",
+ "summary": [
+  "Timber is an anisotropic natural material made of cellulose, hemicellulose and lignin, with properties that depend on grain direction and moisture.",
+  "Seasoning dries timber in a controlled way, ideally below 20% moisture, to limit movement, distortion and fungal attack.",
+  "Structural timber is specified by strength class (C for softwood, D for hardwood, number = bending strength in MPa) and service class."
+ ],
+ "keyIdeas": [
+  "Early wood (spring) has large thin-walled cells and is softer; late wood is denser.",
+  "Over 20% of UK new builds are timber-framed; 80% of construction timber is softwood (pine, spruce); UK-grown timber is mostly graded C16.",
+  "Removing water below the fibre saturation point causes shrinkage and hardening; above it, drying doesn't change dimensions.",
+  "Air seasoning takes months to years; kiln seasoning takes days to weeks. Drying too fast causes case hardening and cracks.",
+  "Moisture movement classes: small <3%, medium 3–4.5%, large >4.5%. Large-movement timber isn't used for cladding.",
+  "Service classes 1/2/3 relate to humidity and moisture content (≤12%, ≤20%, >20%).",
+  "Deterioration: weathering (greying), insects (death watch beetle, house longhorn) and fungi (wet and dry rot). Fire and preservation also covered."
+ ],
+ "flashcards": [
+  {
+   "term": "Anisotropic",
+   "definition": "Properties differ by direction; timber is much stronger along the grain than across it."
+  },
+  {
+   "term": "Fibre saturation point",
+   "definition": "Moisture content where cell walls are saturated but cell cavities are empty. Drying below it causes shrinkage."
+  },
+  {
+   "term": "Seasoning",
+   "definition": "Controlled drying of green timber to a suitable moisture content to reduce later movement and decay."
+  },
+  {
+   "term": "Strength class C24",
+   "definition": "Softwood with a characteristic bending strength of 24 MPa (C = coniferous/softwood, D = deciduous/hardwood)."
+  },
+  {
+   "term": "Service class",
+   "definition": "Expected moisture environment in use: 1 (≤12% MC, heated interiors), 2 (≤20%, covered), 3 (>20%, exposed)."
+  },
+  {
+   "term": "Finger jointing",
+   "definition": "Interlocking glued joints that join short lengths into longer timber members."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why is winter felling traditionally preferred?",
+   "modelAnswer": "Not because the wood is drier (water content is similar all year), but because insect and fungal activity is lower in winter, reducing early attack while the timber seasons."
+  },
+  {
+   "question": "How would you choose timber for external cladding?",
+   "modelAnswer": "Pick a durable species with small moisture movement (e.g. western red cedar, or iroko/teak among hardwoods), seasoned properly, detailed to shed water and dry out, and treated or naturally durable for its service class. Avoid large-movement species like beech."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "What does the 'D' in strength class D40 indicate?",
+   "options": [
+    "Douglas fir only",
+    "Dry timber",
+    "Durability class",
+    "Hardwood"
+   ],
+   "answer": 3,
+   "why": "C classes are softwoods and D classes are hardwoods; the number is bending strength in MPa."
+  },
+  {
+   "question": "Drying timber from 30% to 25% moisture (above its fibre saturation point) mainly causes:",
+   "options": [
+    "Strength loss",
+    "Case hardening",
+    "Large shrinkage",
+    "Little or no shrinkage"
+   ],
+   "answer": 3,
+   "why": "Shrinkage only starts once water leaves the cell walls, below the fibre saturation point."
+  },
+  {
+   "question": "What percentage of timber used in UK construction is softwood?",
+   "options": [
+    "~80%",
+    "~50%",
+    "~95%",
+    "~20%"
+   ],
+   "answer": 0,
+   "why": "The lecture states 80% of UK construction timber is softwood."
+  },
+  {
+   "question": "What is the main risk of seasoning timber too quickly?",
+   "options": [
+    "Rot",
+    "Insect attack",
+    "Case hardening and cracking",
+    "Increased strength"
+   ],
+   "answer": 2,
+   "why": "The outer layers shrink before the core, causing internal stress, case hardening and splits."
+  }
+ ],
+ "sources": [
+  "LECTURE 5 - Timber.pdf"
+ ],
+ "created": "2026-12-08"
+}

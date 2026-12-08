@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { RevisionWeek } from "@/lib/revision";
+import type { RevisionWeek, RevisionIndexItem, FileRef } from "@/lib/revision";
+import Markdown from "./Markdown";
 import VoiceNote from "./VoiceNote";
 
 const DONE_KEY = "sb_revised";
@@ -57,6 +58,18 @@ function Quiz({ quiz }: { quiz: RevisionWeek["quiz"] }) {
   );
 }
 
+function Files({ title, files }: { title: string; files: FileRef[] }) {
+  return (
+    <section className="card">
+      <h3>{title}</h3>
+      {files.map((f) => f.file
+        ? <a key={f.name} className="filerow" href={`/api/file?u=${encodeURIComponent(f.file)}&view=1`} target="_blank" rel="noreferrer">
+            <span className="ext">{f.name.split(".").pop()?.toUpperCase()}</span><span>{f.name}</span><span className="muted">↗</span></a>
+        : <p key={f.name} className="muted small">{f.name}</p>)}
+    </section>
+  );
+}
+
 function Week({ w, onBack, done, toggle }: { w: RevisionWeek; onBack: () => void; done: boolean; toggle: () => void }) {
   const listenText = [w.title, ...w.summary, "Key ideas.", ...w.keyIdeas].join(". ");
   return (
@@ -73,6 +86,11 @@ function Week({ w, onBack, done, toggle }: { w: RevisionWeek; onBack: () => void
           </label>
         </div>
       </section>
+      {w.notes && (
+        <section className="card">
+          <details open><summary><strong>Full lecture notes</strong></summary><Markdown text={w.notes} /></details>
+        </section>
+      )}
       <section className="card">
         <h3>Key ideas</h3>
         <ul>{w.keyIdeas.map((k, i) => <li key={i}>{k}</li>)}</ul>
@@ -88,32 +106,50 @@ function Week({ w, onBack, done, toggle }: { w: RevisionWeek; onBack: () => void
       )}
       <Quiz quiz={w.quiz} />
       <VoiceNote label="Explain it back (1 minute)" />
-      {w.sources.length > 0 && <p className="muted small">From: {w.sources.join(", ")}</p>}
+      <Files title="Original slides" files={w.sourceFiles ?? w.sources.map((n) => ({ name: n }))} />
+      {w.related && w.related.length > 0 && <Files title="Related files" files={w.related} />}
     </>
   );
 }
 
-export default function Revise({ weeks }: { weeks: RevisionWeek[] }) {
+export default function Revise({ weeks }: { weeks: RevisionIndexItem[] }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [week, setWeek] = useState<RevisionWeek | null>(null);
+  const [mod, setMod] = useState("");
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => setDone(JSON.parse(localStorage.getItem(DONE_KEY) ?? "{}")), []);
+  useEffect(() => {
+    if (!open) { setWeek(null); return; }
+    fetch(`/api/revision?id=${encodeURIComponent(open)}`).then((r) => r.json()).then(setWeek);
+    window.scrollTo(0, 0);
+  }, [open]);
   const toggle = (id: string) => {
     const next = { ...done, [id]: !done[id] };
     setDone(next); localStorage.setItem(DONE_KEY, JSON.stringify(next));
   };
-  const w = weeks.find((x) => x.id === open);
-  if (w) return <Week w={w} onBack={() => setOpen(null)} done={!!done[w.id]} toggle={() => toggle(w.id)} />;
+  if (open) {
+    if (!week) return <section className="card"><p className="muted">Loading notes…</p></section>;
+    return <Week w={week} onBack={() => setOpen(null)} done={!!done[week.id]} toggle={() => toggle(week.id)} />;
+  }
   if (!weeks.length) return <section className="card"><p className="muted">Revision notes appear here each morning, made from your lecture slides on Moodle.</p></section>;
   const courses = Array.from(new Set(weeks.map((x) => x.course)));
+  const total = weeks.length, revised = weeks.filter((x) => done[x.id]).length;
   return (
     <>
-      {courses.map((c) => (
+      <section className="card">
+        <p className="muted small">{revised} of {total} revised</p>
+        <div className="chips">
+          <button className={!mod ? "chip on" : "chip"} onClick={() => setMod("")}>All</button>
+          {courses.map((c) => <button key={c} className={c === mod ? "chip on" : "chip"} onClick={() => setMod(c)}>{c}</button>)}
+        </div>
+      </section>
+      {courses.filter((c) => !mod || c === mod).map((c) => (
         <section key={c} className="card">
           <h3>{c}</h3>
           {weeks.filter((x) => x.course === c).map((x) => (
             <button key={x.id} className="weekrow" onClick={() => setOpen(x.id)}>
               <span className={done[x.id] ? "tick on" : "tick"}>{done[x.id] ? "✓" : ""}</span>
-              <span><strong>{x.title}</strong><br /><span className="muted small">{x.week} · {x.quiz.length}-question quiz</span></span>
+              <span><strong>{x.title}</strong><br /><span className="muted small">{x.week}{x.kind === "reading" ? " · reading" : ""} · {x.quizLength}-question quiz</span></span>
               <span className="muted">›</span>
             </button>
           ))}

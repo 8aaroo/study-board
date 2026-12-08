@@ -5,7 +5,7 @@ import VoiceNote from "./VoiceNote";
 import { DayView, WeekView } from "./Calendar";
 import Revise from "./Revise";
 import Lectures from "./Lectures";
-import type { RevisionWeek } from "@/lib/revision";
+import type { RevisionIndexItem } from "@/lib/revision";
 import { fmtDay, fmtDayTime, fmtTime, daysUntil } from "./format";
 
 const TABS = ["Today", "Week", "Deadlines", "Lectures", "Revise", "Readings", "Marks"] as const;
@@ -21,7 +21,7 @@ function useTicks(key: string) {
   return [done, toggle] as const;
 }
 
-export default function Board({ data, revision }: { data: BoardData; revision: RevisionWeek[] }) {
+export default function Board({ data, revision }: { data: BoardData; revision: RevisionIndexItem[] }) {
   const [tab, setTab] = useState<Tab>("Today");
   const [done, toggle] = useTicks("sb_ticks");
   const upcoming = data.deadlines.filter((d) => daysUntil(d.due) >= 0);

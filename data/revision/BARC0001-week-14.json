@@ -1,0 +1,106 @@
+{
+ "id": "BARC0001-week-14",
+ "course": "BARC0001",
+ "week": "Week 14 - Heating and Cooling Design Loads",
+ "title": "Heating and cooling design loads",
+ "summary": [
+  "Design loads are found from an energy balance: transmission, ventilation, infiltration, solar and internal gains plus HVAC equal the change in stored heat.",
+  "Heating systems are sized for cold near-extreme conditions (99.6% or 99% design temperatures), cooling for hot ones (0.4%, 1% or 2%).",
+  "Internal gains (people, lighting, equipment) include sensible heat that changes temperature and latent heat that adds moisture."
+ ],
+ "keyIdeas": [
+  "Sensible heat changes temperature; latent heat changes phase (e.g. moisture) without changing temperature.",
+  "Latent loads matter in humid spaces (pools, gyms, tropics): HVAC must condense water vapour out, which takes energy.",
+  "Occupant gains depend on activity (CIBSE Guide A). Example: 50 people × 65 W = 3,250 W, or 54.2 W/m² in a 60 m² cinema.",
+  "All electrical power to lights and equipment ends up as heat in the space, usually allowed for as W/m².",
+  "Undersized plant can't keep conditions comfortable at peak; oversized plant costs more, cycles often and runs inefficiently.",
+  "Loads give useful heat needed, not fuel: divide by system efficiency (10,000 kWh ÷ 0.78 = 12,821 kWh of fuel).",
+  "Design data come from CIBSE Guide A, ASHRAE Fundamentals or weather-file .stat/.ddy files."
+ ],
+ "flashcards": [
+  {
+   "term": "Sensible heat",
+   "definition": "Heat that changes the temperature of air or materials; it can be felt."
+  },
+  {
+   "term": "Latent heat",
+   "definition": "Heat absorbed or released in a phase change (e.g. evaporating sweat) with no temperature change."
+  },
+  {
+   "term": "Heating design condition (99.6%)",
+   "definition": "The outdoor temperature exceeded for all but 0.4% of hours (~35 h/year colder); used to size heating plant."
+  },
+  {
+   "term": "Cooling design condition (0.4%)",
+   "definition": "The outdoor temperature exceeded for only 0.4% of hours (~35 h/year hotter); used to size cooling plant."
+  },
+  {
+   "term": "Internal heat gains",
+   "definition": "Heat from occupants, lighting, equipment and cooking, set by how the building is used."
+  },
+  {
+   "term": "Building energy balance",
+   "definition": "Q_trans + Q_vent + Q_inf + Q_sol + Q_int + Q_HVAC = ΔS. In steady state, losses = gains."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why is latent heat from occupants usually left out of heating load calculations?",
+   "modelAnswer": "Heating systems mainly offset sensible losses through fabric, ventilation and infiltration. Occupant moisture doesn't need heating to remove it in winter; latent loads mainly matter for cooling and dehumidification."
+  },
+  {
+   "question": "What goes wrong if a boiler is sized from average rather than design-day temperatures?",
+   "modelAnswer": "It would be undersized for cold spells: it couldn't hold the set-point on the coldest days, causing discomfort and overworking the plant. Design-day conditions make sure peaks are covered."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "50 people in a 60 m² cinema each give 65 W. What is the gain per floor area?",
+   "options": [
+    "≈3,250 W/m²",
+    "≈54 W/m²",
+    "≈1.2 W/m²",
+    "≈65 W/m²"
+   ],
+   "answer": 1,
+   "why": "3,250 W ÷ 60 m² ≈ 54.2 W/m²."
+  },
+  {
+   "question": "A building needs 10,000 kWh of useful heat with a 78% efficient boiler. How much fuel energy is needed?",
+   "options": [
+    "10,000 kWh",
+    "≈17,800 kWh",
+    "7,800 kWh",
+    "≈12,821 kWh"
+   ],
+   "answer": 3,
+   "why": "Fuel = useful heat ÷ efficiency = 10,000 ÷ 0.78."
+  },
+  {
+   "question": "Which design condition is typically used to size cooling plant?",
+   "options": [
+    "0.4%, 1% or 2% hot conditions",
+    "The annual mean temperature",
+    "The coldest month's mean",
+    "99.6% cold condition"
+   ],
+   "answer": 0,
+   "why": "Cooling plant is sized for temperatures exceeded only a small percentage of hours a year."
+  },
+  {
+   "question": "Water at 100 °C turning to steam absorbs which kind of heat?",
+   "options": [
+    "Conductive",
+    "Radiant",
+    "Latent",
+    "Sensible"
+   ],
+   "answer": 2,
+   "why": "It changes phase without changing temperature, so the heat is latent."
+  }
+ ],
+ "sources": [
+  "BARC0001_Heating and Cooling Design Loads 2026.pdf"
+ ],
+ "created": "2026-12-08"
+}

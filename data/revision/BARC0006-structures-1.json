@@ -1,0 +1,106 @@
+{
+ "id": "BARC0006-structures-1",
+ "course": "BARC0006",
+ "week": "Structural Mechanics: Lecture 1",
+ "title": "Introduction to structural design",
+ "summary": [
+  "A structure is an assembly of members that carries loads safely to its supports, normally the ground, along a load path.",
+  "Structural design means organising the system, sizing the members and detailing the connections, while balancing safety, serviceability, aesthetics, cost and sustainability.",
+  "Mechanics starts from basic quantities in SI units (m, s, kg, N) and idealisations: particles and rigid bodies."
+ ],
+ "keyIdeas": [
+  "Loads include gravity loads, horizontal loads (wind) and loads from extreme events.",
+  "Following the load path means asking how loads pass between members and down into the soil.",
+  "Failures such as Morandi (Genoa, 2018), Carola (Dresden, 2024) and Tacoma (1940) show why details and dynamics matter.",
+  "The Millennium Bridge 'wobble' came from people's footsteps synchronising with the bridge's sway, a serviceability problem rather than collapse.",
+  "A scalar has magnitude only (length, mass, time); a vector has magnitude and direction (force, position, moment).",
+  "A rigid body is made of particles that stay a fixed distance apart under load.",
+  "Static equilibrium: ΣFx = 0, ΣFy = 0, ΣM = 0."
+ ],
+ "flashcards": [
+  {
+   "term": "Structure",
+   "definition": "A system of members designed to transmit loads safely to a means of support, normally the ground."
+  },
+  {
+   "term": "Load path",
+   "definition": "The route loads take through the structural elements down to the foundations and soil."
+  },
+  {
+   "term": "Scalar vs vector",
+   "definition": "Scalar: magnitude only (mass, time). Vector: magnitude and direction (force, moment)."
+  },
+  {
+   "term": "Rigid body",
+   "definition": "An idealised body whose particles stay a fixed distance apart when loaded."
+  },
+  {
+   "term": "Newton (N)",
+   "definition": "SI unit of force: 1 N = 1 kg·m/s²."
+  },
+  {
+   "term": "Equilibrium equations (2D)",
+   "definition": "ΣFx = 0, ΣFy = 0, ΣM = 0 about any point."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "What does the Millennium Bridge teach designers?",
+   "modelAnswer": "A structure can be strong enough and still fail in use: synchronised footfall excited lateral vibrations. Designers must check serviceability and dynamic behaviour as well as strength. It was fixed with dampers."
+  },
+  {
+   "question": "How did the Gherkin's form respond to non-structural requirements?",
+   "modelAnswer": "Its aerodynamic, streamlined shape, inspired by aircraft, reduces wind loads and swirl at street level. The diagrid structure follows that form, showing how architecture and structure are designed together."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Which is a vector quantity?",
+   "options": [
+    "Length",
+    "Time",
+    "Mass",
+    "Force"
+   ],
+   "answer": 3,
+   "why": "Force needs both a magnitude and a direction."
+  },
+  {
+   "question": "1 MPa equals:",
+   "options": [
+    "1 N/mm²",
+    "1 kN/m²",
+    "1 N/m²",
+    "1 kN/mm²"
+   ],
+   "answer": 0,
+   "why": "1 MPa = 10⁶ N/m² = 1 N/mm²."
+  },
+  {
+   "question": "For a 2D body in static equilibrium you need:",
+   "options": [
+    "Only ΣM = 0",
+    "ΣF = ma",
+    "Only ΣFy = 0",
+    "ΣFx = 0, ΣFy = 0 and ΣM = 0"
+   ],
+   "answer": 3,
+   "why": "Two force balances plus a moment balance."
+  },
+  {
+   "question": "A rigid body is one whose:",
+   "options": [
+    "Supports are fixed",
+    "Mass is negligible",
+    "Particles stay a fixed distance apart under load",
+    "Material never fails"
+   ],
+   "answer": 2,
+   "why": "That's the idealisation used in statics."
+  }
+ ],
+ "sources": [
+  "01_BARC0006_Structure_Lecture_1.pdf"
+ ],
+ "created": "2026-12-08"
+}

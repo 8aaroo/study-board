@@ -28,7 +28,7 @@ async function handle(m: Rpc) {
         protocolVersion: VERSIONS.includes(asked) ? asked : VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "study-board", version: "1.0.0" },
-        instructions: "The student's UCL Study Board. Use today_plan for 'what should I do today', deadlines for 'what's due', revision to quiz them, lecture_files + read_lecture_file to read actual lecture slides from Moodle (any week). Times are UK time.",
+        instructions: "The student's UCL Study Board. Use today_plan for 'what should I do today', deadlines for 'what's due', revision to quiz them, lecture_files + read_lecture_file to read actual lecture slides from Moodle (any week). When teaching from revision notes, cross-check facts and numbers against the original slides (sourceFiles) with read_lecture_file and say if anything differs. Times are UK time.",
       });
     }
     case "ping": return reply({});

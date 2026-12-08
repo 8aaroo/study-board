@@ -73,3 +73,9 @@ code { font-size:13px; background:var(--bg); padding:1px 4px; border-radius:4px;
 .search { width:100%; font-size:15px; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
 .filerow { display:grid; grid-template-columns:48px 1fr auto; gap:10px; align-items:center; padding:9px 0; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:400; }
 .ext { font-size:11px; font-weight:700; text-align:center; padding:6px 0; border-radius:8px; background:var(--bg); border:1px solid var(--line); color:var(--accent); }
+/* Markdown notes */
+.md { font-size:15px; line-height:1.55; }
+.md .md-h { margin:18px 0 6px; } .md h2.md-h { font-size:18px; } .md h3.md-h { font-size:16px; } .md h4.md-h { font-size:15px; color:var(--accent); }
+.md-list { padding-left:20px; margin:6px 0; } .md-list li { margin:3px 0; } .md-list li.sub { margin-left:18px; list-style:circle; }
+.md-table { overflow-x:auto; margin:8px 0; } .md-table table { border-collapse:collapse; font-size:14px; min-width:100%; }
+.md-table th, .md-table td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; } .md-table th { background:var(--bg); }

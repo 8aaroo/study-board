@@ -1,0 +1,105 @@
+{
+ "id": "ENGF0003-week-6",
+ "course": "ENGF0003",
+ "week": "Week 6: Matrices",
+ "title": "Matrices",
+ "summary": [
+  "Engineering problems such as heat distribution and motion fitting become linear systems written as A·x = b.",
+  "A 2D rotation matrix R(θ) rotates vectors; its inverse is R(−θ), which is also its transpose.",
+  "To solve a 3×3 system: check det(A) ≠ 0, build the inverse with minors and cofactors, then compute x = A⁻¹b."
+ ],
+ "keyIdeas": [
+  "Equilibrium temperature problem: each interior node equals the average of its four neighbours, which gives a linear system.",
+  "R(θ) = [[cos θ, −sin θ], [sin θ, cos θ]]; multiplying a position vector by it rotates the point about the origin.",
+  "Composing rotations: R(α)·R(β) = R(α + β). Comparing entries gives the identities cos(α+β) = cos α cos β − sin α sin β and sin(α+β) = sin α cos β + cos α sin β.",
+  "A system is non-singular (has a unique solution) when det(A) ≠ 0.",
+  "Inverse by cofactors: matrix of minors → apply the ± sign pattern → transpose (adjugate) → divide by det(A).",
+  "Fitting s = s₀ + ut + ½at² through known points gives a 3×3 system for s₀, u and a."
+ ],
+ "flashcards": [
+  {
+   "term": "Rotation matrix R(θ)",
+   "definition": "[[cos θ, −sin θ], [sin θ, cos θ]] — rotates a 2D vector anticlockwise by θ."
+  },
+  {
+   "term": "Inverse of a rotation",
+   "definition": "R(θ)⁻¹ = R(−θ) = R(θ)ᵀ: it undoes the rotation."
+  },
+  {
+   "term": "Determinant",
+   "definition": "A number from a square matrix; if it is zero the matrix has no inverse (singular system)."
+  },
+  {
+   "term": "Cofactor",
+   "definition": "A minor multiplied by (−1)^(i+j), following the checkerboard + − + sign pattern."
+  },
+  {
+   "term": "Adjugate",
+   "definition": "Transpose of the cofactor matrix. A⁻¹ = adj(A) / det(A)."
+  },
+  {
+   "term": "Non-singular system",
+   "definition": "A·x = b with det(A) ≠ 0, so there is exactly one solution x = A⁻¹b."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why does R(α)R(β) prove the angle-sum identities?",
+   "modelAnswer": "Rotating by α then β is the same as rotating by α+β. Multiplying the two matrices gives entries like cos α cos β − sin α sin β, and setting them equal to the entries of R(α+β) gives the cos and sin addition formulas."
+  },
+  {
+   "question": "How do you know a 3×3 system has a unique solution before solving it?",
+   "modelAnswer": "Compute det(A). If it is non-zero the matrix is invertible and x = A⁻¹b is the unique solution; if it is zero there are no solutions or infinitely many."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "What is the inverse of the rotation matrix R(30°)?",
+   "options": [
+    "R(−30°)",
+    "−R(30°)",
+    "R(60°)",
+    "R(30°)"
+   ],
+   "answer": 0,
+   "why": "Rotating by −30° undoes a 30° rotation; R(θ)⁻¹ = R(−θ) = R(θ)ᵀ."
+  },
+  {
+   "question": "A system A·x = b has det(A) = 0. Which is true?",
+   "options": [
+    "A has no inverse, so there isn't a unique solution",
+    "Any b gives exactly one solution",
+    "x = A⁻¹b as usual",
+    "The solution is x = 0"
+   ],
+   "answer": 0,
+   "why": "A zero determinant means A is singular."
+  },
+  {
+   "question": "R(α)·R(β) equals:",
+   "options": [
+    "R(αβ)",
+    "R(α − β)",
+    "R(α + β)",
+    "R(α) + R(β)"
+   ],
+   "answer": 2,
+   "why": "Applying two rotations one after another adds the angles."
+  },
+  {
+   "question": "In the cofactor method, after forming the cofactor matrix you:",
+   "options": [
+    "Transpose it and divide by det(A)",
+    "Add the identity matrix",
+    "Multiply it by A",
+    "Invert each entry"
+   ],
+   "answer": 0,
+   "why": "A⁻¹ = adj(A)/det(A), where adj(A) is the transposed cofactor matrix."
+  }
+ ],
+ "sources": [
+  "Week 6 - Matrices.pptx"
+ ],
+ "created": "2026-12-08"
+}

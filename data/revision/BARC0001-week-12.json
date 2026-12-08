@@ -1,0 +1,110 @@
+{
+ "id": "BARC0001-week-12",
+ "course": "BARC0001",
+ "week": "Week 12 - Heat transfer: Radiation",
+ "title": "Radiation fundamentals",
+ "summary": [
+  "Everything above 0 K emits electromagnetic radiation; buildings care about short-wave (sun) and long-wave (surfaces, people).",
+  "Real surfaces emit less than a blackbody: E = εσT⁴, and incoming radiation splits into absorbed, reflected and transmitted parts (α + ρ + τ = 1).",
+  "Net exchange between a small surface and large surroundings is Q = εσA(Ts⁴ − Tsurr⁴), often linearised as a radiative coefficient hr."
+ ],
+ "keyIdeas": [
+  "A blackbody is a perfect emitter and absorber: it reflects nothing and emits the most possible at any temperature and wavelength.",
+  "Wien's law λmax = b/T (b ≈ 2.897×10⁻³ m·K): the sun (~5800 K) peaks near 0.5 μm (visible, short-wave); room-temperature surfaces peak near 10 μm (long-wave).",
+  "Stefan–Boltzmann: Eb = σT⁴ with σ = 5.67×10⁻⁸ W/m²K⁴; always use kelvin.",
+  "Opaque surfaces have τ = 0, so α + ρ = 1.",
+  "Kirchhoff: ε = α at the same wavelength. White paint has ε ≈ 0.9 for long-wave but α ≈ 0.1–0.2 for sunlight, so the grey assumption fails for solar.",
+  "Colour comes from selective reflection of visible light, so it says little about infrared behaviour (snow is white but absorbs IR strongly).",
+  "Design uses: passive solar gain, low-e glazing, cool roofs, radiant heating and cooling."
+ ],
+ "flashcards": [
+  {
+   "term": "Emissivity (ε)",
+   "definition": "How well a surface emits compared with a blackbody at the same temperature, 0 to 1. Polished aluminium ~0.05; brick, concrete, paint ~0.9."
+  },
+  {
+   "term": "Grey body",
+   "definition": "A surface whose emissivity is the same at all wavelengths. A useful simplification, but no real surface is perfectly grey."
+  },
+  {
+   "term": "Wien's displacement law",
+   "definition": "λmax = b/T, b ≈ 2.897×10⁻³ m·K. Hotter bodies peak at shorter wavelengths."
+  },
+  {
+   "term": "Stefan–Boltzmann law",
+   "definition": "Total emissive power of a blackbody Eb = σT⁴, σ = 5.67×10⁻⁸ W/m²K⁴. Real surface: E = εσT⁴."
+  },
+  {
+   "term": "Kirchhoff's law",
+   "definition": "At equilibrium, spectral emissivity equals spectral absorptivity: ελ = αλ. For a grey diffuse body, ε = α."
+  },
+  {
+   "term": "Selective surface",
+   "definition": "A surface with high solar absorptivity but low long-wave emissivity (α₆₀₀₀ > ε₃₀₀), e.g. solar collector absorbers."
+  },
+  {
+   "term": "Radiative heat transfer coefficient hr",
+   "definition": "q = hr(Ts − Tsurr). Lecture example: hr,e ≈ 4.6 W/m²K outside, ≈ 5.2 W/m²K inside for ε = 0.9."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "How can radiation principles reduce heating loads in a cold climate?",
+   "modelAnswer": "Maximise useful short-wave gain and cut long-wave loss: south-facing glazing with thermal mass to store gains, low-emissivity coatings on glazing so inside surfaces lose less heat to cold panes, and dark high-absorptivity surfaces where solar gain is wanted."
+  },
+  {
+   "question": "How can radiation principles reduce cooling loads in a hot climate?",
+   "modelAnswer": "Reflect and reject short-wave: high-reflectance (cool) roofs and pale walls, shading and spectrally selective glazing that passes visible light but blocks near-IR, and radiant cooling panels that absorb long-wave heat from occupants."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "The sun's surface is ~5772 K. Where does its spectrum peak?",
+   "options": [
+    "~50 μm",
+    "~10 μm",
+    "~0.5 μm (visible)",
+    "~5 μm"
+   ],
+   "answer": 2,
+   "why": "λmax = 2.897×10⁻³ / 5772 ≈ 5.0×10⁻⁷ m = 0.50 μm, in the visible range."
+  },
+  {
+   "question": "For an opaque wall surface, which relationship holds?",
+   "options": [
+    "α = 1 − ε always",
+    "ε + α = 1",
+    "α + ρ + τ = 1 with τ > 0",
+    "α + ρ = 1"
+   ],
+   "answer": 3,
+   "why": "Opaque means no transmission (τ = 0), so absorbed plus reflected fractions sum to 1."
+  },
+  {
+   "question": "Why does Kirchhoff's simple form ε = α fail for a white roof in sunshine?",
+   "options": [
+    "White surfaces are blackbodies",
+    "Kirchhoff's law only applies to metals",
+    "Sunlight is long-wave radiation",
+    "Its absorptivity for short-wave sunlight (~0.1–0.2) differs from its long-wave emissivity (~0.9)"
+   ],
+   "answer": 3,
+   "why": "ε = α only holds at the same wavelength; sunlight is short-wave while the roof emits long-wave."
+  },
+  {
+   "question": "Doubling a surface's absolute temperature multiplies its blackbody emissive power by:",
+   "options": [
+    "2",
+    "8",
+    "16",
+    "4"
+   ],
+   "answer": 2,
+   "why": "Eb = σT⁴, so 2⁴ = 16."
+  }
+ ],
+ "sources": [
+  "BARC0001_radiation fundamentals 2026 v2.pdf"
+ ],
+ "created": "2026-12-08"
+}

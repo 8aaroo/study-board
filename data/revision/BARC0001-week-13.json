@@ -1,0 +1,105 @@
+{
+ "id": "BARC0001-week-13",
+ "course": "BARC0001",
+ "week": "Week 13 - Heat transfer: Solar radiation",
+ "title": "Solar radiation on buildings",
+ "summary": [
+  "Solar radiation adds to cooling loads, both through windows (Qsol) and by heating walls and roofs (captured by sol-air temperature).",
+  "To find the solar gain on a surface: get the sun's position, work out the incidence angle on that surface, then combine direct and diffuse irradiance.",
+  "Global irradiance on a surface: I = Idir·cos θi + Idif·(1 + cos θp)/2."
+ ],
+ "keyIdeas": [
+  "Solar constant I₀ ≈ 1373 W/m² outside the atmosphere (±3.3% with orbit); less reaches the ground depending on path length, particles and cloud.",
+  "Zenith angle θs is measured from vertical; solar altitude = 90° − θs. Azimuth conventions differ between tools, so use the same one for the sun and the wall.",
+  "Incidence angle on a plane: cos θi = sin θs·sin θp·cos(φs − φp) + cos θs·cos θp, where θp is the surface tilt (90° for a wall).",
+  "Direct radiation has a direction; diffuse comes from the whole sky dome; ground-reflected radiation is ignored in the module's calculations.",
+  "Clear-sky models give Idir = I₀(a₀ + a₁·e^(−k/cos θs)) and horizontal diffuse Idif = 0.271·I₀ − 0.2939·Idir·cos θs.",
+  "Sol-air temperature combines outdoor air temperature, global irradiance and surface absorptivity into one temperature for envelope heat flow."
+ ],
+ "flashcards": [
+  {
+   "term": "Solar constant",
+   "definition": "Irradiance just outside Earth's atmosphere at mean sun–earth distance, I₀ ≈ 1373 W/m²."
+  },
+  {
+   "term": "Zenith angle θs",
+   "definition": "Angle between the sun's rays and the vertical (normal to the ground). Altitude = 90° − θs."
+  },
+  {
+   "term": "Solar azimuth φs",
+   "definition": "Angle of the sun's horizontal projection from a reference direction (south or north, depending on tool convention)."
+  },
+  {
+   "term": "Incidence angle θi",
+   "definition": "Angle between the sun's rays and the normal to a building surface; sets how much direct radiation the surface receives."
+  },
+  {
+   "term": "Diffuse radiation",
+   "definition": "Sunlight scattered by the atmosphere, arriving from the whole sky. A surface sees a fraction (1 + cos θp)/2 of it."
+  },
+  {
+   "term": "Sol-air temperature",
+   "definition": "Equivalent outdoor temperature that gives the same heat flow into a surface as the real air temperature plus absorbed solar radiation."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why do south-facing walls in London get much more direct solar gain than north-facing ones?",
+   "modelAnswer": "In the northern hemisphere the sun sits to the south for most of the day, so the incidence angle on a south wall is small (cos θi large), while a north wall faces away and mainly receives diffuse radiation."
+  },
+  {
+   "question": "Why does a dark roof raise cooling loads even without windows?",
+   "modelAnswer": "Its high solar absorptivity raises the surface (sol-air) temperature well above air temperature, increasing conduction through the roof into the building."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "On 21 September at 2pm in London the solar altitude is 32°. What is the zenith angle?",
+   "options": [
+    "45°",
+    "122°",
+    "32°",
+    "58°"
+   ],
+   "answer": 3,
+   "why": "Zenith = 90° − altitude = 90° − 32° = 58°."
+  },
+  {
+   "question": "For a vertical wall, what is θp in the incidence formula?",
+   "options": [
+    "0°",
+    "90°",
+    "It depends on the sun",
+    "45°"
+   ],
+   "answer": 1,
+   "why": "θp is the surface tilt from horizontal; a vertical wall has θp = 90°."
+  },
+  {
+   "question": "What fraction of horizontal diffuse irradiance does a vertical wall see?",
+   "options": [
+    "1/4",
+    "1/2",
+    "0",
+    "1"
+   ],
+   "answer": 1,
+   "why": "(1 + cos 90°)/2 = (1 + 0)/2 = 0.5."
+  },
+  {
+   "question": "Which component is ignored in the module's solar calculations?",
+   "options": [
+    "The solar constant",
+    "Diffuse radiation",
+    "Ground-reflected radiation",
+    "Direct radiation"
+   ],
+   "answer": 2,
+   "why": "The lecture states reflected radiation is not considered in the calculations."
+  }
+ ],
+ "sources": [
+  "BARC0001_Buildings and Solar Radiation 2026.pdf"
+ ],
+ "created": "2026-12-08"
+}

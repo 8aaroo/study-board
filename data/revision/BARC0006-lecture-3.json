@@ -1,0 +1,105 @@
+{
+ "id": "BARC0006-lecture-3",
+ "course": "BARC0006",
+ "week": "Materials: Lecture 3",
+ "title": "Steel and other metals",
+ "summary": [
+  "Steel is iron alloyed with carbon; the carbon content controls the trade-off between strength and ductility.",
+  "Iron use grew from the Iron Age to the Industrial Revolution (coke-fired blast furnaces, the 1779 Iron Bridge); the Bessemer process made mass steel production possible.",
+  "Heat and cold treatments, and alloying (e.g. chromium and nickel for stainless steel), tune the properties of steel for construction."
+ ],
+ "keyIdeas": [
+  "Alloys mix two or more metals, or a metal and a non-metal: bronze = copper + tin; brass = copper + zinc; steel = iron + carbon; stainless = iron + carbon + chromium + nickel.",
+  "Wrought iron: very low carbon, ductile, corrosion-resistant, can't be cast. Cast iron: high carbon, lower melting point, brittle.",
+  "More carbon gives a stronger but less ductile steel, because cementite and martensite in the microstructure make it brittle.",
+  "Yield strength for steels without a clear yield point uses the 0.2% offset method.",
+  "Iron melts at about 1530 °C, which is why copper and bronze were used before it.",
+  "Landmark steel and iron buildings: the Iron Bridge, Eiffel Tower, Seagram Building, Centre Pompidou, the Shard."
+ ],
+ "flashcards": [
+  {
+   "term": "Steel",
+   "definition": "An alloy of iron and carbon (typically under ~2% carbon)."
+  },
+  {
+   "term": "Stainless steel",
+   "definition": "Steel with chromium (and often nickel) added for corrosion resistance."
+  },
+  {
+   "term": "Wrought iron",
+   "definition": "Very low-carbon iron: ductile and workable but can't be cast or easily welded."
+  },
+  {
+   "term": "Cast iron",
+   "definition": "High-carbon iron: easy to cast, but brittle and weak in tension."
+  },
+  {
+   "term": "0.2% offset yield",
+   "definition": "The stress where a line parallel to the elastic slope, offset by 0.2% strain, meets the stress–strain curve."
+  },
+  {
+   "term": "Bessemer process",
+   "definition": "A 19th-century method of blowing air through molten iron to remove impurities, enabling mass steel production."
+  }
+ ],
+ "seminarQuestions": [
+  {
+   "question": "Why does adding carbon make steel stronger but less ductile?",
+   "modelAnswer": "Carbon forms hard phases such as cementite (and martensite after quenching) that resist dislocation movement. That raises strength and hardness but reduces the steel's ability to deform plastically before fracture."
+  },
+  {
+   "question": "Why did iron and steel transform 19th-century architecture?",
+   "modelAnswer": "Cheap, strong iron and later steel allowed long spans and tall frames with slender members: conservatories, the Eiffel Tower, then steel-framed skyscrapers. Mass production (coke blast furnaces, the Bessemer process) made it affordable at scale."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Brass is an alloy of:",
+   "options": [
+    "Iron and carbon",
+    "Lead and tin",
+    "Copper and tin",
+    "Copper and zinc"
+   ],
+   "answer": 3,
+   "why": "Bronze is copper + tin; brass is copper + zinc."
+  },
+  {
+   "question": "Compared with 0.18% carbon steel, 0.5% carbon steel is:",
+   "options": [
+    "Weaker and more ductile",
+    "More corrosion-resistant",
+    "Identical",
+    "Stronger but less ductile"
+   ],
+   "answer": 3,
+   "why": "More carbon raises strength but lowers ductility."
+  },
+  {
+   "question": "What was the first major structure to use iron?",
+   "options": [
+    "The Crystal Palace",
+    "The Eiffel Tower",
+    "The Forth Bridge",
+    "The Iron Bridge, Coalbrookdale (1779)"
+   ],
+   "answer": 3,
+   "why": "Abraham Darby's Iron Bridge, 1779."
+  },
+  {
+   "question": "Which element mainly gives stainless steel its corrosion resistance?",
+   "options": [
+    "Carbon",
+    "Chromium",
+    "Tin",
+    "Zinc"
+   ],
+   "answer": 1,
+   "why": "Chromium forms a protective oxide layer."
+  }
+ ],
+ "sources": [
+  "LECTURE 3 - Steel and Other Metals.pdf"
+ ],
+ "created": "2026-12-08"
+}
