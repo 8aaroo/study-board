@@ -4,103 +4,297 @@
  "week": "Materials: Lecture 5",
  "title": "Timber",
  "summary": [
-  "Timber is an anisotropic natural material made of cellulose, hemicellulose and lignin, with properties that depend on grain direction and moisture.",
-  "Seasoning dries timber in a controlled way, ideally below 20% moisture, to limit movement, distortion and fungal attack.",
-  "Structural timber is specified by strength class (C for softwood, D for hardwood, number = bending strength in MPa) and service class."
+  "**Timber** is an **anisotropic natural composite** of **cellulose, hemicellulose and lignin**.",
+  "**UK industry:**",
+  "**Processing:** **conversion** (sawing logs; the cut affects quality and distortion such as cupping) → **manufacture**. Standard sizes are at 20% moisture (BS EN 1313-1, BS EN 336); widths > 225 mm and lengths > 5 m are rare, so **finger jointing** is used.",
+  "**Moisture:**",
+  "**Moisture movement** (RH 60→90%): small < 3%, medium 3–4.5%, large > 4.5% (not for cladding).",
+  "**Specification:**",
+  "**Defects:** natural (knots), conversion (sloping grain, wane), seasoning (warp, splits). **Deterioration:** weathering (greying), insects, **fungi (wet and dry rot) above 20% moisture**.",
+  "**Fire:** it ignites at **230–250 °C**, but large sections **char**, insulating the core, so they keep strength longer than unprotected steel or aluminium.",
+  "**Engineered timber:**",
+  "**Sustainability:** renewable, low embodied carbon. It needs **certified sustainable forestry** (18% of the Amazon lost since 1970). The UK produces ~4.1 Mt of timber waste per year, mostly downcycled; CCA- or creosote-treated wood can't be recycled."
  ],
+ "notes": "> **Before you start: what this lecture builds on**\n> - 🔁 Materials Lecture 2: **anisotropy** (timber is the typical example); Poisson's ratio; moisture and thermal properties; the compression test parallel and perpendicular to the grain (your lab).\n> - 🔁 Materials Lecture 1: σ–ε curves; brittle vs ductile; porosity and water absorption.\n> - 🔁 Structures Lectures 3–4: bending moment → bending stress. The strength class is a **bending** strength because joists and beams are governed by bending.\n> - 🟢 GCSE Biology: plant cells; cellulose cell walls; tree growth.\n> - 🟠 New at university: the wood microstructure (cellulose, hemicellulose, lignin; earlywood and latewood); fibre saturation point; seasoning; strength grading and classes; service classes; durability and fire design; engineered timber products.\n\n### The big picture\n- Timber is the only major structural material that **grows** and **stores carbon** while doing so.\n- It's light, strong along the grain, and beautiful. But it's **variable** (natural defects), **anisotropic**, **moves with moisture**, **burns** and can **rot**.\n- Mass timber (CLT, glulam) now lets architects build **towers** of 50–85 m. Understanding moisture, grading, fire and connections is what makes that safe.\n\n### 1. Background\n- One of the **oldest building materials**, but since it **degrades**, few ancient examples survive. Our knowledge comes from **secondary visual and written sources** and from **stone monumental architecture that copied timber forms** (e.g. Greek temple details derive from timber construction).\n- **Structure:** an **anisotropic natural material** made of:\n  - **cellulose:** long-chain fibres in the cell walls; gives tensile strength\n  - **hemicellulose:** a matrix around the cellulose\n  - **lignin:** the \"glue\" that stiffens the walls and gives compressive strength\n  - *Analogy:* like a **fibre-reinforced composite**, with cellulose fibres in a lignin matrix, all aligned with the trunk. That's why it's strong along the grain and weak across it.\n- **Growth (annual) rings:** sometimes several rings in a year; in the tropics, indistinct non-annual rings.\n  - **Earlywood** (spring): **larger cells with thinner walls**, so **softer and more porous**.\n  - **Latewood** (summer): smaller, thicker-walled cells, so denser and stronger.\n\n### 2. The construction industry\n- **Timber frame is > 20% of all new UK builds. 43%** of structural production goes to **roof trusses and floor joists**.\n- **80% of UK construction timber is softwood:**\n  - **pine** (European redwood) and **spruce** (European whitewood) from Northern and Central Europe\n  - **Western hemlock, spruce, pine, fir** from North America\n  - **Western red cedar** (durable, light cladding) from North America\n  - New Zealand, South Africa, Chile…\n  - **40% of sawn timber comes from British forests**: mostly pine and spruce, **machine graded to C16**.\n- **Over 100 hardwoods are used in the UK.** Beech, oak, sweet chestnut, meranti, lauan, American mahogany and ramin make up > 50% of demand. About half comes from North America and Europe, half from the tropics. UK production: oak, sweet chestnut, ash, beech and sycamore.\n- **Softwood vs hardwood** is botanical, not about hardness:\n  - softwoods are conifers\n  - hardwoods are broad-leaved trees\n  - balsa is a \"hardwood\"\n- **Conversion:** cutting logs into sections **before seasoning**. Size, type of cut and direction strongly affect quality.\n- **Manufacture:** solid timber is **sawn**; **plywood** veneers are **peeled** (rotary); decorative **veneers** are **sliced** across the log.\n- **Distortion** (e.g. **cupping**) comes from incorrect conversion (e.g. through-and-through sawing), the wood's natural structure, improper drying or poor stacking.\n  - *Why cupping?* Wood shrinks about **twice as much tangentially (along the rings) as radially**, so a flat-sawn board curls away from the heart.\n- **Standard sizes:** softwood sawn sizes at **20% moisture content** follow BS EN 1313-1:2010 and BS EN 336:2013. **Widths > 225 mm and lengths > 5 m are uncommon and costly.** **Finger jointing** (glued interlocking \"fingers\") extends lengths. Hardwood sizes vary more (BS EN 1313-2:1999).\n- **Sustainability note:** forest **thinnings** can be used directly as **round timber**, with a lower carbon and energy footprint.\n\n### 3. Moisture content and seasoning\n- **Moisture content (MC)** = (mass of water)/(oven-dry mass of wood) × 100%. It can exceed 100% in green wood.\n- **Winter felling** is preferred because **insect and fungal activity is lower**, even though the water content is similar all year.\n- **Fibre saturation point (FSP):** the cell cavities are empty but the **cell walls are still saturated** (about 25–30% MC). **Losing water above the FSP causes no shrinkage** (only \"free\" water from the cavities leaves).\n- **Shrinkage and hardening** happen once water leaves the **cell walls** below the FSP. The cellulose chains pack closer, so the wood **shrinks** and becomes **stiffer and stronger**.\n- **Equilibrium moisture content:** timber eventually matches the humidity of its surroundings (~12% indoors in the UK).\n- **Seasoning:** controlled drying of green timber to a suitable MC.\n  - **Stabilisation:** reduces later deformation and keeps MC **below 20%** to minimise fungal attack.\n  - **Drying too fast:** **case hardening** and cracking, because the outer layers shrink before the core.\n- **Air seasoning:** a few months for softwoods, years for hardwoods. It's cheap and normally used **down to the FSP**; it needs good site management (stacking, shelter, airflow).\n- **Kiln seasoning:** more controlled, mostly used **below the FSP**. A few days for softwoods, 2–3 weeks for hardwoods.\n- **Moisture movement** = radial + tangential movement when **RH changes from 60% to 90%**:\n  - **small < 3%**\n  - **medium 3–4.5%**\n  - **large > 4.5%**: **not used for cladding**\n\n| | Small movement | Medium movement | Large movement |\n|---|---|---|---|\n| Hardwoods | Afzelia, Agba, **Iroko**, Jelutong, Lauan, African & American Mahogany, Meranti, Merbau, Obeche, **Teak** | **Ash**, Cherry, European Elm, Jarrah, Maple, **American & European Oak**, Sapele, Utile, European Walnut | **European Beech**, Birch, Keruing, Ramin |\n| Softwoods | Corsican pine, **Douglas fir**, Sitka spruce, Western hemlock, **Western red cedar** | European redwood, European whitewood, Parana pine, Radiata pine, Scots pine | n/a |\n\n**Worked example, the effect of moisture on stiffness** (slide graph, Domone and Illston):\n- E is ~**14.5 GPa** at ~8% MC and falls roughly linearly to ~**12 GPa** at the FSP (~30%). Above the FSP it stays **constant**.\n- *Meaning:* a beam installed wet (~25% MC) is ~15% less stiff than when it's dry, and it **creeps** more. That's why service classes matter.\n\n### 4. Specifications\n- Specify structural timber by **strength grade, or grade + species**, plus:\n  - lengths and cross-sections\n  - surface finish and **tolerance class**\n  - **moisture content**\n  - any **preservative or special treatment**\n- **Strength grading:**\n  - **visual** (inspect knots, slope of grain, wane…; BS 4978 for softwood, BS 5756 for hardwood)\n  - **machine** (measure stiffness by bending, which correlates with strength)\n- **Strength classes (BS EN 338):**\n  - **C14–C50** for softwoods (**C** = coniferous)\n  - **D18–D80** for hardwoods (**D** = deciduous)\n  - **The number = the characteristic bending strength in MPa** (5th percentile)\n\n**Extract of the BS EN 338 softwood table (slide):**\n\n| Property | Symbol | C16 | C24 | C30 |\n|---|---|---|---|---|\n| Bending | f_m,k (MPa) | 16 | 24 | 30 |\n| Tension ∥ | f_t,0,k | 8.5 | 14.5 | 19 |\n| Tension ⊥ | f_t,90,k | 0.4 | 0.4 | 0.4 |\n| Compression ∥ | f_c,0,k | 17 | 21 | 24 |\n| Compression ⊥ | f_c,90,k | 2.2 | 2.5 | 2.7 |\n| Shear | f_v,k | 3.2 | 4.0 | 4.0 |\n| Mean E ∥ | E_0,mean (GPa) | 8.0 | 11.0 | 12.0 |\n| 5% E ∥ | E_0,05 | 5.4 | 7.4 | 8.0 |\n| Mean E ⊥ | E_90,mean | 0.27 | 0.37 | 0.40 |\n| Mean shear modulus | G_mean | 0.50 | 0.69 | 0.75 |\n| Characteristic density | ρ_k (kg/m³) | 310 | 350 | 380 |\n| Mean density | ρ_mean | 370 | 420 | 460 |\n\n- **Anisotropy in numbers (C24):**\n  - f_t,0/f_t,90 = 14.5/0.4 ≈ **36×**\n  - E_0/E_90 = 11/0.37 ≈ **30×**\n  - Never load timber in tension perpendicular to the grain; it splits.\n- **Service classes** (to anticipate the moisture content), all at ~20 °C:\n  - **SC1:** RH exceeds 65% only a few weeks a year; average MC **≤ 12%** (heated interiors)\n  - **SC2:** RH exceeds 85% only a few weeks a year; MC **≤ 20%** (covered, unheated)\n  - **SC3:** MC **> 20%** (exposed outdoors)\n  - Design strengths are reduced for higher service classes and longer load durations (k_mod in Eurocode 5).\n\n**Tensile stress–strain curves (slide, Domone and Illston):**\n- Compared with high-strength steel (~950 MPa), high-yield steel, **mild steel** (yield then long ductile plateau to ~28% strain), aluminium alloy and cast iron.\n- The curve plotted for **timber** reaches low stresses (~100–150 MPa on that chart) over large strains (clear defect-free wood in tension along the grain).\n- Real graded timber has much lower design values (table above) because of **knots and defects**.\n\n**Temperature vs bending strength (slide):**\n- Strength relative to 20 °C **falls as temperature rises**. The effect is **stronger at higher moisture content**:\n  - at 60 °C: ~90% at 0% MC, but ~62% at 20% MC\n- Cold makes timber *stronger*.\n\n**Worked example, sizing a floor joist** (my illustration; 🔁 Structures Lecture 4):\n- C24 joists at 400 mm centres span 4 m and carry 2.5 kN/m² imposed + 0.5 kN/m² dead.\n- Load per joist: w = 3.0 × 0.4 = **1.2 kN/m**\n- M_max = wL²/8 = 1.2 × 16/8 = **2.4 kNm**\n- Bending stress σ = M/Z with Z = bh²/6 (Structures Lecture 6). For a 47 × 200 mm joist, Z = 47 × 200²/6 = 313 333 mm³, so σ = 2.4 × 10⁶/313 333 = **7.7 MPa**.\n- That's well below f_m,k = 24 MPa (before Eurocode 5 safety factors). **Deflection (SLS) usually governs timber floors** because E is low.\n\n### 5. Defects and deterioration\n- **Natural defects:** **knots** (branch bases disrupt the grain, causing local weakness and stress concentrations), natural inclusions, abnormal growth rings.\n- **Conversion defects:** **sloping grain** (the grain isn't parallel to the edge, reducing strength) and **wane** (bark or a rounded edge left on the piece).\n- **Seasoning defects:** **warping** (bow, spring, twist, cup), **splits**, checks.\n- **Weathering:**\n  - Cyclic moisture movement opens surface **checks and cracks** and raises the water content, so **biological attack becomes more likely**.\n  - Long exposure to sun (UV), wind and rain breaks **cellulose and lignin** into water-soluble products that **leach out**, turning the surface **grey**.\n  - If it's superficial, the original appearance can be restored by removing the denatured surface.\n- **Insect attack:** more critical in hot climates, but common in the UK too: **termites, pinhole borers, death watch beetle, wood-boring weevils, house longhorn beetle**.\n- **Fungal attack:** **timber-destroying fungi** cause mould, staining and loss of material.\n  - **Wet rot** and **dry rot** are specific species. Despite the names, **timber only rots under damp conditions**: dry rot needs moisture to start, but then spreads through dry masonry.\n  - **MC above 20% is critical.**\n  - *Design lesson:* **keep timber dry** (overhangs, ventilation, damp-proof courses, drainage details). That's better than relying on chemicals.\n\n### 6. Fire\n- **Combustion occurs at 230–250 °C.** But **large sections perform better than steel or aluminium in fire** because of timber's **low thermal conductivity**.\n  - The **charred outer layer** insulates and protects the inner core from rapid heating and loss of strength.\n  - Design uses a **char rate** (≈ 0.65 mm/min for softwood in Eurocode 5; general knowledge, not on the slide): you add a sacrificial thickness.\n  - Steel, by contrast, conducts heat in and loses ~50% of its strength at ~550 °C (🔁 Lecture 3).\n- **Fire retardants:**\n  - **Pressure impregnation** with inorganic chemicals that release **non-combustible gases** when heated. This may limit the humidity conditions the timber can be used in.\n  - **Surface coatings** also release non-combustible gases, but correct application (brush or spray) is reliable only **in the factory**.\n\n### 7. Preservation\n- **Wood preservatives** contain **pesticides** (insecticides and fungicides).\n- Health and environmental concerns have restricted or **banned creosote and copper-chrome-arsenate (CCA)** (potential carcinogens). Organic solvents are being replaced to cut **VOCs**.\n- **Correct design matters most:** don't rely too heavily on treatments to prevent fungal attack or moisture problems.\n- **Modern alternatives:**\n  - **Thermally Modified Timber (TMT):** heat treatment makes it more stable and durable.\n  - **Chemical modification** with reagents, or impregnation (e.g. acetylated wood: Accoya).\n\n### 8. Sustainability\n- Sustainable forest management is needed for current and future demand. **Managed forests are increasing** in North America and Scandinavia.\n- Deforestation is fought because of **desertification, erosion and greenhouse gases**. **Since 1970, 18% of the Amazon has been lost**, mainly to agriculture and local fuel. Hence **timber certification** (FSC, PEFC) to ensure documented, sustainably harvested sources.\n- **Low embodied carbon and energy** compared with steel and plastics. Products made from **waste timber** cut this further.\n- **TRADA:** the UK generates **~4.1 million tonnes of timber waste per year**, with **< 30% landfilled**. It's mostly **downsized or downgraded** when recycled.\n- Treated products can **pollute when landfilled**. **Particleboards with lots of resin, and creosote- or CCA-treated wood, can't be recycled.**\n\n### Advantages and disadvantages\n\n| Advantages | Disadvantages |\n|---|---|\n| Widely available | Durability (insects, biodeterioration) |\n| Versatile | Combustible |\n| Impact resistant | Size limitations |\n| Renewable | Heterogeneous (natural defects) |\n| Visually aesthetic | **Anisotropic** |\n| Naturally degradable | **Performance depends on connections** |\n| Partly reusable | |\n\n### Connections (joints)\n- **Mechanical:** metal plates, **bolts**, **pegs**, **nails**, **nail plates** (truss rafters; Lyons 2014).\n- **Traditional joinery:** **Japanese joinery** (interlocking, no metal); **2500-year-old Chinese wood joints** (dougong brackets) that make buildings **earthquake-proof** by dissipating energy through friction; Ottoman **hımış** timber-frame houses (seismic resistance).\n- *Why connections govern:* timber is weak perpendicular to the grain and in shear. Joints concentrate forces, so splitting and embedment at bolts often control the design.\n\n### Engineered timber products\n- **Glued laminated timber (glulam):** smaller, accurately cut sections **glued continuously with resin**, all **in the same grain direction**.\n  - **More dimensionally stable** with **fewer defects** (defects are dispersed). It can be homogeneous (one strength class) or combined (stronger outer laminations, where the bending stress is highest).\n  - Mostly softwood. Used for curved beams, long spans and **gridshells**.\n- **Cross-laminated timber (CLT, X-LAM):** thicker laminates with **each layer perpendicular to the next**, so it is **strong in two directions** (unlike glulam). Used for walls and floor slabs, like precast concrete panels.\n- **Laminated veneer lumber (LVL, Microlam):** veneers or strands laminated with polyurethane resin under heat and pressure. **More economical**, with little waste.\n- **Plywood:** thin **veneer plies** glued together, **usually perpendicular** to each other. Stable, with strength in both directions.\n- **Particleboards:** wood particles (flakes, chips, shavings, sawdust, strands), flax, hemp or other lignocellulosic material, bonded under heat and pressure with **resin** or **cement** (cement-bonded particleboard). **OSB (oriented strand board)** uses strands laid in different orientations.\n- **Fibreboards:** wood or plant fibres bonded by their own adhesive properties or a synthetic binder (e.g. MDF).\n\n> **Why lamination works (🔁 statistics and Lecture 2):** a solid beam is only as strong as its worst knot. In glulam, the knots are spread across thin laminations, so no single defect cuts through the whole section. Cross-laminating (CLT, plywood) also **cancels the anisotropy** in the panel plane and restrains moisture movement.\n\n### Case studies\n- **UK:**\n  - **Westonbirt Arboretum**, Great Oak Hall\n  - **Olympic Velodrome**, London\n  - **Liberty**, London (built from ship timbers)\n  - **Shakespeare's Globe**, London (green oak)\n  - **Weald & Downland Living Museum**\n- **Tall timber:**\n  - **Treet**, Bergen (49 m, glulam + CLT)\n  - **Brock Commons Tallwood House**, Vancouver (glulam and CLT)\n  - **Mjøstårnet**, Brumunddal, Norway (Voll Arkitekter; at the time the world's tallest timber building, ~85 m)\n  - **The Cube**, London (33 m, CLT, Hawkins/Brown)\n  - **Dalston Lane**, London (33 m, CLT, Waugh Thistleton)\n- **Roofs:**\n  - **Weald & Downland Gridshell**, Chichester (Edward Cullinan Architects)\n  - **Mannheim Multihalle** (Frei Otto, gridshell)\n  - **Savill Building**, Windsor Great Park (Glenn Howells)\n  - **Metropol Parasol**, Seville (Mayer)\n  - pavilions in Taiwan and Toledo\n- **Buro Happold mass-timber projects:**\n  - Growing Up Pavilion, Hong Kong (LAAB Architects)\n  - Wolfson Tree Management Centre, Westonbirt\n  - Quinnipiac University Recreation and Wellness Center, USA\n\n### Codes\n- **BS EN 13556** nomenclature: 2 letters for the genus + 2 for the species.\n- **BS EN 14081-1** strength-graded rectangular timber.\n- **BS 5756** (hardwood) and **BS 4978** (softwood) visual grading.\n- **BS EN 338** strength classes.\n- **BS EN 1995-1-1 Eurocode 5** design of timber structures.\n- BS EN 350 durability against biological agents; BS EN 942 joinery; **BS 8417** preservation; BS EN 351-1 preservative penetration.\n- **BS EN 912** connectors; **BS EN 14080** glulam; BS EN 313-1 plywood; BS EN 309 particleboards.\n\n### ⚠️ Common mistakes and misconceptions\n- **\"Softwood is weak, hardwood is hard.\"** The terms are botanical (conifer vs broad-leaf).\n- **\"Dry rot needs dry wood.\"** All fungal decay needs MC > ~20%.\n- **\"Timber is worse than steel in fire.\"** Large sections char and keep a load-bearing core. Unprotected steel loses strength quickly.\n- **Treating timber as isotropic** in calculations. Always check the load direction relative to the grain.\n- **Forgetting moisture:** E and strength drop with MC (up to the FSP) and with temperature; wet timber creeps more.\n- **Thinking C24 means 24 MPa allowable stress.** It's the **characteristic** (5th percentile) bending strength *before* design factors (k_mod, γ_M).\n\n### Assumptions and limitations\n- Table values are **characteristic** values at **20 °C and 65% RH** (≈ 12% MC). Design values are reduced for moisture, load duration and safety.\n- Timber is **heterogeneous**: properties vary between trees and within a tree.\n- **Creep and duration of load:** timber loses strength under long-term load.\n\n### Connections\n- **Materials Lecture 2:** anisotropy; compression testing parallel and perpendicular to the grain (your lab); thermal inertia (wood: low mass, good insulation, λ ≈ 0.12–0.2 W/mK).\n- **Structures Lectures 3–4:** joist reactions and moments; deflection checks with E.\n- **Materials Lectures 3–4:** compare embodied carbon, fire behaviour and durability with steel and concrete. Hybrid systems (timber–concrete composite floors).\n- **Architecture:** gridshells (form-finding, Frei Otto), CLT towers, exposed timber interiors (biophilic design), detailing to keep timber dry, design for disassembly.\n\n### Try it in Python: the anisotropy ratio from the BS EN 338 table\n```python\nclasses = {  # f_t0, f_t90, f_c0, f_c90 (MPa); E0, E90 (GPa)\n    \"C16\": (8.5, 0.4, 17, 2.2, 8.0, 0.27),\n    \"C24\": (14.5, 0.4, 21, 2.5, 11.0, 0.37),\n    \"C30\": (19, 0.4, 24, 2.7, 12.0, 0.40),\n}\nfor c, (ft0, ft90, fc0, fc90, E0, E90) in classes.items():\n    print(f\"{c}: tension ratio {ft0/ft90:4.0f}x  compression ratio {fc0/fc90:4.1f}x  stiffness ratio {E0/E90:4.0f}x\")\n```\n- Each **tuple** holds the parallel (0) and perpendicular (90) values. The loop **unpacks** them by name.\n- The tension ratio is ~20–50×, so **never rely on tension across the grain**.",
  "keyIdeas": [
-  "Early wood (spring) has large thin-walled cells and is softer; late wood is denser.",
-  "Over 20% of UK new builds are timber-framed; 80% of construction timber is softwood (pine, spruce); UK-grown timber is mostly graded C16.",
-  "Removing water below the fibre saturation point causes shrinkage and hardening; above it, drying doesn't change dimensions.",
-  "Air seasoning takes months to years; kiln seasoning takes days to weeks. Drying too fast causes case hardening and cracks.",
-  "Moisture movement classes: small <3%, medium 3–4.5%, large >4.5%. Large-movement timber isn't used for cladding.",
-  "Service classes 1/2/3 relate to humidity and moisture content (≤12%, ≤20%, >20%).",
-  "Deterioration: weathering (greying), insects (death watch beetle, house longhorn) and fungi (wet and dry rot). Fire and preservation also covered."
+  "**Anisotropy (🔁 Lecture 2):** strong and stiff **parallel to the grain**; weak perpendicular (C24: f_t,0 = 14.5 MPa but f_t,90 = 0.4 MPa).",
+  "**Brittle in tension, more ductile in compression.** The tensile σ–ε curve of timber is roughly linear to a brittle failure (slide: compared with steels, aluminium and cast iron).",
+  "**E falls as moisture content rises**, up to the FSP (~30%), then stays constant. **Bending strength falls with temperature**, more so when wet.",
+  "**Connections govern performance:** nails, bolts, metal and nail plates, pegs; traditional Japanese and Chinese joinery (2500-year-old earthquake-resistant joints).",
+  "**Codes:**"
  ],
  "flashcards": [
   {
-   "term": "Anisotropic",
-   "definition": "Properties differ by direction; timber is much stronger along the grain than across it."
+   "term": "Timber composition",
+   "definition": "Cellulose (fibres), hemicellulose (matrix) and lignin (stiffening \"glue\"); an anisotropic natural composite."
   },
   {
-   "term": "Fibre saturation point",
-   "definition": "Moisture content where cell walls are saturated but cell cavities are empty. Drying below it causes shrinkage."
+   "term": "Earlywood vs latewood",
+   "definition": "Earlywood: large thin-walled cells (softer, porous). Latewood: small thick-walled cells (denser)."
   },
   {
-   "term": "Seasoning",
-   "definition": "Controlled drying of green timber to a suitable moisture content to reduce later movement and decay."
+   "term": "Share of UK construction timber that is softwood",
+   "definition": "80%."
   },
   {
-   "term": "Strength class C24",
-   "definition": "Softwood with a characteristic bending strength of 24 MPa (C = coniferous/softwood, D = deciduous/hardwood)."
+   "term": "UK home-grown timber grade",
+   "definition": "Mostly pine and spruce, machine graded to C16."
   },
   {
-   "term": "Service class",
-   "definition": "Expected moisture environment in use: 1 (≤12% MC, heated interiors), 2 (≤20%, covered), 3 (>20%, exposed)."
+   "term": "Conversion",
+   "definition": "Cutting logs into sections before seasoning; the cut affects quality and distortion."
   },
   {
    "term": "Finger jointing",
-   "definition": "Interlocking glued joints that join short lengths into longer timber members."
+   "definition": "Glued interlocking joints to extend timber lengths (> 5 m is uncommon)."
+  },
+  {
+   "term": "Fibre saturation point",
+   "definition": "~25–30% MC: cell cavities empty, walls saturated. No shrinkage above it; below it, shrinkage and stiffening."
+  },
+  {
+   "term": "Equilibrium moisture content",
+   "definition": "The MC timber reaches in balance with the surrounding humidity."
+  },
+  {
+   "term": "Seasoning target",
+   "definition": "Below 20% MC to minimise fungal attack."
+  },
+  {
+   "term": "Case hardening",
+   "definition": "Defect from drying too fast: the outer layers shrink before the core, causing stress and cracks."
+  },
+  {
+   "term": "Air vs kiln seasoning",
+   "definition": "Air: months (softwood) to years (hardwood), to the FSP. Kiln: days to 2–3 weeks, below the FSP."
+  },
+  {
+   "term": "Moisture movement classes",
+   "definition": "RH 60→90%: small < 3%, medium 3–4.5%, large > 4.5% (not for cladding)."
+  },
+  {
+   "term": "Strength classes",
+   "definition": "C14–C50 softwood, D18–D80 hardwood; the number = characteristic bending strength (MPa)."
+  },
+  {
+   "term": "C24 key values",
+   "definition": "f_m 24, f_t,0 14.5, f_t,90 0.4, f_c,0 21 MPa; E_0,mean 11 GPa; ρ_mean 420 kg/m³."
+  },
+  {
+   "term": "Service classes",
+   "definition": "SC1 MC ≤ 12%, SC2 ≤ 20%, SC3 > 20% (at ~20 °C)."
+  },
+  {
+   "term": "Effect of MC on E",
+   "definition": "E falls as MC rises up to the FSP (~14.5 → 12 GPa), then is constant."
+  },
+  {
+   "term": "Effect of temperature on bending strength",
+   "definition": "Falls as temperature rises, more so at high MC."
+  },
+  {
+   "term": "Fungal decay threshold",
+   "definition": "MC above 20% is critical; both wet and dry rot need damp."
+  },
+  {
+   "term": "Timber combustion temperature",
+   "definition": "230–250 °C; the char layer insulates the core."
+  },
+  {
+   "term": "Why big timber sections do well in fire",
+   "definition": "Low thermal conductivity, so the char protects the core and keeps it strong."
+  },
+  {
+   "term": "Banned or limited preservatives",
+   "definition": "Creosote and CCA (copper-chrome-arsenate)."
+  },
+  {
+   "term": "Glulam",
+   "definition": "Laminations glued parallel; stable, fewer defects; strong in one direction."
+  },
+  {
+   "term": "CLT",
+   "definition": "Cross-laminated timber: layers perpendicular, strong in two directions; walls and floors."
+  },
+  {
+   "term": "LVL",
+   "definition": "Laminated veneer lumber: veneers or strands + resin under heat and pressure; economical, little waste."
+  },
+  {
+   "term": "OSB",
+   "definition": "Oriented strand board: a particleboard with strands in different orientations."
+  },
+  {
+   "term": "Timber defects",
+   "definition": "Natural (knots), conversion (sloping grain, wane), seasoning (warping, splits)."
+  },
+  {
+   "term": "UK timber waste",
+   "definition": "~4.1 Mt/year; < 30% landfilled; mostly downcycled."
+  },
+  {
+   "term": "Eurocode for timber",
+   "definition": "BS EN 1995-1-1 (Eurocode 5); strength classes in BS EN 338."
   }
  ],
  "seminarQuestions": [
   {
-   "question": "Why is winter felling traditionally preferred?",
-   "modelAnswer": "Not because the wood is drier (water content is similar all year), but because insect and fungal activity is lower in winter, reducing early attack while the timber seasons."
+   "question": "Explain the fibre saturation point and why timber only shrinks below it.",
+   "modelAnswer": "At the FSP (~25–30% MC) the cell cavities have lost their free water but the cell walls are still saturated. Removing free water doesn't change the wall dimensions. Below the FSP, bound water leaves the walls and the cellulose chains pack closer, so the wood shrinks and becomes stiffer and stronger."
   },
   {
-   "question": "How would you choose timber for external cladding?",
-   "modelAnswer": "Pick a durable species with small moisture movement (e.g. western red cedar, or iroko/teak among hardwoods), seasoned properly, detailed to shed water and dry out, and treated or naturally durable for its service class. Avoid large-movement species like beech."
+   "question": "Why is timber strongly anisotropic? Quantify with C24.",
+   "modelAnswer": "The cellulose fibres and elongated cells are aligned with the trunk, like a fibre composite. C24: tension parallel 14.5 MPa vs perpendicular 0.4 MPa (~36×); E 11 vs 0.37 GPa (~30×)."
+  },
+  {
+   "question": "Why can a large timber beam outperform an unprotected steel beam in fire?",
+   "modelAnswer": "Timber has low conductivity. The surface chars at 230–250 °C and the char insulates the core, which keeps its strength, so the section is designed with a sacrificial char depth. Steel conducts heat through quickly and loses ~half its strength near 550 °C."
+  },
+  {
+   "question": "Compare glulam, CLT and LVL.",
+   "modelAnswer": "Glulam: laminations glued in the same direction (beams, curved members), strong in one direction. CLT: thick layers crossed at 90° (panels for walls and floors), strong in two directions. LVL: thin veneers or strands with PU resin under heat and pressure, economical and low-waste."
+  },
+  {
+   "question": "What are service classes and why do they matter?",
+   "modelAnswer": "SC1 (MC ≤ 12%, heated interiors), SC2 (≤ 20%, covered), SC3 (> 20%, exposed). Moisture reduces stiffness and strength and raises creep and decay risk, so design strengths are reduced for higher classes."
+  },
+  {
+   "question": "How should architects detail timber to avoid decay without relying on chemicals?",
+   "modelAnswer": "Keep MC below 20%: overhangs and drips, ventilation behind cladding, raise it off the ground with DPCs, drainage, avoid water traps, and use naturally durable or modified timber (TMT, acetylated) where it's exposed."
+  },
+  {
+   "question": "A C24 joist (47 × 200 mm) spans 4 m at 400 mm centres under 3 kN/m². Check the bending stress.",
+   "modelAnswer": "w = 1.2 kN/m; M = wL²/8 = 2.4 kNm; Z = bh²/6 = 313 333 mm³; σ = 7.7 MPa < 24 MPa characteristic (before design factors). Deflection likely governs."
   }
  ],
  "quiz": [
   {
-   "question": "What does the 'D' in strength class D40 indicate?",
+   "question": "What does \"C24\" mean?",
    "options": [
-    "Douglas fir only",
-    "Dry timber",
-    "Durability class",
-    "Hardwood"
+    "24% moisture content",
+    "Hardwood with 24 MPa compression",
+    "Class 24 fire rating",
+    "Softwood with a characteristic bending strength of 24 MPa"
    ],
    "answer": 3,
-   "why": "C classes are softwoods and D classes are hardwoods; the number is bending strength in MPa."
+   "why": "C = coniferous."
   },
   {
-   "question": "Drying timber from 30% to 25% moisture (above its fibre saturation point) mainly causes:",
+   "question": "Below the fibre saturation point, drying causes:",
    "options": [
-    "Strength loss",
-    "Case hardening",
-    "Large shrinkage",
-    "Little or no shrinkage"
+    "Loss of strength",
+    "Swelling",
+    "No change",
+    "Shrinkage and stiffening"
    ],
    "answer": 3,
-   "why": "Shrinkage only starts once water leaves the cell walls, below the fibre saturation point."
+   "why": "Bound water leaves the cell walls."
   },
   {
-   "question": "What percentage of timber used in UK construction is softwood?",
+   "question": "What moisture content makes fungal decay likely?",
    "options": [
-    "~80%",
-    "~50%",
-    "~95%",
-    "~20%"
+    "Above 20%",
+    "Above 50%",
+    "Any",
+    "Above 5%"
    ],
    "answer": 0,
-   "why": "The lecture states 80% of UK construction timber is softwood."
+   "why": "Keep timber below 20%."
   },
   {
-   "question": "What is the main risk of seasoning timber too quickly?",
+   "question": "Roughly what share of UK construction timber is softwood?",
    "options": [
-    "Rot",
-    "Insect attack",
-    "Case hardening and cracking",
-    "Increased strength"
+    "20%",
+    "95%",
+    "80%",
+    "50%"
    ],
    "answer": 2,
-   "why": "The outer layers shrink before the core, causing internal stress, case hardening and splits."
+   "why": "Pine, spruce, fir…"
+  },
+  {
+   "question": "Which is strong in two directions?",
+   "options": [
+    "LVL",
+    "Sawn timber",
+    "Glulam",
+    "CLT"
+   ],
+   "answer": 3,
+   "why": "Cross-laminated."
+  },
+  {
+   "question": "At what temperature does timber combust?",
+   "options": [
+    "230–250 °C",
+    "100 °C",
+    "550 °C",
+    "1000 °C"
+   ],
+   "answer": 0,
+   "why": "But the char protects the core."
+  },
+  {
+   "question": "For C24, the tensile strength perpendicular to the grain is about:",
+   "options": [
+    "14.5 MPa",
+    "0.4 MPa",
+    "4 MPa",
+    "24 MPa"
+   ],
+   "answer": 1,
+   "why": "Very weak across the grain."
+  },
+  {
+   "question": "Which of these is NOT recyclable according to the lecture?",
+   "options": [
+    "CCA-treated wood",
+    "Round timber thinnings",
+    "Glulam offcuts",
+    "Untreated sawn timber"
+   ],
+   "answer": 0,
+   "why": "Treated products and high-resin boards."
+  },
+  {
+   "question": "Drying timber too fast causes:",
+   "options": [
+    "More moisture movement",
+    "Case hardening and cracking",
+    "Higher strength",
+    "Rot"
+   ],
+   "answer": 1,
+   "why": "The outer layers shrink first."
+  },
+  {
+   "question": "Large moisture-movement species should not be used for:",
+   "options": [
+    "Indoor furniture",
+    "Cladding",
+    "Structural cores",
+    "Flooring indoors"
+   ],
+   "answer": 1,
+   "why": "Movement > 4.5%."
   }
  ],
  "sources": [
   "LECTURE 5 - Timber.pdf"
  ],
- "created": "2026-12-08"
+ "sourceFiles": [
+  {
+   "name": "LECTURE 5 - Timber.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565777/mod_resource/content/8/LECTURE%205%20-%20Timber.pdf?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "LECTURE 2 - Materials Properties.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565769/mod_resource/content/7/LECTURE%202%20-%20Materials%20Properties.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-08",
+ "lecturer": "Dr Elena Elettore"
 }
