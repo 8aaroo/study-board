@@ -40,6 +40,7 @@ export default function Board({ data }: { data: BoardData }) {
       </header>
       {data.demo && !data.tokenProblem && <p className="banner">Sample data. Add MOODLE_TOKEN in Vercel to see your real Moodle.</p>}
       {data.errors.map((e) => <p key={e} className="banner warn">{e}</p>)}
+      {data.tokenProblem && <p className="banner"><a href="/connect-moodle">Fix the Moodle connection →</a></p>}
 
       <nav>{TABS.map((t) => (
         <button key={t} className={t === tab ? "active" : ""} onClick={() => setTab(t)}>{t}</button>

@@ -68,22 +68,29 @@ export function DayView({ data }: { data: BoardData }) {
   const byDay = useMemo(() => itemsByDay(data), [data]);
   const days = useMemo(() => Array.from({ length: 14 }, (_, i) => new Date(Date.now() + i * DAY)), []);
   const [sel, setSel] = useState(0);
+  const [page, setPage] = useState(0);
   const d = days[sel];
   const items = byDay.get(dayKey(d)) ?? [];
   const study = data.studyDays.includes(weekday(d));
+  const shown = days.slice(page * 7, page * 7 + 7);
   return (
     <section className="card">
-      <div className="strip" role="tablist">
-        {days.map((day, i) => {
-          const n = (byDay.get(dayKey(day)) ?? []).length;
-          return (
-            <button key={i} role="tab" aria-selected={i === sel} className={i === sel ? "dayb on" : "dayb"} onClick={() => setSel(i)}>
-              <span className="wd">{i === 0 ? "Today" : weekday(day)}</span>
-              <span className="dn">{dayNum(day)}</span>
-              <span className={n ? "dot" : "dot none"} />
-            </button>
-          );
-        })}
+      <div className="weekbar">
+        <button className="arrow" aria-label="Previous week" disabled={page === 0} onClick={() => setPage(0)}>‹</button>
+        <div className="strip" role="tablist">
+          {shown.map((day, j) => {
+            const i = page * 7 + j;
+            const n = (byDay.get(dayKey(day)) ?? []).length;
+            return (
+              <button key={i} role="tab" aria-selected={i === sel} className={i === sel ? "dayb on" : "dayb"} onClick={() => setSel(i)}>
+                <span className="wd">{i === 0 ? "Today" : weekday(day)}</span>
+                <span className="dn">{dayNum(day)}</span>
+                <span className={n ? "dot" : "dot none"} />
+              </button>
+            );
+          })}
+        </div>
+        <button className="arrow" aria-label="Next week" disabled={page === 1} onClick={() => setPage(1)}>›</button>
       </div>
       <h2 className="dayhead">{longDay(d)}{study && <span className="tag">Study day</span>}</h2>
       <DayList items={items} studyDay={study} />

@@ -8,7 +8,8 @@ p { margin:4px 0; }
 a { color:var(--accent); font-weight:600; }
 .muted { color:var(--muted); } .small { font-size:13px; }
 .banner { background:var(--warn); border-radius:10px; padding:8px 12px; font-size:14px; }
-nav { display:flex; gap:6px; overflow-x:auto; margin:14px 0; }
+nav { display:flex; gap:6px; overflow-x:auto; margin:14px 0; scrollbar-width:none; }
+nav::-webkit-scrollbar { display:none; }
 nav button { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 14px; font-size:14px; white-space:nowrap; }
 nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
@@ -31,9 +32,12 @@ details summary { cursor:pointer; color:var(--accent); font-weight:600; margin:6
 .error { color:#c0392b; }
 
 /* Day-by-day calendar */
-.strip { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scroll-snap-type:x mandatory; }
-.dayb { flex:0 0 52px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 0; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
-.dayb .wd { font-size:12px; color:var(--muted); } .dayb .dn { font-size:20px; font-weight:700; }
+.weekbar { display:flex; align-items:center; gap:4px; }
+.arrow { border:0; background:none; color:var(--ink); font-size:26px; line-height:1; padding:4px 6px; border-radius:8px; }
+.arrow:disabled { opacity:.25; }
+.strip { flex:1; display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; }
+.dayb { min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 0; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+.dayb .wd { font-size:11px; color:var(--muted); } .dayb .dn { font-size:20px; font-weight:700; }
 .dayb.on { background:var(--accent); border-color:var(--accent); color:#fff; } .dayb.on .wd { color:#fff; }
 .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); } .dayb.on .dot { background:#fff; } .dot.none { visibility:hidden; }
 .dayhead { font-size:18px; margin:14px 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -47,3 +51,6 @@ details summary { cursor:pointer; color:var(--accent); font-weight:600; margin:6
 .k-due { border-left-color:#d23c3c; background:color-mix(in srgb, #d23c3c 10%, var(--bg)); } .k-start { border-left-color:#e0b100; }
 .empty { padding:8px 2px; }
 .card.today { border:2px solid var(--accent); }
+.paste { width:100%; font:14px ui-monospace, monospace; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+.keybox { font:15px ui-monospace, monospace; word-break:break-all; background:var(--bg); padding:10px; border-radius:10px; }
+code { font-size:13px; background:var(--bg); padding:1px 4px; border-radius:4px; }
