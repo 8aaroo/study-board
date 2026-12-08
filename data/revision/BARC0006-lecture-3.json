@@ -4,102 +4,288 @@
  "week": "Materials: Lecture 3",
  "title": "Steel and other metals",
  "summary": [
-  "Steel is iron alloyed with carbon; the carbon content controls the trade-off between strength and ductility.",
-  "Iron use grew from the Iron Age to the Industrial Revolution (coke-fired blast furnaces, the 1779 Iron Bridge); the Bessemer process made mass steel production possible.",
-  "Heat and cold treatments, and alloying (e.g. chromium and nickel for stainless steel), tune the properties of steel for construction."
+  "**Steel is an alloy of iron and carbon.** Carbon content controls the trade-off:",
+  "**Structural steels have 0.16–0.25% carbon** (grades **S235, S275, S355**; the number is the minimum yield strength in MPa).",
+  "**Production routes:**",
+  "**Heat treatments:**",
+  "**Cold working** (forging, rolling, drawing at room temperature) raises the dislocation density, making steel **stronger but less ductile**.",
+  "**Types:** structural; weathering (0.25–0.55% copper, forming a protective rust patina); **stainless (≥10.5% chromium**, forming a passive oxide film).",
+  "**Typical low-carbon steel:** ρ = 7.85 Mg/m³, **E ≈ 200 GPa**, f_y 200–400 MPa, thermal expansion 11–13 × 10⁻⁶/K.",
+  "**Sustainability:** high embodied energy, but **100% recyclable without downgrading**. 99% of structural steel is recovered (10% reused, the rest recycled); ~60% of current production is from scrap.",
+  "**Other metals:**"
  ],
+ "notes": "> **Before you start: what this lecture builds on**\n> - 🟢 A-level Chemistry/Physics (GCSE level is enough): metals, alloys, oxidation (rusting), density, melting point.\n> - 🔁 Materials Lecture 1: stress σ = F/A, strain ε = ΔL/L₀, Young's modulus E = σ/ε.\n> - 🔁 Materials Lecture 2: the stress–strain curve (elastic region, yield, ultimate strength, ductility, toughness, hardness); thermal expansion.\n> - 🟠 New at university: carbon content vs properties; steel production routes; heat and cold treatments and why they work (dislocations); steel grades and Eurocode 3; embodied carbon of metals.\n\n### The big picture\n- Steel is the material of the skyscraper, the long-span roof and the bridge. Its very high strength-to-weight ratio, ductility and equal strength in tension and compression let architects build slim, open and prefabricated structures.\n- This lecture explains:\n  - **where its properties come from** (carbon content and processing)\n  - **how it is made**\n  - **which kinds exist**\n  - **what the design trade-offs are** (corrosion, fire, carbon)\n  - how other metals compare\n\n### 1. History of steel and other metals\n- **Prehistory (ca. 3000 BCE):** small amounts of **meteoritic iron**, rare and highly valued, for tools and ceremonial objects.\n- **Iron Age (ca. 1200 BCE):** iron replaced bronze for weapons and tools, being harder and more abundant.\n- **Wrought iron and early steel (1st millennium BCE – 1st millennium CE):** wrought iron (low carbon, malleable). Adding carbon gave early steel. By 500 BCE India and China were experimenting with higher carbon contents.\n- **Medieval to Industrial Revolution (5th–18th centuries):** **blast furnaces** (15th century), then **coke-fired blast furnaces** (18th century) brought mass production for infrastructure, machinery and railways.\n- **First structural use of iron:** Abraham Darby's **Iron Bridge at Coalbrookdale, 1779**.\n- **19th century:** intensive use of iron (the Wrest Park conservatory; the Eiffel Tower is wrought iron).\n- **Modern era:** the **Bessemer process** removed impurities cheaply, moving industry from iron to steel. Steel is now the backbone of modern infrastructure.\n- **Architectural examples on the slides:**\n  - Seagram Building and Barcelona Pavilion (Mies van der Rohe)\n  - Chrysler Building (William Van Alen)\n  - Bank of China Tower (I. M. Pei)\n  - Centre Georges Pompidou (Renzo Piano + Richard Rogers)\n  - Millennium Dome (Richard Rogers, RSHP)\n  - The Shard (Renzo Piano)\n  - Burj Khalifa (Smith, Strabala, Efstathiou)\n  - Marina Bay Sands (Moshe Safdie)\n\n### 2. Metals and metal alloys\n- **Metals in nature:**\n  1. **native metals** (gold, silver, copper, platinum)\n  2. **ores** (iron, aluminium, copper, lead)\n  3. **natural alloys** (electrum = gold + silver)\n- **Metal discovery:** heating a special rock in the **reducing atmosphere** of a fire releases the metal. Chemically, carbon (or carbon monoxide) removes the oxygen from the metal oxide.\n- **Alloy:** a mixture of two or more metals, or a metal and a non-metal.\n  - **Bronze** = copper + tin\n  - **Brass** = copper + zinc\n  - **Steel** = iron + carbon\n  - **Stainless steel** = iron + carbon + chromium + nickel\n  - **Solder** = lead + tin\n- **Classification (slide tree):**\n  - **Ferrous:**\n    - **steels:** low-alloy (low, medium and high carbon; plain, high strength, heat treatable, tool) and high-alloy (tool, stainless)\n    - **cast irons:** grey, ductile, white, malleable, compacted graphite\n  - **Non-ferrous:** everything else (aluminium, copper, titanium…)\n\n> **Why alloying works:** pure metals are made of regular rows of atoms that slide over each other easily along planes, via defects called **dislocations**. That makes them soft and ductile. Foreign atoms (carbon in iron, tin in copper) distort the lattice and **pin the dislocations**, so a higher stress is needed to make them move. **Strength goes up and ductility goes down.**\n\n### 3. Steel: alloys of iron and carbon\n**Carbon content scale** (Lyons 2014, on the slide):\n\n| Material | Carbon (% by weight) |\n|---|---|\n| Wrought iron | ~0.02 |\n| Low-carbon steel | 0.05–0.15 |\n| Mild steel | 0.15–0.25 |\n| Medium-carbon steel | 0.25–0.5 |\n| High-carbon steel | 0.5–0.9 |\n| Carbon tool steel | 0.9–1.7 |\n| Cast iron | ~2–4 |\n\n- **As carbon increases:**\n  - ⬆ tensile strength, quenched hardness and ease of casting\n  - ⬇ **ductility** and **ease of welding**\n- **Wrought iron:** very low carbon, high tensile strength, **very ductile**, high melting point, **cannot be welded or cast**, suitable for crafting, good corrosion resistance.\n- **Steels:** low-carbon and mild steels are relatively soft. High-carbon and tool steels are stronger and more wear-resistant.\n- **Cast iron:** higher carbon, **lower melting point** (easy to cast), **cannot be hot worked**, **less ductile** (brittle). Strong in compression, weak in tension. That's why Victorian cast-iron columns were fine but cast-iron beams sometimes failed.\n\n**\"More carbon = more or less ductility?\"** The higher the carbon content, the **less ductile** the steel. **Why?** Changes in the microstructure: hard, brittle phases such as **cementite (Fe₃C)** and, after quenching, **martensite** increase brittleness.\n\n**Stress–strain curves on the slide** (σ = F/A₀; ε = Δl/l₀ × 100%):\n- **0.18% carbon (more ductile):** a clear yield point, then a long plastic plateau and strain hardening to an ultimate strength of ~400 MPa, with fracture at around **35–40% strain**.\n- **0.5% carbon (less ductile):** much higher strength (~700 MPa) but fracture at only ~15% strain, and **no distinct yield point**. The yield strength is defined by the **0.2% offset method**:\n  - draw a line parallel to the elastic part, starting at ε = 0.2% plastic strain\n  - where it meets the curve is the 0.2% proof stress\n  - 🔁 Materials Lecture 2\n\n### Steel properties (slide table)\n\n| Property | Stainless (max 0.15% C) | Low-carbon (<0.25% C) | Carbon steels (slide: \">2% C\") |\n|---|---|---|---|\n| Density (Mg/m³) | 7.4–8.1 | 7.85 | 7.8 |\n| Elastic modulus E (GPa) | 189–210 | 200 | 200–216 |\n| Yield strength (MPa) | 170–2090 | 200–400 | 250–1755 |\n| Energy content (MJ/kg) | 83–115 | 60–80 | 57–72 |\n| Recycle potential | High | High | High |\n| Thermal expansion (10⁻⁶/K) | 9–20 | 11–13 | 10–14 |\n| Cost ($/kg) | 1.20–8.50 | 0.30–0.50 | 0.40–0.60 |\n| Fire resistance | High | Moderate | Low |\n| Fatigue behaviour | Excellent | Good | Poor (brittle under cyclic loads) |\n\n- ⚠️ **Slide note:** steels by definition contain less than about 2% carbon; above that it is cast iron. The third column probably means higher-carbon steels (>0.25%). Learn the values as given.\n- **E is almost the same (~200 GPa) for all steels.** Carbon and treatments change the *strength*, not the *stiffness*. Stiffness comes from the atomic bonds, which alloying barely changes. **A high-strength steel beam deflects just as much as a mild steel one under the same load.**\n- **Worked example, thermal movement** (🔁 Lecture 2): a 60 m steel roof beam warming by 30 K.\n  - ΔL = αLΔT = 12 × 10⁻⁶ × 60 000 mm × 30 = **21.6 mm**\n  - That's why long steel structures need movement joints or sliding bearings (🔁 Structures Lecture 3: the roller support).\n  - If the beam were fully restrained instead: σ = EαΔT = 200 000 × 12 × 10⁻⁶ × 30 = **72 MPa**, a big chunk of the yield strength.\n\n### Production of steel\n- **History of the process:**\n  - Copper and bronze came first. Iron's high melting temperature (~1530 °C) delayed it.\n  - Early iron came as **wrought iron** (low carbon, ductile, workable) or **cast iron** (~4% carbon, strong in compression but brittle).\n  - **18th century, Cort:** controlled oxidation produced wrought iron more efficiently (puddling).\n  - **1859, Bessemer process:** mass production of **mild steel (~0.25% C)** by **blowing air through molten iron** to burn off impurities and excess carbon.\n  - **Late 19th century, open-hearth process:** better control of carbon content and larger scale.\n- **Modern steelmaking:**\n  1. **Raw materials:** iron ore, coke and limestone (traditional), or **scrap** (EAF route).\n  2. **Two main routes:**\n     - **Route A, BF + BOF:** the **blast furnace** reduces iron ore with coke (limestone removes impurities as slag), making molten **pig iron** (~4% C). The **basic oxygen furnace** blows oxygen in to cut the carbon and impurities, making **steel**.\n     - **Route B, EAF:** the **electric arc furnace** melts **recycled scrap** and/or direct reduced iron with electric arcs. It has a much lower carbon footprint, especially with renewable electricity.\n  3. **Refining:** adjust the composition (C, Mn, Si, alloying elements) for the required properties.\n  4. **Casting:** solidify into **slabs, blooms or billets**.\n  5. **Rolling and finishing:** into **sheets, plates and structural sections** (I-beams, channels, angles).\n- **Cast iron** comes mainly from the blast furnace (high carbon, brittle; heavy castings). **Steel** comes from pig iron or scrap via BOF/EAF (lower carbon, stronger and tougher), used from construction to manufacturing.\n\n### Heat treatment (BS EN 10052:1994 and BS EN 10343:2009)\n**Scope:** change the mechanical properties (usually ductility, hardness, yield strength or impact resistance) **without changing the composition**, by changing the microstructure.\n\n| Treatment | Process | Effect |\n|---|---|---|\n| **Annealing** | Heat to **750–950 °C**, **cool slowly** | Softer, **more ductile**, internal stresses relieved |\n| **Hardening (quenching)** | Heat to **800–950 °C**, **cool rapidly** (water, oil or air) | **Harder and stronger** but may become **brittle** (martensite forms) |\n| **Tempering** | After quenching, **reheat to 150–700 °C**, cool slowly | **Reduces brittleness** and keeps much of the hardness |\n| **Carburising** | Heat to **~900 °C** for several hours in a **carbon-rich** environment | **Hard, high-carbon surface** with a **softer, ductile core** |\n\n> **Why cooling rate matters:** at high temperature, carbon dissolves in iron's crystal structure (austenite). **Slow cooling** lets the carbon atoms move out and form soft ferrite and pearlite, giving a ductile result. **Rapid quenching** traps them, distorting the lattice into hard, brittle **martensite**. Tempering lets some carbon escape, trading a little hardness for toughness. Carburising puts the hard, wear-resistant material only where it's needed (the surface of gears and bearings).\n\n### Cold treatment (cold working)\n- **Scope:** deform steel **at room temperature**. This **increases dislocation density**: dislocations tangle and block each other, so the steel becomes **harder and stronger but less ductile** (\"work hardening\", 🔁 the strain-hardening part of the stress–strain curve).\n- **Forging:** compressive forces from hammers or presses.\n- **Rolling:** passing steel through rollers to reduce thickness (cold-rolled sections are more precisely sized).\n- **Drawing:** pulling through a die to reduce the cross-section, e.g. high-strength wire for prestressing tendons and cables.\n\n### Steel typologies\n1. **Structural steels:** **0.16–0.25% carbon**.\n   - Naturally cooled after hot rolling.\n   - **Size effect:** thicker sections cool more slowly and have lower strength, so properties differ significantly with size.\n   - Cold-rolled sections are more precisely sized.\n   - Grades **S235, S275, S355…** (\"S\" = structural; the number = minimum yield strength in MPa for thin sections).\n2. **Weathering steels** (e.g. Corten): alloyed with **0.25–0.55% copper** and other elements to form a **natural rust coating** that prevents further loss by spalling. Used structurally or for cladding; no paint needed.\n3. **Stainless steels:** **at least 10.5% chromium**. Chromium oxidises to a thin **passive film** that protects the surface in the presence of oxygen and **self-heals** if scratched. Corrosion-resistant but expensive.\n\n### Sustainability features\n- **High energy and carbon cost** for all metals, **especially aluminium**.\n- **Recyclable any number of times without downgrading**, with a long service life.\n- **99% of structural steelwork is recovered**: **10% reused** and the rest recycled.\n- **~60% of current steel production is from scrap.** **90% of steel used in building today is recycled scrap** (cars, fridges…), via **EAFs**.\n- A new **cyclone converter** for iron production is under development, which should cut emissions by ~20%.\n- Steel properties mostly stay the same after demolition. Reuse would be easier if corrosion weren't a threat.\n- Initiatives: SteelZero (Climate Group); the Green Steel Tracker.\n\n> **Design for reuse:** bolted, standard-sized sections can be taken apart and reused (better than recycling, which still needs energy to remelt). Welded connections make reuse hard. This is a direct architectural decision.\n\n### Advantages and critical points in design\n\n| Advantages | Critical points |\n|---|---|\n| High strength-to-weight ratio | Strength- and durability-critical design requirements |\n| Excellent ductility, earthquake resistance | Cyclic action: **fatigue** |\n| Good in tension *and* compression | **Fire** resistance (needs protection) |\n| Sustainability (recyclable) | **Corrosion**, maintenance |\n| Aesthetic flexibility, wide openings | Thermal performance under solar radiation or in winter (surface treatments, cladding; thermal bridges) |\n| Prefabricated, modular, quick to build and rebuild | Infill material influences performance |\n| Combines with other materials (composite) | |\n| Curved and complex shapes; slim, graceful designs | |\n\n**Worked example, why the strength-to-weight ratio matters** (my illustration):\n- Specific strength = f_y/ρ.\n  - S355 steel: 355 MPa / 7850 kg/m³ ≈ **45 kN·m/kg**\n  - Concrete in compression, ~30 MPa / 2400 kg/m³ ≈ **12.5 kN·m/kg**\n- So steel carries about **3.6×** more load per kg in compression, and concrete has almost no tensile strength. That's why long spans and tall towers use steel.\n\n### Codes: BS EN 1993 (Eurocode 3)\n- 1-1 general rules and rules for buildings\n- 1-2 structural fire design\n- 1-3 cold-formed members and sheeting\n- 1-4 stainless steels\n- 1-5 plated elements\n- 1-6 shells\n- 1-7 planar plated structures out of plane\n- **1-8 design of joints**\n- **1-9 fatigue**\n- 1-10 material toughness\n- 1-11 tension components\n- 1-12 high-strength steels\n- 2 bridges\n- 3-1/3-2 towers, masts and chimneys\n- 4-1/4-2/4-3 silos, tanks and pipelines\n- 5 piling\n- 6 crane-supporting structures\n\n**Bi-Steel:** a steel–concrete–steel sandwich member.\n\n### Case studies\n- **CCTV headquarters, Beijing** (Rem Koolhaas and Ole Scheeren, OMA): a looped tower with a steel diagrid.\n- **King's Cross Western Concourse** (John McAslan + Partners): a steel diagrid vault.\n- **Supertall towers:** Burj Khalifa (UAE), Shanghai Tower, Taipei 101, Petronas Towers.\n- **Leadenhall Building** (\"Cheesegrater\"), London.\n- **The Gherkin:**\n  - 179.8 m tall, 40 floors\n  - **8358 tons of steel**: 29% diagrid, 24% core columns, 47% beams\n  - 333 piles\n  - The diagrid carries both gravity and wind, freeing the floor plates.\n- **Capital Gate**, Abu Dhabi (leaning tower with a diagrid); **Queen Richmond Centre**, Toronto; **Transbay Transit Center**, San Francisco.\n\n### 4. Other metals\n**Aluminium:**\n- Available for only ~100 years, though it's the **most common metallic element** in the Earth's crust.\n- **Production energy and carbon are very high: 4–6× steel per unit weight**. But it's recyclable any number of times without downgrading (recycling uses ~5% of the original energy).\n- **Light:** ~**2700 kg/m³** vs steel's ~7900 kg/m³. Durable, with a good strength-to-weight ratio: tensile strength ~**350 MPa**, vs **410–560 MPa** for S275 steel.\n- **Only secondary use in construction**, because **E ≈ ⅓ of steel's** (~70 GPa), giving **very high deformations**.\n- **Corrosion:** corrodes rapidly in contact with **wet cement, concrete and mortar**, so protect it with a bitumen paint coat. Also damaged by copper-containing timber preservatives (when humid) and by copper itself.\n- Examples: Faculty of Divinity, Cambridge; Porsgrunn Maritime Museum, Norway.\n\n**Copper:**\n- One of the earliest materials. Used for **cladding and roofing**, known for its **green patina**.\n- ~41% of copper, and most brass and bronze, used in the UK is recycled.\n- Damp copper causes **staining** and **corrodes other metals** (galvanic corrosion).\n- Examples: Maggie's Highlands Cancer Caring Centre, Inverness; One Friar Gate Square, Derby.\n\n**Titanium:**\n- Abundant. First used mainly in aerospace for its strength-to-weight ratio (**~½ the density and ~½ the E of steel**). Now used as **cladding**.\n- **Very corrosion resistant** (good for industrial and marine settings).\n- **Less ductile**, with a **lower thermal expansion coefficient** (good under thermal loading).\n- Expensive, but durable with low maintenance.\n- Examples: **Guggenheim Museum Bilbao** (Gehry); National Centre for the Performing Arts, Beijing.\n\n**Others:**\n- lead, zinc, nickel\n- metal composites\n- **metal foams** (aluminium foam sandwich panels)\n- **shape-memory alloys** in adaptive architecture\n\n**Conclusion:** each material has its own properties and applications. Steel is generally the most versatile and widely used because of its superior mechanical properties.\n\n**Worked example, why low E is a problem for aluminium** (🔁 Structures; my illustration):\n- Deflection of a beam is proportional to 1/(EI).\n- The same section in aluminium (E ≈ 70 GPa) deflects **200/70 ≈ 2.9× more** than in steel.\n- To match steel's stiffness you need a deeper section. In practice SLS (deflection) governs aluminium design, not strength.\n\n### ⚠️ Common mistakes and misconceptions\n- **\"Stronger steel is stiffer.\"** No: E ≈ 200 GPa for almost all steels. Strength and stiffness are different properties.\n- **\"More carbon is always better.\"** It gives strength but loses ductility and weldability. Structural steel stays at 0.16–0.25% C.\n- **Mixing up quenching and annealing:** fast cooling makes it hard and brittle; slow cooling makes it soft and ductile.\n- **\"Stainless steel never corrodes.\"** It resists corrosion because of a passive Cr₂O₃ film, which can break down (e.g. chlorides).\n- **\"Steel is fireproof because it doesn't burn.\"** It loses about half its strength at ~550 °C, so it needs fire protection (intumescent paint, boards, encasement).\n- **\"Recycling = no environmental impact.\"** Remelting still needs energy. Reuse is better.\n\n### Assumptions and limitations\n- The property ranges are broad because composition and processing vary. Design uses the **characteristic values** from the codes (e.g. f_y = 355 MPa for S355 up to 16 mm thick).\n- The numbers in the slide table come from a general comparison source. The **cost** values are indicative.\n\n### Connections\n- **Structures lectures:** steel's equal tension/compression strength suits beams (both faces stressed; 🔁 Lecture 4 M diagrams) and trusses. Ductility allows plastic redistribution.\n- **Materials Lecture 2:** stress–strain curves, the 0.2% proof stress, toughness and fatigue.\n- **Materials Lecture 4:** reinforced concrete uses steel bars where the moment diagram shows tension.\n- **BARC0001 (building physics):** steel's high conductivity creates **thermal bridges**, and its expansion affects façades.\n- **Architecture:** diagrids (Gherkin, CCTV) integrate structure and form; weathering steel as a finish; designing for disassembly.\n\n### Try it in Python: compare metals\n```python\nmetals = {            # density kg/m3, E GPa, strength MPa (slide values)\n    \"S275 steel\": (7850, 200, 275),\n    \"Aluminium\":  (2700, 70, 350),\n    \"Titanium\":   (4500, 110, 830),   # typical alloy values (not on slide)\n}\nfor name, (rho, E, f) in metals.items():\n    print(f\"{name:11s} f/rho = {f*1e6/rho/1e3:6.1f} kN*m/kg   E/rho = {E*1e9/rho/1e6:5.1f} MN*m/kg\")\n```\n- A **dictionary** maps each name to a **tuple** (density, E, strength). `for name, (rho, E, f) in metals.items()` **unpacks** each entry.\n- `f*1e6/rho` converts MPa to Pa and divides by density, giving the **specific strength**. `E/rho` is the **specific stiffness**, which is almost the same for steel, aluminium and titanium. That's why aluminium saves weight but not stiffness.",
  "keyIdeas": [
-  "Alloys mix two or more metals, or a metal and a non-metal: bronze = copper + tin; brass = copper + zinc; steel = iron + carbon; stainless = iron + carbon + chromium + nickel.",
-  "Wrought iron: very low carbon, ductile, corrosion-resistant, can't be cast. Cast iron: high carbon, lower melting point, brittle.",
-  "More carbon gives a stronger but less ductile steel, because cementite and martensite in the microstructure make it brittle.",
-  "Yield strength for steels without a clear yield point uses the 0.2% offset method.",
-  "Iron melts at about 1530 °C, which is why copper and bronze were used before it.",
-  "Landmark steel and iron buildings: the Iron Bridge, Eiffel Tower, Seagram Building, Centre Pompidou, the Shard."
+  "Iron has a high melting point (~1530 °C), which is why it came after copper and bronze.",
+  "The **Bessemer process (1859)** made cheap mass-produced mild steel, and so modern steel frames possible.",
+  "**Ductility matters structurally:** a ductile steel yields visibly and redistributes load before failing, which gives warning and earthquake resistance.",
+  "Weaknesses to design around:",
+  "Codes: **BS EN 1993 (Eurocode 3)** parts 1-1 to 6 (general rules, fire, cold-formed, stainless, joints, fatigue, bridges, towers, silos, piling…)."
  ],
  "flashcards": [
   {
    "term": "Steel",
-   "definition": "An alloy of iron and carbon (typically under ~2% carbon)."
+   "definition": "An alloy of iron and carbon (typically < ~2% C); structural steel 0.16–0.25% C."
   },
   {
-   "term": "Stainless steel",
-   "definition": "Steel with chromium (and often nickel) added for corrosion resistance."
+   "term": "Effect of increasing carbon",
+   "definition": "Higher strength and hardness; lower ductility and weldability."
+  },
+  {
+   "term": "Why more carbon reduces ductility",
+   "definition": "Microstructure changes: brittle cementite (Fe₃C) and martensite form."
   },
   {
    "term": "Wrought iron",
-   "definition": "Very low-carbon iron: ductile and workable but can't be cast or easily welded."
+   "definition": "~0.02% C; very ductile, high melting point, cannot be welded or cast, good corrosion resistance."
   },
   {
    "term": "Cast iron",
-   "definition": "High-carbon iron: easy to cast, but brittle and weak in tension."
+   "definition": "~2–4% C; low melting point, easy to cast, brittle, strong in compression, cannot be hot worked."
   },
   {
-   "term": "0.2% offset yield",
-   "definition": "The stress where a line parallel to the elastic slope, offset by 0.2% strain, meets the stress–strain curve."
+   "term": "Bronze, brass, solder",
+   "definition": "Cu + Sn; Cu + Zn; Pb + Sn."
+  },
+  {
+   "term": "Stainless steel",
+   "definition": "Iron + carbon + at least 10.5% chromium (+ nickel); the Cr oxide passive film resists corrosion."
+  },
+  {
+   "term": "Weathering steel",
+   "definition": "Alloyed with 0.25–0.55% copper; forms a protective rust patina."
+  },
+  {
+   "term": "S355",
+   "definition": "Structural steel with a minimum yield strength of 355 MPa."
+  },
+  {
+   "term": "Young's modulus of steel",
+   "definition": "≈ 200 GPa (almost independent of grade)."
+  },
+  {
+   "term": "Density of steel",
+   "definition": "≈ 7850 kg/m³ (7.85 Mg/m³)."
+  },
+  {
+   "term": "Thermal expansion of low-carbon steel",
+   "definition": "11–13 × 10⁻⁶ /K."
   },
   {
    "term": "Bessemer process",
-   "definition": "A 19th-century method of blowing air through molten iron to remove impurities, enabling mass steel production."
+   "definition": "1859; blowing air through molten iron to remove impurities and carbon; mass-produced mild steel."
+  },
+  {
+   "term": "BF + BOF route",
+   "definition": "Blast furnace (ore + coke + limestone → pig iron), then basic oxygen furnace (O₂ removes carbon → steel)."
+  },
+  {
+   "term": "EAF route",
+   "definition": "Electric arc furnace melts scrap (and DRI); lower carbon."
+  },
+  {
+   "term": "Annealing",
+   "definition": "Heat to 750–950 °C, cool slowly: softer, more ductile, stress-relieved."
+  },
+  {
+   "term": "Quenching (hardening)",
+   "definition": "Heat to 800–950 °C, cool rapidly: harder and stronger but brittle."
+  },
+  {
+   "term": "Tempering",
+   "definition": "Reheat quenched steel to 150–700 °C: reduces brittleness, keeps most of the hardness."
+  },
+  {
+   "term": "Carburising",
+   "definition": "~900 °C in a carbon-rich environment: hard surface, ductile core."
+  },
+  {
+   "term": "Cold working",
+   "definition": "Forging, rolling or drawing at room temperature; raises dislocation density, making steel stronger but less ductile."
+  },
+  {
+   "term": "0.2% offset yield",
+   "definition": "The yield strength for materials without a clear yield point: a line parallel to the elastic slope from 0.2% strain."
+  },
+  {
+   "term": "Steel recycling facts",
+   "definition": "99% of structural steel recovered (10% reused); ~60% of production from scrap; recyclable without downgrading."
+  },
+  {
+   "term": "Aluminium vs steel",
+   "definition": "~2700 vs ~7900 kg/m³; E ≈ ⅓ of steel's; 4–6× the production carbon per kg; corrodes in wet cement."
+  },
+  {
+   "term": "Titanium",
+   "definition": "~½ the density and ½ the E of steel; very corrosion resistant; low thermal expansion; cladding (Guggenheim Bilbao)."
+  },
+  {
+   "term": "First iron structure",
+   "definition": "Abraham Darby's Iron Bridge, Coalbrookdale, 1779."
+  },
+  {
+   "term": "Eurocode for steel",
+   "definition": "BS EN 1993 (Eurocode 3); 1-8 joints, 1-9 fatigue, 1-2 fire."
   }
  ],
  "seminarQuestions": [
   {
-   "question": "Why does adding carbon make steel stronger but less ductile?",
-   "modelAnswer": "Carbon forms hard phases such as cementite (and martensite after quenching) that resist dislocation movement. That raises strength and hardness but reduces the steel's ability to deform plastically before fracture."
+   "question": "Explain, using microstructure, why quenching makes steel hard but brittle, and how tempering helps.",
+   "modelAnswer": "Rapid cooling traps carbon in the iron lattice, forming distorted martensite that blocks dislocation movement: hard but brittle. Tempering (150–700 °C) lets some carbon diffuse out and relieves internal stress, restoring toughness while keeping much of the hardness."
   },
   {
-   "question": "Why did iron and steel transform 19th-century architecture?",
-   "modelAnswer": "Cheap, strong iron and later steel allowed long spans and tall frames with slender members: conservatories, the Eiffel Tower, then steel-framed skyscrapers. Mass production (coke blast furnaces, the Bessemer process) made it affordable at scale."
+   "question": "Why are structural steels limited to about 0.16–0.25% carbon?",
+   "modelAnswer": "Higher carbon raises strength but reduces ductility and weldability. Structures need ductility (warning before failure, seismic energy absorption) and weldable connections."
+  },
+  {
+   "question": "A 60 m steel beam warms by 30 K (α = 12 × 10⁻⁶/K, E = 200 GPa). Find the free expansion, and the stress if it is fully restrained.",
+   "modelAnswer": "ΔL = 12e-6 × 60 000 × 30 = 21.6 mm. Restrained: σ = EαΔT = 200 000 × 12e-6 × 30 = 72 MPa (compression)."
+  },
+  {
+   "question": "Compare aluminium and steel for a long-span roof beam.",
+   "modelAnswer": "Aluminium is ~⅓ the weight with similar strength (~350 MPa vs 410–560 MPa UTS for S275), but E is only ⅓, so deflections are ~3× larger (SLS governs). It has 4–6× the production carbon per kg, though it is fully recyclable, and it needs protection from wet cementitious materials."
+  },
+  {
+   "question": "Describe the two main modern steelmaking routes and their sustainability.",
+   "modelAnswer": "BF + BOF: iron ore, coke and limestone in a blast furnace make pig iron, then oxygen in a BOF lowers the carbon. It is carbon-intensive (coke). EAF: scrap (and DRI) melted electrically. Much lower carbon, especially with renewable power. ~60% of steel production now comes from scrap."
+  },
+  {
+   "question": "What are the main critical points when designing with steel, and how are they addressed?",
+   "modelAnswer": "Corrosion (paint, galvanising, weathering or stainless steel); fire (intumescent coatings, boards, encasement); fatigue under cyclic load (detailing, EN 1993-1-9); thermal bridging and expansion (thermal breaks, movement joints)."
   }
  ],
  "quiz": [
   {
-   "question": "Brass is an alloy of:",
+   "question": "Which property barely changes between steel grades?",
    "options": [
-    "Iron and carbon",
-    "Lead and tin",
-    "Copper and tin",
-    "Copper and zinc"
+    "Hardness",
+    "Ultimate strength",
+    "Yield strength",
+    "Young's modulus"
    ],
    "answer": 3,
-   "why": "Bronze is copper + tin; brass is copper + zinc."
+   "why": "E ≈ 200 GPa for all steels."
   },
   {
-   "question": "Compared with 0.18% carbon steel, 0.5% carbon steel is:",
+   "question": "What is the carbon content of structural steel?",
    "options": [
-    "Weaker and more ductile",
-    "More corrosion-resistant",
-    "Identical",
-    "Stronger but less ductile"
+    "2–4%",
+    "0.02%",
+    "0.9–1.7%",
+    "0.16–0.25%"
    ],
    "answer": 3,
-   "why": "More carbon raises strength but lowers ductility."
+   "why": "Grades S235–S355."
   },
   {
-   "question": "What was the first major structure to use iron?",
+   "question": "Rapid cooling of steel from 800–950 °C is called:",
    "options": [
-    "The Crystal Palace",
-    "The Eiffel Tower",
-    "The Forth Bridge",
-    "The Iron Bridge, Coalbrookdale (1779)"
+    "Tempering",
+    "Annealing",
+    "Carburising",
+    "Hardening (quenching)"
    ],
    "answer": 3,
-   "why": "Abraham Darby's Iron Bridge, 1779."
+   "why": "It forms martensite."
   },
   {
-   "question": "Which element mainly gives stainless steel its corrosion resistance?",
+   "question": "Stainless steel needs at least ___ chromium:",
    "options": [
-    "Carbon",
-    "Chromium",
-    "Tin",
-    "Zinc"
+    "1%",
+    "10.5%",
+    "0.5%",
+    "25%"
    ],
    "answer": 1,
-   "why": "Chromium forms a protective oxide layer."
+   "why": "For the passive oxide film."
+  },
+  {
+   "question": "Weathering steel is alloyed with:",
+   "options": [
+    "Copper",
+    "Chromium",
+    "Nickel",
+    "Zinc"
+   ],
+   "answer": 0,
+   "why": "0.25–0.55% Cu."
+  },
+  {
+   "question": "Cold working makes steel:",
+   "options": [
+    "Stronger but less ductile",
+    "Softer",
+    "Unchanged",
+    "More ductile"
+   ],
+   "answer": 0,
+   "why": "Dislocation density increases."
+  },
+  {
+   "question": "Which process enabled mass production of mild steel in 1859?",
+   "options": [
+    "EAF",
+    "Open-hearth",
+    "Bessemer",
+    "Cort's puddling"
+   ],
+   "answer": 2,
+   "why": "Blowing air through molten iron."
+  },
+  {
+   "question": "What is aluminium's main structural drawback?",
+   "options": [
+    "Low E (≈⅓ of steel's): large deflections",
+    "Cannot be recycled",
+    "High density",
+    "Low strength"
+   ],
+   "answer": 0,
+   "why": "Deflection governs."
+  },
+  {
+   "question": "About what share of structural steelwork is recovered at demolition?",
+   "options": [
+    "99%",
+    "50%",
+    "25%",
+    "10%"
+   ],
+   "answer": 0,
+   "why": "10% reused, the rest recycled."
+  },
+  {
+   "question": "Why does more carbon reduce ductility?",
+   "options": [
+    "Density falls",
+    "Grain size grows",
+    "Brittle cementite and martensite form",
+    "E decreases"
+   ],
+   "answer": 2,
+   "why": "Microstructure."
   }
  ],
  "sources": [
   "LECTURE 3 - Steel and Other Metals.pdf"
  ],
- "created": "2026-12-08"
+ "sourceFiles": [
+  {
+   "name": "LECTURE 3 - Steel and Other Metals.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565770/mod_resource/content/10/LECTURE%203%20-%20Steel%20and%20Other%20Metals.pdf?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "LECTURE 2 - Materials Properties.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565769/mod_resource/content/7/LECTURE%202%20-%20Materials%20Properties.pdf?forcedownload=1"
+  },
+  {
+   "name": "LECTURE 1 - Mechanics of Materials.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10565768/mod_resource/content/12/LECTURE%201%20-%20Mechanics%20of%20Materials.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-08",
+ "lecturer": "Dr Elena Elettore"
 }
