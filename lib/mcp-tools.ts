@@ -1,5 +1,6 @@
 import { safeLoadBoard, type BoardData } from "./board";
 import { revision } from "./revision";
+import { listSlides, extractPages } from "./slides";
 
 const TZ = "Europe/London";
 const day = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(iso));
@@ -78,9 +79,52 @@ export const tools: Tool[] = [
   },
 ];
 
+tools.push(
+  {
+    name: "lecture_files",
+    description: "Every lecture, seminar and tutorial file (PDF/PPTX/DOCX) posted on the student's UCL Moodle, grouped by module and section, of any age. Use the returned file link with read_lecture_file to read one.",
+    inputSchema: { type: "object", properties: {
+      module: { type: "string", description: "Module code filter, e.g. BARC0006 (recommended: the full list is long)" },
+      search: { type: "string", description: "Optional words to match in file or section names, e.g. 'lecture 3' or 'steel'" } } },
+    run: () => null, // handled async in runTool
+  },
+  {
+    name: "read_lecture_file",
+    description: "Read the text of one Moodle lecture file (slides, notes, worksheets) by its file link from lecture_files. Returns pages/slides in order; long files come in chunks, so call again with from_page to continue. Diagrams and images are not included, only text.",
+    inputSchema: { type: "object", properties: {
+      file: { type: "string", description: "The file link from lecture_files" },
+      from_page: { type: "number", description: "First page/slide to return, starting at 1 (default 1)" } }, required: ["file"] },
+    run: () => null,
+  },
+);
+
+async function lectureFiles(a: Record<string, unknown>) {
+  const mod = String(a.module ?? "").toLowerCase();
+  const words = String(a.search ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+  return (await listSlides())
+    .filter((s) => !mod || s.course.toLowerCase().includes(mod))
+    .map((s) => ({ module: s.course, section: s.section, files: s.files
+      .filter((f) => words.every((w) => `${f.filename} ${f.module} ${s.section}`.toLowerCase().includes(w)))
+      .map((f) => ({ name: f.filename, item: f.module, size_mb: +(f.size / 1048576).toFixed(1), updated: f.modified.slice(0, 10), file: f.fileurl })) }))
+    .filter((s) => s.files.length);
+}
+
+async function readLecture(a: Record<string, unknown>) {
+  const file = String(a.file ?? "");
+  const name = decodeURIComponent(file.split("?")[0].split("/").pop() ?? "");
+  const pages = await extractPages(file, name);
+  const from = Math.max(1, Number(a.from_page ?? 1) | 0);
+  const out: string[] = [];
+  let chars = 0, i = from - 1;
+  for (; i < pages.length && chars < 40000; i++) { const t = `--- page ${i + 1}\n${pages[i]}`; out.push(t); chars += t.length; }
+  return { name, total_pages: pages.length, pages_returned: `${from}-${i}`, next_from_page: i < pages.length ? i + 1 : null, text: out.join("\n\n") };
+}
+
 export async function runTool(name: string, args: Record<string, unknown>) {
   const tool = tools.find((t) => t.name === name);
   if (!tool) throw new Error(`Unknown tool ${name}`);
+  if (name === "lecture_files") return lectureFiles(args ?? {});
+  if (name === "read_lecture_file") return readLecture(args ?? {});
   const data = name === "revision" ? ({} as BoardData) : await safeLoadBoard();
   return tool.run(args ?? {}, data);
 }

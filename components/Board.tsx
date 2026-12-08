@@ -4,10 +4,11 @@ import type { BoardData } from "@/lib/board";
 import VoiceNote from "./VoiceNote";
 import { DayView, WeekView } from "./Calendar";
 import Revise from "./Revise";
+import Lectures from "./Lectures";
 import type { RevisionWeek } from "@/lib/revision";
 import { fmtDay, fmtDayTime, fmtTime, daysUntil } from "./format";
 
-const TABS = ["Today", "Week", "Deadlines", "Readings", "Revise", "Marks"] as const;
+const TABS = ["Today", "Week", "Deadlines", "Lectures", "Revise", "Readings", "Marks"] as const;
 type Tab = (typeof TABS)[number];
 
 function useTicks(key: string) {
@@ -105,6 +106,7 @@ export default function Board({ data, revision }: { data: BoardData; revision: R
         </section>
       )) : <section className="card"><p className="muted">Nothing new on Moodle in the last two weeks.</p></section>)}
 
+      {tab === "Lectures" && <Lectures />}
       {tab === "Revise" && <Revise weeks={revision} />}
       {tab === "Marks" && <Marks data={data} />}
     </main>

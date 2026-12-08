@@ -9,9 +9,11 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "fflate": "^0.8.4",
     "next": "15.5.29",
     "react": "19.1.10",
-    "react-dom": "19.1.10"
+    "react-dom": "19.1.10",
+    "unpdf": "^3.0.0"
   },
   "devDependencies": {
     "@types/node": "^22",
