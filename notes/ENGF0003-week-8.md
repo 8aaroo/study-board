@@ -2,13 +2,16 @@
 id: ENGF0003-week-8
 course: ENGF0003
 week: Week 8
-title: Second-order ODEs (homogeneous and nonhomogeneous, damped oscillators) and the drug-transport project brief
+title: Second-order ODEs (spring–mass and LCR oscillators, damping ratio ζ, CF + PI) and the drug-transport project brief
 lecturer: Dr Mat de Andrade
-sources: S_ENGF0003_QA_Week8.pptx
+sources: Week 8 - Second Order ODEs.pptx; S_ENGF0003_QA_Week8.pptx
 related: ENGF0003_2627P_Final.docx; Formula_Sheet_2526.pdf
 ---
 ## Summary
-- Week 8 has no separate lecture deck. The core topics "Week 8: Second Order ODEs" are Moodle activities, and the Q&A deck reviews them and introduces the project.
+- Sources: the lecture deck "Week 8 - Second Order ODEs" (five worked problems: free spring–mass oscillation, a vertical spring with gravity, the standard form with ζ and ω, the three damping cases, forced critically damped responses) and the Q&A deck, which reviews the method and introduces the project.
+- **Standard form** d²X/dt² + 2ζω dX/dt + ω²X = f(t): ω = √(k/m) and ζ = c/(2√(km)) for a spring–mass–damper; ω = 1/√(LC) and ζ = (R/2)√(C/L) for an LCR circuit. The analogies are m ↔ L, c ↔ R and k ↔ 1/C. ζ = 1 is critically damped, ζ > 1 overdamped, 0 < ζ < 1 underdamped (ω_d = ω√(1 − ζ²)) and ζ = 0 undamped.
+- Free oscillation x(t) = x₀cos(√(k/m) t) + v₀√(m/k) sin(√(k/m) t) = √(x₀² + v₀²m/k) cos(√(k/m) t − φ). The amplitude depends on x₀, v₀, m and k; the angular speed √(k/m) depends only on k and m. Gravity only shifts the centre to mg/k.
+- Slide errors flagged: slide 14's phase is upside down, and slide 26 labels the ζ = 1 formula as "ζ ≥ 1". Q&A slide errors are flagged in their sections.
 - **Homogeneous ODE** a₂x'' + a₁x' + a₀x = 0. Try x = Ke^{mt} to get the characteristic equation a₂m² + a₁m + a₀ = 0. It has three cases: distinct real roots give K₁e^{m₁t} + K₂e^{m₂t}; a repeated root gives (K₁ + K₂t)e^{mt}; complex roots φ ± jω give e^{φt}(K₁cos ωt + K₂sin ωt).
 - **Nonhomogeneous ODE** (f(t) ≠ 0): x = x_CF + x_PI. The complementary function x_CF solves the homogeneous equation. The particular integral x_PI comes from a trial function shaped like f(t), **multiplied by t if f(t) already appears in x_CF**.
 - Physical meaning: mx'' + cx' + kx = f(t) is a **forced damped oscillator**. x_CF is the natural response and x_PI the forced response. Forcing near the natural behaviour gives growing oscillations (resonance).
@@ -23,6 +26,10 @@ related: ENGF0003_2627P_Final.docx; Formula_Sheet_2526.pdf
 - General solution = CF (2 arbitrary constants) + PI (no arbitrary constants). Apply the initial conditions **last**, to the full solution.
 - Trial-function table: sin or cos → A sin + B cos; e^{kt} → Ae^{kt}; polynomial → a full polynomial of the same degree. If the trial duplicates a CF term, multiply by t.
 - Damped oscillator mx'' + cx' + kx = 0: c² > 4mk overdamped, c² = 4mk critically damped, c² < 4mk underdamped (oscillates).
+- Standard form X'' + 2ζωX' + ω²X = 0: roots −ζω ± ω√(ζ² − 1), so ζ alone decides the behaviour: ζ = 1 critical, ζ > 1 overdamped, 0 < ζ < 1 underdamped with ω_d = ω√(1 − ζ²), ζ = 0 undamped.
+- Mechanical ↔ electrical analogy: m ↔ L, c ↔ R, k ↔ 1/C. The same maths describes a floor vibrating and a circuit ringing.
+- A constant force (gravity) gives a constant PI, mg/k: it moves the equilibrium but leaves the frequency √(k/m) unchanged.
+- Superposition: for f = f₁ + f₂, the PI is X_p1 + X_p2 (and scaling f scales the PI).
 - Project rules: anonymous, Arial 12, Word Equation Editor or LaTeX, page limits (exceeding one caps presentation at 20%). Do not paste the brief into GenAI tools; you may use AI only to assist (brainstorm, code help, proofreading).
 
 ## Notes
@@ -90,6 +97,137 @@ K ≠ 0 (non-trivial solution) and e^{mt} ≠ 0, so **a₂m² + a₁m + a₀ = 0
 | c² = 4mk | critically damped | repeated root −c/(2m): fastest return with no overshoot (car suspension target) |
 | c² < 4mk | underdamped | λ = −c/(2m) ± jω_d with ω_d = √(4mk − c²)/(2m): decaying oscillation (most buildings and bridges) |
 | c = 0 | undamped | λ = ±j√(k/m): oscillates forever at the natural frequency ω_n = √(k/m) (the pendulum from Week 7, with k/m ↔ g/l) |
+
+---
+
+### 2b. The lecture deck, worked problem by problem ("Week 8 - Second Order ODEs.pptx")
+The lecture works through five problems. Notation changes between them, so watch it:
+- Problems 1–2 use **x(t) = Ae^{λt}** (λ is the root, because m is the mass) and constants A₁, A₂ → B₁, B₂.
+- Problems 3–5 use the **standard form** with X(t) = Ae^{mt}, damping parameter **ζ** (zeta), natural frequency **ω**, damped frequency **ω_d**, and X_c, X_p for the complementary function and particular integral.
+- The lecture writes complex roots with **i**; the Q&A deck uses **j**. They mean the same thing.
+
+#### Problem 1: free (unforced) oscillation of a mass on a spring (slides 4–10)
+**Set-up.** A mass m on a spring with stiffness k. Displace it by x and the spring pulls back with F = −kx (Hooke's law 🟢). Newton's second law: **m d²x/dt² = −kx**, with x(0) = x₀ and dx/dt(0) = v₀.
+
+**a) Characteristic equation.** Rearrange: m x'' + kx = 0. Try x = Ae^{λt}, so x'' = λ²Ae^{λt}:
+- mλ²Ae^{λt} + kAe^{λt} = 0, so Ae^{λt}(mλ² + k) = 0.
+- mλ² = −k, so **λ = ±i√(k/m)**.
+
+**General solution.** x = A₁e^{i√(k/m) t} + A₂e^{−i√(k/m) t}. Expand with Euler 🔁 Week 7:
+- x = (A₁ + A₂)cos(√(k/m) t) + i(A₁ − A₂)sin(√(k/m) t).
+- Rename **B₁ = A₁ + A₂** and **B₂ = i(A₁ − A₂)**: **x(t) = B₁cos(√(k/m) t) + B₂sin(√(k/m) t)**.
+
+> **Why is B₂ real when it has an i in it?** For a real x(t), A₁ and A₂ must be complex conjugates. Then A₁ − A₂ is purely imaginary, and i times it is real. You never need to compute A₁ and A₂: just treat B₁ and B₂ as real constants.
+
+**b) Initial conditions.** dx/dt = √(k/m)(−B₁sin(√(k/m) t) + B₂cos(√(k/m) t)).
+- At t = 0: x₀ = B₁cos 0 + B₂sin 0 = **B₁**.
+- v₀ = √(k/m)(−x₀ sin 0 + B₂cos 0) = √(k/m) B₂, so **B₂ = v₀√(m/k)**.
+- **x(t) = x₀cos(√(k/m) t) + v₀√(m/k) sin(√(k/m) t)**.
+
+**c) Amplitude, phase and angular speed.** Write it as a single cosine, A cos(√(k/m) t − φ) = A cos φ cos(√(k/m) t) + A sin φ sin(√(k/m) t) (compound-angle formula 🟢). Compare coefficients:
+- A cos φ = x₀ and A sin φ = v₀√(m/k).
+- Square and add (cos² + sin² = 1): **A = √(x₀² + v₀²m/k)**.
+- Divide: **φ = tan⁻¹( v₀√(m/k) / x₀ )**.
+- **x(t) = √(x₀² + v₀²m/k) cos(√(k/m) t − φ)**.
+
+What the slide concludes:
+- The **amplitude** depends on the initial position, the initial velocity, the mass and the spring constant.
+- The **angular speed** √(k/m) depends only on the spring constant and the mass. It does **not** depend on how hard you push it: that is why a pendulum clock keeps time.
+
+> **Physical meaning.** A = √(x₀² + v₀²m/k) is energy conservation in disguise. Multiply by k/2: ½kA² = ½kx₀² + ½mv₀². All the starting energy (spring + kinetic) becomes spring energy at the extreme of the swing.
+
+> ⚠️ **Quadrant trap.** tan⁻¹ only returns −90° to 90°. If x₀ < 0, add 180° to φ. Check the signs of A cos φ and A sin φ, just like finding arg z in Week 7 🔁.
+
+#### Problem 2: vertical spring, with gravity as a constant force (slides 11–14)
+**Set-up.** Hanging vertically, the weight adds a constant force: **m d²x/dt² = mg − kx** (x measured downwards from the spring's natural length).
+
+**a) Particular integral.** The forcing is constant, so try a constant: x_p = A. Then x_p'' = 0, so 0 = mg − kA and **A = mg/k**.
+- **x(t) = B₁cos(√(k/m) t) + B₂sin(√(k/m) t) + mg/k**.
+- mg/k is the **static equilibrium extension**: where the mass would hang at rest, with the spring force kx balancing the weight mg.
+
+**b) Initial conditions.** x₀ = B₁ + mg/k, so **B₁ = x₀ − mg/k**. v₀ = √(k/m)B₂, so **B₂ = v₀√(m/k)** (the constant PI has zero derivative, so B₂ is unchanged).
+- x(t) = (x₀ − mg/k)cos(√(k/m) t) + v₀√(m/k) sin(√(k/m) t) + mg/k (checked with sympy).
+
+**Phased cosine (slide 14).** As in problem 1: A sin φ = v₀√(m/k) and A cos φ = x₀ − mg/k, so
+- **A = √((x₀ − mg/k)² + v₀²m/k)**
+- **φ = tan⁻¹( v₀√(m/k) / (x₀ − mg/k) )**
+
+> ⚠️ **Slide error (slide 14).** The slide prints φ = tan⁻¹((x₀ − mg/k)/(v₀√(m/k))), which is upside down. From its own two lines above, tan φ = A sin φ / A cos φ = v₀√(m/k)/(x₀ − mg/k). Slide 10 has it the right way up for problem 1.
+
+> **Why it works.** Gravity doesn't change the frequency at all. It only shifts the centre of the oscillation from 0 to mg/k. Measure from the equilibrium position (y = x − mg/k) and you get problem 1 again: m y'' + ky = 0.
+
+#### Problem 3: one standard form for mechanical and electrical systems (slides 15–19)
+Two systems that look unrelated:
+- **Spring–mass–damper:** m d²x/dt² + c dx/dt + kx = 0 (the diagram shows a cart on wheels attached to a wall by a spring k and a dashpot c).
+- **LCR circuit** with V_i = 0 and V_o ≡ v: LC d²v/dt² + RC dv/dt + v = 0.
+
+**Standard form:** **d²X/dt² + 2ζω dX/dt + ω²X = 0.**
+
+**Mechanical (slides 16–17).** Divide by m: x'' + (c/m)x' + (k/m)x = 0.
+- Match ω² = k/m, so **ω = √(k/m)**.
+- Match 2ζω = c/m, so ζ = c/(2m√(k/m)) = c√m/(2m√k) = **c/(2√(km))**.
+
+**LCR (slide 18).** Divide by LC: v'' + (R/L)v' + v/(LC) = 0.
+- Match ω² = 1/(LC), so **ω = 1/√(LC)**.
+- Match 2ζω = R/L, so ζ = R√(LC)/(2L) = **(R/2)√(C/L)**.
+
+**Analogy table (slide 19).** Parameters with the same role:
+| Mechanical | LCR |
+|---|---|
+| m (mass: inertia, resists change in velocity) | L (inductance: resists change in current) |
+| c (damper: dissipates energy as heat) | R (resistance: dissipates energy as heat) |
+| k (spring: stores energy) | 1/C (capacitor: stores energy) |
+
+> **Why 1/C and not C?** Divide the LCR equation by C: L v'' + R v' + (1/C)v = 0. Now it lines up term by term with m x'' + c x' + kx = 0. A big capacitor is like a soft spring.
+
+#### Problem 4: how ζ decides the behaviour (slides 20–26)
+**a) Characteristic equation.** Try X = Ae^{mt}: **m² + 2ζωm + ω² = 0**, so
+m₁,₂ = (−2ζω ± √(4(ζ²ω² − ω²)))/2 = **−ζω ± ω√(ζ² − 1)** (take the 4 out of the root as 2, then cancel the 2 in the denominator).
+
+**b) Three cases.** The sign of ζ² − 1 decides:
+| ζ | Roots | Name | General solution |
+|---|---|---|---|
+| ζ = 1 | repeated real, m = −ω | critically damped | X = e^{−ωt}(A₁ + A₂t) |
+| ζ > 1 | two distinct real, −ζω ± ω√(ζ² − 1) | overdamped | X = e^{−ζωt}(A₁e^{ω√(ζ²−1) t} + A₂e^{−ω√(ζ²−1) t}) |
+| 0 < ζ < 1 | complex, −ζω ± iω√(1 − ζ²) | underdamped | X = e^{−ζωt}(A cos ω_d t + B sin ω_d t), with ω_d = ω√(1 − ζ²) |
+| ζ = 0 | ±iω | undamped | x = A₁e^{iωt} + A₂e^{−iωt} (pure oscillation) |
+
+- **Repeated root (slide 23):** "since the two roots are equal, the second component (A₂) is multiplied by t to make it linearly independent from the first part."
+- **Complex roots (slides 24–25):** factor out e^{−ζωt}, use Euler, and collect terms: A = A₁ + A₂ and B = i(A₁ − A₂), exactly as in problem 1.
+- **The graphs (slide 26):**
+  - ζ = 0 oscillates forever at constant amplitude.
+  - ζ = 0.1 and 0.2 oscillate inside a decaying envelope ±e^{−ζωt}. Bigger ζ decays faster.
+  - ζ = 1 and ζ = 2 never cross zero. ζ = 1 returns fastest; ζ = 2 creeps back more slowly.
+
+> ⚠️ **Slide error (slide 26).** The overview labels the right-hand panel "ζ ≥ 1: X = e^{−ωt}(A₁ + A₂t)". That formula is only for ζ = 1. For ζ > 1 (the ζ = 2 graph) you need the two-exponential form from slide 23.
+
+> **Why ω_d < ω.** Damping slows the oscillation down as well as shrinking it. For ζ = 0.1, ω_d = ω√0.99 ≈ 0.995ω, so it's barely changed. For ζ = 0.7, ω_d ≈ 0.71ω. Most buildings have ζ ≈ 0.01–0.05, so ω_d ≈ ω in practice.
+
+**Link to the Q&A classification (section 2).** ζ = c/(2√(km)), so ζ < 1 ⇔ c < 2√(km) ⇔ **c² < 4mk**: the same underdamped condition.
+
+#### Problem 5: forced, critically damped (ζ = 1) (slides 27–33)
+**d²X/dt² + 2ζωX' + ω²X = f(t)** with ζ = 1, so X_c(t) = e^{−ωt}(A₁ + A₂t). The slide calls this the "complimentary function" (it means complementary).
+
+**a) f(t) = 2t + 1.** Try X_p = At + B, so X_p' = A and X_p'' = 0.
+- Substitute: 0 + 2ωA + ω²(At + B) = 2t + 1, i.e. ω²At + (2ωA + ω²B) = 2t + 1.
+- t terms: ω²A = 2, so **A = 2/ω²**.
+- Constants: 2ω(2/ω²) + ω²B = 1, so 4/ω + ω²B = 1 and **B = 1/ω² − 4/ω³**.
+- **X(t) = e^{−ωt}(A₁ + A₂t) + (2/ω²)t + 1/ω² − 4/ω³**, valid for ω ≠ 0.
+
+**b) f(t) = e^{−3t}.** Try X_p = Ae^{−3t}, so X_p' = −3Ae^{−3t} and X_p'' = 9Ae^{−3t}.
+- 9A − 6ωA + ω²A = 1, so A(9 − 6ω + ω²) = 1 and **A = 1/(ω − 3)²**.
+- **X(t) = e^{−ωt}(A₁ + A₂t) + e^{−3t}/(ω − 3)²**, valid for ω ≠ 3.
+- **If ω = 3:** e^{−3t} and te^{−3t} are both already in X_c (repeated root −3), so try **X_p = A₃t²e^{−3t}**. Working it through gives A₃ = 1/2 (my working, checked with sympy): X_p = ½t²e^{−3t}.
+
+**c) f(t) = 4t + 2 + 2e^{−3t}.** Notice 4t + 2 = 2(2t + 1). By **linearity and superposition**, the PI is the sum of the PIs for each piece, each scaled by 2:
+- X = X_c + 2(X_p1 + X_p2)
+- **X(t) = e^{−ωt}(A₁ + A₂t) + 2e^{−3t}/(ω − 3)² + (4/ω²)t + 2/ω² − 8/ω³**, valid for ω ∉ {0, 3}.
+
+(The slide keeps everything inside a bracket multiplied by 2: X = e^{−ωt}(A₁ + A₂t) + 2(e^{−3t}/(ω − 3)² + (2/ω²)t + 1/ω² − 4/ω³). Expanding the bracket gives the line above. Checked with sympy.)
+
+> **Why superposition works.** L[X] = X'' + 2ωX' + ω²X is linear: if L[X_p1] = 2t + 1 and L[X_p2] = e^{−3t}, then L[2X_p1 + 2X_p2] = 2(2t + 1) + 2e^{−3t}. This is the same reason CF + PI works (section 3).
+
+**What now? (slide 34):** complete the Core Topics in "Week 9: Introduction to Data Analysis" (see the ENGF0003 Week 9 notes). Small-group tutoring is available; students who completed the Moodle activities get priority.
 
 ---
 
@@ -226,6 +364,22 @@ How to read each term, using the course's own analogy (Q&A slide 20):
 - ẍ + 4x = 0 :: x = K₁cos 2t + K₂sin 2t.
 - ẍ + 4ẋ + 13x = 0 :: m = −2 ± 3j: x = e^{−2t}(K₁cos 3t + K₂sin 3t).
 - z'' + 6z' + 9z = 0 :: m = −3 repeated: z = (K₁ + K₂t)e^{−3t}.
+- Free spring–mass solution with x(0) = x₀ and x'(0) = v₀ :: x = x₀cos(√(k/m) t) + v₀√(m/k) sin(√(k/m) t).
+- Amplitude of free oscillation :: A = √(x₀² + v₀²m/k): depends on x₀, v₀, m and k.
+- Phase of free oscillation :: φ = tan⁻¹(v₀√(m/k)/x₀) (add 180° if x₀ < 0).
+- Angular speed of a spring–mass system :: √(k/m): depends only on stiffness and mass, not on the initial conditions.
+- PI for m x'' = mg − kx :: x_p = mg/k, the static equilibrium extension.
+- Standard second-order form :: X'' + 2ζωX' + ω²X = f(t).
+- ω and ζ for a spring–mass–damper :: ω = √(k/m), ζ = c/(2√(km)).
+- ω and ζ for an LCR circuit :: ω = 1/√(LC), ζ = (R/2)√(C/L).
+- Mechanical ↔ LCR analogy :: m ↔ L, c ↔ R, k ↔ 1/C.
+- Roots of m² + 2ζωm + ω² = 0 :: m = −ζω ± ω√(ζ² − 1).
+- Solution for ζ = 1 :: X = e^{−ωt}(A₁ + A₂t) (critically damped).
+- Solution for ζ > 1 :: X = e^{−ζωt}(A₁e^{ω√(ζ²−1)t} + A₂e^{−ω√(ζ²−1)t}) (overdamped).
+- Solution for 0 < ζ < 1 :: X = e^{−ζωt}(A cos ω_d t + B sin ω_d t), with ω_d = ω√(1 − ζ²).
+- PI of X'' + 2ωX' + ω²X = 2t + 1 :: X_p = (2/ω²)t + 1/ω² − 4/ω³.
+- PI of X'' + 2ωX' + ω²X = e^{−3t} :: e^{−3t}/(ω − 3)², for ω ≠ 3.
+- PI of X'' + 6X' + 9X = e^{−3t} :: ½t²e^{−3t}: −3 is a repeated CF root, so the trial is At²e^{−3t}.
 - General solution of a nonhomogeneous ODE :: x = x_CF + x_PI.
 - Why CF + PI works :: The operator is linear: L[x_CF] = 0 and L[x_PI] = f.
 - Trial for f = sin 3t :: A sin 3t + B cos 3t.
@@ -253,6 +407,11 @@ How to read each term, using the course's own analogy (Q&A slide 20):
 ## Questions
 - Derive the characteristic equation of a₂x'' + a₁x' + a₀x = 0 and explain why each root type gives the stated solution. :: Substitute Ke^{mt} and factor Ke^{mt}(a₂m² + a₁m + a₀) = 0. Distinct roots: two independent exponentials. Repeated root: te^{mt} also satisfies the ODE because 2a₂m + a₁ = 0. Complex φ ± jω: Euler turns the exponentials into e^{φt}(K₁cos ωt + K₂sin ωt).
 - Solve ẍ + 4ẋ + 13x = 0 with x(0) = 1 and ẋ(0) = 0. :: m = −2 ± 3j, so x = e^{−2t}(K₁cos 3t + K₂sin 3t). x(0) = K₁ = 1. ẋ(0) = −2K₁ + 3K₂ = 0, so K₂ = 2/3. x = e^{−2t}(cos 3t + (2/3)sin 3t).
+- (Lecture problem 1) Solve m x'' = −kx with x(0) = x₀ and x'(0) = v₀, and write it as a single cosine. :: λ = ±i√(k/m), so x = B₁cos(√(k/m)t) + B₂sin(√(k/m)t). B₁ = x₀ and B₂ = v₀√(m/k). A = √(x₀² + v₀²m/k) and φ = tan⁻¹(v₀√(m/k)/x₀).
+- (Lecture problem 2) Solve m x'' = mg − kx with x(0) = x₀ and x'(0) = v₀. :: PI = mg/k. x = (x₀ − mg/k)cos(√(k/m)t) + v₀√(m/k) sin(√(k/m)t) + mg/k. Amplitude √((x₀ − mg/k)² + v₀²m/k); the frequency is unchanged.
+- (Lecture problem 3) Put LC v'' + RC v' + v = 0 into standard form and find ω and ζ. :: Divide by LC: v'' + (R/L)v' + v/(LC) = 0. ω² = 1/(LC), so ω = 1/√(LC). 2ζω = R/L, so ζ = (R/2)√(C/L).
+- (Lecture problem 5c) Solve X'' + 2ωX' + ω²X = 4t + 2 + 2e^{−3t}. :: X_c = e^{−ωt}(A₁ + A₂t). By superposition, X_p = 2[(2/ω²)t + 1/ω² − 4/ω³] + 2e^{−3t}/(ω − 3)², valid for ω ≠ 0, 3.
+- A floor has m = 2000 kg, k = 8 × 10⁶ N/m and c = 4000 N s/m. Find ω, ζ and ω_d. :: ω = √(k/m) = √4000 ≈ 63.2 rad/s. ζ = c/(2√(km)) = 4000/(2 × 126 491) ≈ 0.0158 (underdamped). ω_d = ω√(1 − ζ²) ≈ 63.2 rad/s (barely changed).
 - Find the PI of x'' + x' − 2x = sin 3t. :: Try A sin 3t + B cos 3t. sin: −11A − 3B = 1; cos: 3A − 11B = 0. So A = −11/130 and B = −3/130.
 - Find the PI of x'' + x' − 2x = t² − 3t + 1. :: Try At² + Bt + C: −2A = 1, 2A − 2B = −3 and 2A + B − 2C = 1. So A = −1/2, B = 1, C = −1/2.
 - (25/26 exam c) Solve z'' − 4z' − 5z = e^{−t} with z(0) = 1 and z'(0) = 0. :: CF: m = 5, −1, so K₁e^{5t} + K₂e^{−t}. PI: e^{−t} is in the CF, so try Ate^{−t}; −6A = 1 gives A = −1/6. ICs: K₁ + K₂ = 1 and 5K₁ − K₂ − 1/6 = 0, so K₁ = 7/36 and K₂ = 29/36.
@@ -266,6 +425,11 @@ How to read each term, using the course's own analogy (Q&A slide 20):
 - ẍ + 4x = 0 describes… | *undamped oscillation at ω = 2 rad/s | exponential growth | critical damping | decaying oscillation :: m = ±2j, so φ = 0 and ω = 2.
 - For x'' + x' − 2x = e^{−2t}, the correct trial is… | *Ate^{−2t} | Ae^{−2t} | Ae^{2t} | A sin 2t + B cos 2t :: e^{−2t} is already in the CF (m = −2), so multiply by t.
 - For f(t) = sin 3t, the trial must be… | *A sin 3t + B cos 3t | A sin 3t | A cos 3t | At sin 3t :: The x' term turns sin into cos, so both are needed (no CF clash here).
+- For m x'' + c x' + kx = 0, the damping parameter ζ is… | *c/(2√(km)) | c/(2m) | c√(km)/2 | 2c/√(km) :: Divide by m and match 2ζω = c/m with ω = √(k/m).
+- In the mechanical–LCR analogy, the spring stiffness k corresponds to… | *1/C | C | L | R :: Divide the LCR equation by C: L v'' + R v' + (1/C)v = 0.
+- Adding gravity to a spring–mass system (m x'' = mg − kx)… | *shifts the equilibrium to mg/k but leaves the frequency unchanged | increases the frequency | adds damping | makes the motion grow :: The PI is the constant mg/k; the CF (and so √(k/m)) is unchanged.
+- The amplitude of free oscillation x = x₀cos ωt + v₀√(m/k) sin ωt is… | *√(x₀² + v₀²m/k) | x₀ + v₀√(m/k) | x₀v₀ | √(x₀² + v₀²) :: A cos φ = x₀ and A sin φ = v₀√(m/k); square and add.
+- With ζ = 2, the response… | *returns to zero without oscillating, more slowly than ζ = 1 | oscillates and decays | oscillates forever | grows :: ζ > 1 gives two negative real roots: overdamped.
 - Initial conditions should be applied to… | *the full solution x_CF + x_PI | the CF only | the PI only | the characteristic equation :: The PI contributes to x(0) and x'(0) too.
 - mx'' + cx' + kx = 0 is underdamped when… | *c² < 4mk | c² > 4mk | c² = 4mk | c = 0 only :: A negative discriminant gives complex roots, which means oscillation.
 - In the 25/26 exam ODE z'' − 4z' − 5z = e^{−t}, A in z_p = Ate^{−t} is… | *−1/6 | 1/6 | −1/4 | 1/36 :: Substituting gives −6A = 1.
