@@ -1,106 +1,358 @@
 {
  "id": "BARC0001-week-14",
  "course": "BARC0001",
- "week": "Week 14 - Heating and Cooling Design Loads",
- "title": "Heating and cooling design loads",
+ "week": "Week 14",
+ "title": "Heating and cooling design loads: internal gains (sensible and latent), design conditions, worst-case energy balances",
  "summary": [
-  "Design loads are found from an energy balance: transmission, ventilation, infiltration, solar and internal gains plus HVAC equal the change in stored heat.",
-  "Heating systems are sized for cold near-extreme conditions (99.6% or 99% design temperatures), cooling for hot ones (0.4%, 1% or 2%).",
-  "Internal gains (people, lighting, equipment) include sensible heat that changes temperature and latent heat that adds moisture."
+  "The session runs 11:00–13:00 (internal heat gains, heating and cooling load calculation, introduction to CW2), then 14:00–16:00 for a \"Design Practice\" guest lecture.",
+  "**Energy balance with sign convention:** Q_trans + Q_int + Q_sol + Q_inf + Q_vent + Q_HVAC = ΔS. Heat flowing **into** the system (the building) is positive. Q_int and Q_sol are always + (gains). The others can be + or −.",
+  "**Internal gains** are \"the sensible and latent heat released from any heat source within an internal space\": occupants, lighting, cooking and hot water, machinery and appliances. Sensible heat changes temperature; latent heat changes state (moisture) at constant temperature.",
+  "Occupant gains come from CIBSE Guide A Table 6.3. Cinema example: 50 people × 65 W sensible = 3,250 W, or 3,250/60 m² = 54.2 W/m².",
+  "The energy balance gives the **heat required, not the fuel consumed**. Divide by efficiency: 10,000 kWh/0.78 = 12,821 kWh, × £0.0742/kWh = £951.",
+  "**Design conditions** are near-extreme values from 25–30 years of data. Heating uses the 99.6% (or 99.0%) value, exceeded on the cold side for only about 35 h (88 h) a year. Cooling uses 0.4%, 1% or 2% (about 35, 88 or 175 h a year above). London's 99.6% dry-bulb is −3.0 °C.",
+  "**Heating design load:** the worst case is cold, cloudy and empty, so set Q_int = Q_sol = 0 and ΔS = 0. Then Q_HVAC = −(Q_trans + Q_inf + Q_vent) > 0, with Q_trans = ΣU_iA_i(T_out,air − T_in,air) and Q_inf (or Q_vent) = ρ_air V̇ c_p,air (T_out,air − T_in,air).",
+  "**Cooling design load:** the worst case is hot, sunny and full (\"there is a party!\"), with maximum internal gains. Use T_sol,air for sunlit opaque surfaces, Q_sol = g·A_win·I, Q_int = Q_occ + Q_light + Q_eq, and ΔS = 0, so Q_HVAC < 0 (heat removed)."
  ],
+ "notes": "> **Before you start: what this week builds on**\n> - 🔁 Week 7 (Introduction to the energy balance model): the Q_trans + Q_int + Q_sol + Q_inf + Q_vent + Q_HVAC = ΔS framework. This lecture applies it twice, to two worst cases.\n> - 🔁 Week 8 (Conduction): U = 1/(R_si + ΣR_i + R_se), with R_i = d_i/λ_i.\n> - 🔁 Week 9 (Convection, ventilation and infiltration): Q = ρ V̇ c_p ΔT and air changes per hour.\n> - 🔁 Week 13 (Solar radiation): the sol-air temperature T_eo = T_air + αI/h_e, Q_sol = g·A·I, and incidence angles.\n> - 🔁 Week 12 (Buildings and occupants): met, clo and comfort set-points; the occupant heat gains here are the same metabolic heat.\n> - 🟢 A-level Physics: specific heat capacity and specific latent heat (E = mcΔT and E = mL); power = energy/time; efficiency.\n> - 🟠 New: CIBSE Guide A tables, percentile design conditions, the heating/cooling worst-case method, and the sizing consequences.\n\n> **Notation (copy the course)**\n> - Q_trans, Q_int, Q_sol, Q_inf, Q_vent, Q_HVAC in W; ΔS is the change in stored heat.\n> - T_out,air is the outdoor design temperature; T_in,air the recommended indoor (set-point) temperature; T_sol,air the outdoor sol-air temperature (all in °C).\n> - U_i in W/m²K; A_i in m²; R_si, R_se and R_i in m²K/W; d_i in m; λ_i in W/mK.\n> - ρ_air in kg/m³; V̇_inf and V̇_vent in m³/s; c_p,air in J/kgK.\n> - g is the total solar energy transmittance (dimensionless); A_win in m²; I in W/m².\n> - Q_int = Q_occ + Q_light + Q_eq (+ Q_other,int,gains).\n\n### The big picture\nBefore an engineer can choose a boiler, heat pump, chiller or ventilation system, they need one number: the **peak** heat it must add (in winter) or remove (in summer). Get it wrong one way and occupants are cold or overheat on the worst days. Get it wrong the other way and you've paid for oversized plant that runs inefficiently for the rest of the year. This lecture is the method for that number, and it is what Coursework 2 asks you to do.\n\n---\n\n### 1. The energy balance and its sign convention (slides 3–4)\nHow energy flows in and out of a building:\n- **transmission** gains or losses through envelope elements (walls, roof, floor, windows)\n- **infiltration** air gains or losses (uncontrolled leakage)\n- **fresh-air ventilation** gains or losses (deliberate)\n- **solar** gains through glazed areas\n- **internal** gains from artificial lighting and office equipment (and people)\n\n**Q_trans + Q_int + Q_sol + Q_inf + Q_vent + Q_HVAC = ΔS**\n\nSign convention (slide 4): heat transfer **into the system is positive**.\n| Term | Sign | Why |\n|---|---|---|\n| Q_trans | + or − | Depends on whether outside is warmer or colder than inside |\n| Q_int | + | People, lights and equipment only ever add heat |\n| Q_sol | + | Sunlight through windows only adds heat |\n| Q_inf, Q_vent | + or − | Incoming air can be warmer or colder |\n| Q_HVAC | + or − | + when heating, − when cooling |\n| ΔS | + or − | Stored heat rises (warming up) or falls (cooling down) |\n\n> **Why a sign convention matters.** If every term uses \"into the building = positive\", you never have to decide in advance whether something is a gain or a loss. Put in the temperatures and the sign comes out on its own. A winter Q_trans = ΣUA(T_out − T_in) is negative because T_out < T_in.\n\n---\n\n### 2. Internal heat gains (slides 5–22)\n**Definition (slide 6):** \"Internal heat gains relate to the sensible and latent heat released from any heat source within an internal space.\"\n- They raise the temperature and humidity of a space, so often they must be removed, by ventilation (natural or mechanical) or other means.\n- They can be **one of the main contributions to the cooling load** in a modern building. Better envelopes keep the heat in, and there are more appliances.\n\n#### 2.1 Sensible and latent heat (slides 7–10)\n- **Sensible heat:** \"thermal energy transferred to or from a system that results in a change of the system's temperature\" (the heat you can feel). 🟢 Q = mcΔT.\n- **Latent heat:** \"thermal energy that causes a change in the state of matter with no change in temperature.\" 🟢 Q = mL.\n- **Kettle example:** the water's temperature rises until it boils at 100 °C (sensible heat). While it boils, some becomes vapour with no temperature change (latent heat).\n- The slide 15 phase diagram gives water's heat of fusion as **6.01 kJ/mol** and heat of vaporisation as **40.65 kJ/mol**. The flat parts of the temperature–energy graph are the phase changes.\n\n**\"Latent heat doesn't cause change in temperature. So why do we consider latent heat?\"** (slides 9–10)\n- To manage thermal comfort in humid spaces: gyms, swimming pools, buildings in tropical climates.\n- High indoor humidity causes a sticky, uncomfortable feeling and increases the risk of mould and poor air quality.\n- **Ways to remove moisture:**\n  - **Natural ventilation:** replace indoor air with fresh outdoor air of lower moisture content. But in winter that brings in cold air, which then needs heating.\n  - **HVAC systems:** remove water vapour from the air. Condensing vapour to liquid means removing its latent heat, and that needs energy.\n\n> **Why latent load costs energy (my addition).** To dehumidify, an air conditioner cools the air below its dew point so vapour condenses on the coil. Every kilogram condensed releases about 2,450 kJ of latent heat (40.65 kJ/mol ÷ 0.018 kg/mol ≈ 2,258 kJ/kg at 100 °C, more at room temperature) that the chiller must remove, even though the room temperature doesn't change.\n\n#### 2.2 Gains from occupants (slides 12–18)\nHow a body loses its metabolic heat:\n- **Sensible:** through the skin and lungs by convection and radiation.\n- **Latent:** by sweating and breathing (evaporation). Sweat at the skin surface is close to the surrounding temperature. As the air absorbs it, the air's humidity rises while its temperature stays the same.\n\nSlide 12's cartoon gives activity levels: 0.8 met lying sunbathing, 1 met sitting, 4 met playing tennis, 8 met running (see Week 12, Buildings and occupants, for the met unit).\n\nWhat decides the occupant gain:\n- the **number** of people (often given as people per m² of floor)\n- **activity, age and gender**; sensible and latent values come from **CIBSE Guide A** or similar\n- the **occupancy pattern**, which varies across the day, month and year. Slide 14 shows a weekday heating pattern for two zones: about 21 °C during occupied periods (roughly 07:00–09:00 and 16:00–23:00) and off otherwise.\n\n**Implications for the heating load (slide 15):**\n- Latent heat from occupants is **not usually included** in heating-load equations.\n- Heating systems are sized mainly to offset **sensible** losses (fabric, infiltration, ventilation).\n- Some heating systems add humidity (humidifiers) in dry winter months, which means adding latent heat to the air.\n\n**CIBSE Guide A Table 6.3** (typical heat given off by people; selected rows, all in W):\n| Activity | Typical building | Total, adult male | Total, mixed | Sensible | Latent |\n|---|---|---|---|---|---|\n| Seated at theatre | Theatre, cinema (matinee) | 115 | 95 | 65 | 30 |\n| Seated at theatre, night | Theatre, cinema (night) | 115 | 105 | 70 | 35 |\n| Seated, very light work | Offices, hotels, apartments | 130 | 115 | 70 | 45 |\n| Moderate office work | Offices, hotels, apartments | 140 | 130 | 75 | 55 |\n| Standing, light work; walking | Department store, retail | 160 | 130 | 75 | 55 |\n| Walking; standing | Bank | 160 | 145 | 75 | 70 |\n| Sedentary work | Restaurant | 145 | 160 | 80 | 80 |\n| Light bench work | Factory | 235 | 220 | 80 | 140 |\n| Moderate dancing | Dance hall | 265 | 250 | 90 | 160 |\n| Walking; light machine work | Factory | 295 | 295 | 110 | 185 |\n| Bowling | Bowling alley | 440 | 425 | 170 | 255 |\n| Heavy work | Factory | 440 | 425 | 170 | 255 |\n| Heavy machine work; lifting | Factory | 470 | 470 | 185 | 285 |\n| Athletics | Gymnasium | 585 | 525 | 210 | 315 |\nThe \"mixed\" columns are for a typical mixture of males and females. The table also gives the percentage of sensible heat that is radiant (for example 60% high / 27% low air movement for seated at theatre, night).\n\n**Worked example (slide 17): 50 people watching a film in a 60 m² cinema.**\n- Total gain: 65 W/person × 50 people = **3,250 W** (using the **sensible** column for \"seated at theatre\").\n- Per floor area: 3,250 W / 60 m² = **54.2 W/m²**.\n- Note (mine): the slide uses sensible heat only. For a cooling and dehumidification design you'd also count the latent part: 50 × 30 = 1,500 W, giving 50 × 95 = 4,750 W in total. Which column you use depends on the question. State it.\n\n> ⚠️ **Common mistakes with Table 6.3**\n> - **Using the \"adult male\" total (115 W)** when the space has a mixed audience. Use the mixture columns.\n> - **Adding latent heat into a heating load.** Heating sizing uses sensible losses; latent gain doesn't warm the air.\n> - **Forgetting the occupancy pattern.** For a heating design load, assume nobody is there (see section 5).\n\n#### 2.3 Gains from lighting (slides 19–20)\n- \"All the electrical energy used by a lamp is ultimately released as heat,\" by conduction, convection or radiation.\n- The **radiant** part (visible and invisible) heats the space only after it's absorbed by room surfaces. That delays its effect on air temperature.\n- Lighting gain depends mainly on the **total electrical input power** and the **fraction of heat emitted that enters the space** (for example, some may go into a ceiling void with extract-air luminaires).\n\n**CIBSE Guide A Table 6.4 (lighting energy targets, from the Code for Lighting 2002):** the average installed power density in W/m² depends on lamp type and task illuminance.\n| Application | Lamp type | 300 lux | 500 lux | 750 lux | 1000 lux |\n|---|---|---|---|---|---|\n| Commercial (offices, shops, schools) | Fluorescent-triphosphor | 7 | 11 | 17 | n/a |\n| Commercial | Compact fluorescent | 8 | 14 | 21 | n/a |\n| Commercial | Metal halide | 11 | 18 | 27 | n/a |\n| Industrial and manufacturing | Fluorescent-triphosphor | 6 | 10 | 14 | 19 |\n| Industrial and manufacturing | Metal halide | 7 | 12 | 17 | 23 |\n| Industrial and manufacturing | High pressure sodium | 6 | 11 | 16 | 21 |\n(Shops exclude display lighting.) Modern LED lighting typically needs well under these values.\n\n#### 2.4 Gains from equipment and appliances (slides 21–22)\n- PCs and office equipment give heat gains **equal to their total power input**.\n- These are normally allocated as an allowance in **W/m² of net usable floor area**.\n- Allow for **diversity of use** (not everything is on at once), idle operation and energy-saving features.\n\n**CIBSE Guide A Table 6.15 (domestic equipment, W):** full operation / standby / average on a residential summer day (07:30–17:30).\n- Televisions: CRT small 45/3/22; CRT large 90/7/24; plasma (large) 400/1/81; LCD up to 60 cm 50/1/11; digital light projection 130/1/27.\n- Digital TV adapter box 9/7/8; video recorder 17/6/7; DVD player 17/4/5; component stereo 44/3/11; compact stereo 22/10/12; microwave oven 1390/4/9.\n- Refrigerators: A-rated 16, C-rated 31. Freezers: chest A 24, chest C 36, upright A 24, upright C 41. Fridge-freezers: A 36, C 60 (these run continuously, so the full and average values are the same).\n\n> **Why the \"average\" column matters.** A microwave draws 1,390 W, but only for minutes: its average over the day is 9 W. A fridge-freezer draws only 60 W but all day. For a peak load, consider what could be on at once; for energy use, use the averages.\n\n---\n\n### 3. From heat required to fuel and cost (slides 23–26)\n- **Heating and cooling loads** are the energy needed to heat or cool a building to maintain a desired **set-point** temperature, calculated from energy balance equations.\n- The energy balance gives the **heat required, not the final fuel consumption**. For fuel, you need the performance (efficiency) of the heating or cooling system.\n\n**Energy chain (slides 24–25):**\n- **Gas heating:** appliance efficiency 65%, system efficiency 58% (from primary energy, after distribution losses).\n- **Electric heating:** appliance efficiency 100% (all electricity becomes heat at the heater), but **system efficiency only 29%**. The primary energy delivered to the power station loses power-station losses, transmission and distribution losses before reaching the home.\n\n**Worked example (slide 26):** 10,000 kWh of useful heat is needed, and the boiler efficiency is 78%.\n- Fuel = 10,000 / 0.78 = **12,821 kWh**.\n- Cost = 12,821 kWh × £0.0742/kWh = **£951**. (Checked: £951.28.)\n\n**Why sizing matters (slide 26):**\n- **Undersized** systems struggle to maintain comfort at peak conditions, leading to discomfort and possible failure from overwork.\n- **Oversized** systems mean higher upfront costs, inefficient operation, frequent cycling and uneven temperature control.\n- The results guide the choice of **boiler capacity** (heating), **air conditioner or chiller capacity** (cooling), **ventilation system design**, and **humidity control** (if latent loads are significant).\n\n---\n\n### 4. Design conditions: how cold, how hot? (slides 27–30)\n**Near-extreme design conditions** (slide 27):\n- derived from actual climate data (**25–30 years** of records)\n- values of ambient air temperature (dry-bulb), humidity (dew-point and wet-bulb temperature) and wind speed\n- a percentile value is \"the value that is **exceeded** on average by the indicated percentage of the total number of hours in a year (**8760**).\"\n\n| | Heating design day | Cooling design day |\n|---|---|---|\n| Which month | The month with the **lowest** mean dry-bulb temperature | The month with the **highest** mean dry-bulb temperature |\n| Percentiles used | **99.6%** and 99.0% | **0.4%**, 1% and 2% |\n| Meaning | Outdoor temperature is lower than the design value for only about **35 h** and **88 h** a year | Outdoor temperature is higher than the design value for about **35 h, 88 h** and **175 h** a year |\n\nCheck: 0.4% × 8760 = 35.0 h, 1% × 8760 = 87.6 ≈ 88 h, 2% × 8760 = 175.2 ≈ 175 h. For heating, 99.6% of hours are **at or above** the design value, so 0.4% (35 h) are below.\n\n**CIBSE Guide A Table 2.5 (low temperatures, 1982–2011):** dry-bulb (DB) and coincident wet-bulb (WB) temperature in °C, equalled or exceeded for the stated percentage of the year. Selected sites:\n| Location | 99.6% DB | 99.6% WB | 99% DB | 98% DB | 95% DB |\n|---|---|---|---|---|---|\n| Belfast | −3.2 | −3.4 | −1.5 | −0.3 | 1.2 |\n| Birmingham | −5.1 | −5.2 | −3.2 | −1.8 | 0.3 |\n| Cardiff | −3.1 | −3.8 | −1.5 | −0.3 | 1.5 |\n| Edinburgh | −5.4 | −5.6 | −3.2 | −1.7 | 0.3 |\n| Glasgow | −5.6 | −5.8 | −3.5 | −1.9 | 0.2 |\n| Leeds | −3.3 | −3.6 | −1.9 | −0.8 | 1.0 |\n| **London** | **−3.0** | −3.6 | −1.7 | −0.5 | 1.5 |\n| Manchester | −4.5 | −4.8 | −2.7 | −1.3 | 0.7 |\n| Newcastle | −3.7 | −4.1 | −2.0 | −0.8 | 0.9 |\n| Norwich | −4.6 | −4.9 | −3.1 | −1.8 | 0.2 |\n| Nottingham | −3.9 | −4.2 | −2.4 | −1.3 | 0.4 |\n| Plymouth | −1.5 | −2.3 | −0.2 | 0.9 | 2.8 |\n| Southampton | −4.8 | −5.1 | −3.4 | −2.1 | 0.1 |\n| Swindon | −4.6 | −5.0 | −2.9 | −1.7 | 0.3 |\n(Leeds uses 1989–2011 and Newcastle 1983–2011.) London is mild because of the urban heat island; Plymouth is mildest because of the sea.\n\n**Sources of design data (slide 30):**\n- CIBSE Guide A: Environmental design (2015), external design data section (via the UCL library)\n- ASHRAE Handbook 2013: Fundamentals, climatic design information chapter\n- synthetic weather files, often accompanied by files with design conditions (.stat or .ddy)\n\n> **Why not design for the coldest day ever recorded?** The plant would be far bigger, and expensive, to cover a few hours in 30 years. Buildings also have thermal mass, so a short cold snap below the design temperature makes the indoor temperature dip a little rather than collapse. Choosing a percentile is a cost–risk trade-off.\n\n---\n\n### 5. Heating design load (slides 31–41)\n**Worst case (slide 35):**\n- Heat gains vary through the season.\n- Worst is **a cold and cloudy day with very few people** in the building and not much internal gain from equipment or appliances.\n- If the HVAC system can't offset the losses, the internal temperature falls.\n- So **disregard solar and internal gains** to simulate the worst case.\n\n**Energy balance (slides 33 and 36).** With losses greater than gains, the internal temperature drops unless more heat is supplied. Set:\n- Q_int = 0 and Q_sol = 0 (worst case)\n- **ΔS = 0**: the HVAC system keeps the air temperature constant, so there is no change in the internal energy of the system\n- Q_HVAC > 0 (heat supplied)\n\n**Q_trans + Q_inf + Q_vent + Q_HVAC = 0**, so **Q_HVAC = −(Q_trans + Q_inf + Q_vent)**.\n\n**Transmission losses (slides 37–38):**\n**Q_trans = Σ_{i=1}^{n} U_i · A_i · (T_out,air − T_in,air)**\n- T_out,air: outdoor winter design temperature (based on the location and the 99.6% criterion)\n- T_in,air: recommended winter (heating) temperature, satisfying a comfort criterion for the stated activity\n- For opaque elements, **U_i = 1/(R_si + ΣR_i + R_se)** with R_i = d_i/λ_i. For glazing, U comes from manufacturer specifications or the literature.\n- Elements: external walls (U_ex,wall, A_ex,wall), roof (U_roof, A_roof), ground floor (U_floor, A_floor) and windows (U_win, A_win).\n\n**Infiltration losses (slide 39):** **Q_inf = ρ_air · V̇_inf · c_p,air · (T_out,air − T_in,air)**, where V̇_inf is the volumetric flow rate of air due to infiltration (m³/s).\n**Ventilation losses (slide 40):** **Q_vent = ρ_air · V̇_vent · c_p,air · (T_out,air − T_in,air)**, where V̇_vent is the ventilation flow rate.\n\n> **Why ρ V̇ c_p ΔT.** ρV̇ is the mass of air per second (kg/s). Each kilogram needs c_p ΔT joules to be warmed from T_out to T_in. Multiply and you get joules per second, i.e. watts. It's 🟢 Q = mcΔT per unit time.\n\n**Worked example (mine, with assumed values).** A small house in London. T_out,air = −3.0 °C (99.6% DB, Table 2.5) and T_in,air = 21 °C, so ΔT = T_out − T_in = −24 K.\n| Element | U (W/m²K) | A (m²) | UA (W/K) | Q_trans = UA·ΔT (W) |\n|---|---|---|---|---|\n| External walls | 0.30 | 80 | 24.0 | −576 |\n| Roof | 0.15 | 50 | 7.5 | −180 |\n| Ground floor | 0.20 | 50 | 10.0 | −240 |\n| Windows | 1.4 | 15 | 21.0 | −504 |\n| Total | | | 62.5 | **−1,500** |\n- Volume 250 m³, infiltration 0.5 air changes per hour: V̇_inf = 0.5 × 250/3600 = 0.0347 m³/s. Q_inf = 1.2 × 0.0347 × 1005 × (−24) = **−1,005 W**.\n- Ventilation also 0.5 ACH: Q_vent = **−1,005 W**.\n- **Q_HVAC = −(−1,500 − 1,005 − 1,005) = 3,510 W ≈ 3.5 kW** of heating capacity. (Checked in Python.)\n- Notice that the windows are 15 m² of 195 m² of envelope but cause a third of the fabric loss, and the two air terms together (2,010 W) are bigger than the whole fabric loss (1,500 W). Airtightness and heat-recovery ventilation matter as much as insulation.\n\n---\n\n### 6. Cooling design load (slides 42–52)\n**Worst case (slide 43):**\n- A **hot and sunny** summer day.\n- **Maximum internal gain** from occupants, equipment and appliances (\"there is a party!\").\n- If HVAC can't offset the gains, the internal temperature rises.\n- So **consider maximum internal heat gains**.\n\n**Energy balance (slides 44–45).** Now losses are smaller than gains. The internal temperature rises, or the excess energy must be removed. The slide writes Q_trans + Q_int + Q_sol + Q_inf + Q_vent − Q_HVAC = ΔS. With **ΔS = 0** and the course's sign convention (slide 45 marks **Q_HVAC < 0**):\n**Q_trans + Q_int + Q_sol + Q_inf + Q_vent + Q_HVAC = 0**, so the cooling plant removes −Q_HVAC = Q_trans + Q_int + Q_sol + Q_inf + Q_vent.\n\n> ⚠️ **Notation clash (slides 44 vs 45–52).** Slide 44 writes \"−Q_HVAC\" (treating Q_HVAC as the positive amount of heat removed). Slides 45–52 keep \"+Q_HVAC\" and say Q_HVAC < 0. Both give the same cooling capacity. In an answer, state which convention you use and keep to it.\n\n**Transmission gains (slides 47–48):**\n- Surfaces **not exposed** to direct sun (opaque and windows): Q_trans = ΣU_i A_i (T_out,air − T_in,air).\n- Surfaces **exposed** to direct sun: Q_trans = ΣU_i A_i (**T_sol,air** − T_in,air).\n- T_in,air is the recommended summer (cooling) temperature; T_out,air is the outdoor summer design temperature (location and **0.4%** criterion).\n\n**Sol-air temperature (slide 49; 🔁 Week 13).** It depends on the outdoor summer design temperature, the external convective heat transfer coefficient, surface absorptivity and incident solar radiation. The incident radiation in turn depends on:\n- building location (longitude and latitude), which set the solar azimuth and zenith\n- time of day, day of the month and month of the year\n- surface orientation and tilt (incidence angle, and the fraction of diffuse irradiance the surface sees)\n- the solar constant\n- visibility, climate type and altitude (the size of the direct and diffuse irradiance)\n\n**Internal gains (slide 50):** **Q_int = Q_occ + Q_light + Q_eq (+ Q_other,int,gains)**: occupants (by space activity), artificial lighting and equipment.\n**Solar gains (slide 51):** **Q_sol = g · A_win · I**, with g the total solar energy transmittance (a window property), A_win the window area and I the incident solar radiation (depending on location, date and time, orientation, tilt, solar constant and visibility).\n**Infiltration and ventilation gains (slides 52–53):** the same formulas as for heating, with summer design temperatures. When T_out > T_in they come out positive.\n\n**Worked example (mine, assumed values).** The same house on a summer design day.\n- Assume T_out,air = 28 °C and T_in,air = 24 °C. The roof is sunlit with T_sol,air = 40 °C; the walls and windows are treated as shaded for simplicity. The floor is on cool ground and is ignored.\n- Q_trans = 0.30 × 80 × 4 + 0.15 × 50 × 16 + 1.4 × 15 × 4 = 96 + 120 + 84 = **300 W**.\n- Q_sol = 0.6 × 15 m² × 400 W/m² = **3,600 W** (g = 0.6 and I = 400 W/m² assumed).\n- Q_int: 4 people at \"seated, very light work\" sensible 70 W gives 280 W; lighting 8 W/m² × 50 m² = 400 W; equipment 10 W/m² × 50 m² = 500 W. Total **1,180 W**.\n- Q_inf = Q_vent = 1.2 × 0.0347 × 1005 × 4 = **167.5 W** each.\n- Cooling capacity = 300 + 3,600 + 1,180 + 167.5 + 167.5 = **5,415 W** (Q_HVAC = −5,415 W). Add the occupants' latent 4 × 45 = 180 W if the plant also dehumidifies.\n- **Solar gain is two-thirds of the cooling load.** That's why shading and the g-value (Week 13) are the first design moves against overheating, before any mechanical plant.\n\n---\n\n### 7. Lecture summary (slide 53)\n- Internal heat gains are the sensible and latent heat released from any heat source within an internal space.\n- The energy balance generally gives the amount of heat required, not the final fuel consumption.\n- Near-extreme design conditions are used to size heating and cooling equipment.\n- Heating load calculations should consider a scenario with **no internal or solar gains**.\n- Cooling load calculations consider **maximum internal gains**.\n\n---\n\n### 8. Assumptions and limits of this method\n- **Steady state (ΔS = 0):** thermal mass is ignored, so peaks are treated as if they lasted indefinitely. Real heavyweight buildings ride through short peaks, which is one reason design loads are conservative.\n- **One set-point temperature** for the whole building, with no zoning. Real buildings have rooms with different uses and orientations.\n- **Ground floor:** using T_out for the floor overestimates the loss. The ground is warmer than air in winter (real methods use a ground temperature or a special U-value calculation).\n- **Thermal bridges** (junctions, lintels) are ignored unless added as extra ψ-values.\n- **Diversity:** not every occupant, light and machine is at maximum at once. The cooling worst case deliberately ignores this.\n\n---\n\n### 9. Connections\n- **CW2 (due 20 Jan 2027):** the session introduced CW2. Read the CW2 brief and CW2 introduction slides alongside this lecture. This note explains the method; it doesn't do the coursework.\n- **Week 15 (low and zero carbon technologies):** a design heating load of 3.5 kW is what you'd size a heat pump to. Dividing by its COP gives the electrical demand.\n- **Week 12 (Buildings and occupants):** the indoor set-point T_in,air comes from comfort criteria (CIBSE Guide A Table 1.5), and occupant gains are metabolic heat in met.\n- **ENGF0003 Week 9:** the design-condition percentiles are the tail of a probability distribution, like P(X ≥ 18) for project durations.\n- **Computation (Python),** the heating-load calculation:\n  ```python\n  rho, cp = 1.2, 1005                      # air density (kg/m3), specific heat capacity (J/kgK)\n  T_out, T_in = -3.0, 21.0                 # London 99.6% design temperature and set-point (degC)\n  UA = 0.30*80 + 0.15*50 + 0.20*50 + 1.4*15     # sum of U_i * A_i over the envelope (W/K)\n  V_dot = 0.5 * 250 / 3600                  # 0.5 air changes per hour for 250 m3, in m3/s\n  Q_trans = UA * (T_out - T_in)            # transmission (negative = loss)\n  Q_air = rho * V_dot * cp * (T_out - T_in)    # infiltration or ventilation (each)\n  Q_HVAC = -(Q_trans + 2*Q_air)            # heating needed to keep Delta S = 0\n  print(round(Q_HVAC))                     # 3510 W\n  ```\n  Line by line:\n  1. Set the air properties used in ρ V̇ c_p ΔT.\n  2. Set the design temperatures. The order T_out − T_in follows the course's sign convention.\n  3. Add up the UA values of the walls, roof, floor and windows.\n  4. Convert air changes per hour to m³/s: ACH × volume ÷ 3600.\n  5. Transmission term, negative in winter.\n  6. Air term. Infiltration and ventilation share the same ΔT, so one variable serves both.\n  7. Rearranged balance: Q_HVAC = −(sum of the other terms).\n  8. Print the plant size.",
  "keyIdeas": [
-  "Sensible heat changes temperature; latent heat changes phase (e.g. moisture) without changing temperature.",
-  "Latent loads matter in humid spaces (pools, gyms, tropics): HVAC must condense water vapour out, which takes energy.",
-  "Occupant gains depend on activity (CIBSE Guide A). Example: 50 people × 65 W = 3,250 W, or 54.2 W/m² in a 60 m² cinema.",
-  "All electrical power to lights and equipment ends up as heat in the space, usually allowed for as W/m².",
-  "Undersized plant can't keep conditions comfortable at peak; oversized plant costs more, cycles often and runs inefficiently.",
-  "Loads give useful heat needed, not fuel: divide by system efficiency (10,000 kWh ÷ 0.78 = 12,821 kWh of fuel).",
-  "Design data come from CIBSE Guide A, ASHRAE Fundamentals or weather-file .stat/.ddy files."
+  "Design loads size the plant: an undersized system can't hold comfort at peak; an oversized one costs more, cycles on and off, and controls temperature unevenly.",
+  "One energy balance, two worst cases. For heating, drop the gains you can't rely on (sun, people). For cooling, include every gain at its maximum.",
+  "Sign convention: heat into the building is positive. In winter T_out < T_in, so Q_trans = ΣUA(T_out − T_in) comes out negative (a loss) automatically.",
+  "Latent gains from occupants are usually **left out of heating loads** (heating is sized for sensible losses). They matter for cooling and dehumidification (gyms, pools, tropical climates).",
+  "All the electrical power used by lights and equipment ends up as heat in the space (lighting radiation counts once it's absorbed by room surfaces).",
+  "Percentile design temperatures are a risk decision: a heating system sized for 99.6% will fall short for about 35 hours in a typical year.",
+  "Delivered energy = useful heat ÷ efficiency. Primary energy also counts power-station and distribution losses: electric heating can be 100% efficient at the heater but only about 29% from primary energy (the slide's diagram), against 58% for the gas heating system."
  ],
  "flashcards": [
   {
+   "term": "Building energy balance",
+   "definition": "Q_trans + Q_int + Q_sol + Q_inf + Q_vent + Q_HVAC = ΔS."
+  },
+  {
+   "term": "Sign convention in BARC0001",
+   "definition": "Heat transfer into the system (the building) is positive."
+  },
+  {
+   "term": "Which terms are always positive?",
+   "definition": "Q_int and Q_sol (gains only)."
+  },
+  {
+   "term": "Internal heat gains (definition)",
+   "definition": "The sensible and latent heat released from any heat source within an internal space."
+  },
+  {
    "term": "Sensible heat",
-   "definition": "Heat that changes the temperature of air or materials; it can be felt."
+   "definition": "Heat that changes a system's temperature (the heat you can feel)."
   },
   {
    "term": "Latent heat",
-   "definition": "Heat absorbed or released in a phase change (e.g. evaporating sweat) with no temperature change."
+   "definition": "Heat that changes a state of matter with no change in temperature."
   },
   {
-   "term": "Heating design condition (99.6%)",
-   "definition": "The outdoor temperature exceeded for all but 0.4% of hours (~35 h/year colder); used to size heating plant."
+   "term": "Heat of fusion and vaporisation of water (slide 15)",
+   "definition": "6.01 kJ/mol and 40.65 kJ/mol."
   },
   {
-   "term": "Cooling design condition (0.4%)",
-   "definition": "The outdoor temperature exceeded for only 0.4% of hours (~35 h/year hotter); used to size cooling plant."
+   "term": "Two ways to remove indoor moisture",
+   "definition": "Natural ventilation with drier outdoor air (but cold air needs heating in winter); HVAC dehumidification, removing latent heat by condensing vapour."
   },
   {
-   "term": "Internal heat gains",
-   "definition": "Heat from occupants, lighting, equipment and cooking, set by how the building is used."
+   "term": "Latent occupant heat in heating loads",
+   "definition": "Usually not included: heating is sized for sensible losses."
   },
   {
-   "term": "Building energy balance",
-   "definition": "Q_trans + Q_vent + Q_inf + Q_sol + Q_int + Q_HVAC = ΔS. In steady state, losses = gains."
+   "term": "Occupant gain, seated at theatre (mixed)",
+   "definition": "95 W total: 65 W sensible and 30 W latent."
+  },
+  {
+   "term": "Cinema example (50 people, 60 m²)",
+   "definition": "65 × 50 = 3,250 W sensible; 54.2 W/m²."
+  },
+  {
+   "term": "Lighting heat gain",
+   "definition": "All the electrical input ends up as heat; radiant heat counts once absorbed by surfaces."
+  },
+  {
+   "term": "Office equipment heat gain",
+   "definition": "Equal to its total power input; allocated in W/m², with diversity allowed for."
+  },
+  {
+   "term": "Heat required versus fuel",
+   "definition": "Fuel = heat required ÷ system efficiency."
+  },
+  {
+   "term": "Boiler example",
+   "definition": "10,000 kWh / 0.78 = 12,821 kWh; × £0.0742 = £951."
+  },
+  {
+   "term": "Electric heating efficiency (slide diagram)",
+   "definition": "100% at the appliance, about 29% from primary energy."
+  },
+  {
+   "term": "Risks of an undersized system",
+   "definition": "Can't hold comfort at peak; overwork and possible failure."
+  },
+  {
+   "term": "Risks of an oversized system",
+   "definition": "Higher cost, inefficient operation, frequent cycling, uneven temperatures."
+  },
+  {
+   "term": "Meaning of a percentile design condition",
+   "definition": "The value exceeded on average for that percentage of the 8760 hours in a year."
+  },
+  {
+   "term": "Heating design percentiles",
+   "definition": "99.6% and 99.0%: colder for only about 35 h and 88 h a year."
+  },
+  {
+   "term": "Cooling design percentiles",
+   "definition": "0.4%, 1% and 2%: hotter for about 35, 88 and 175 h a year."
+  },
+  {
+   "term": "London 99.6% winter design dry-bulb",
+   "definition": "−3.0 °C (CIBSE Guide A Table 2.5)."
+  },
+  {
+   "term": "Design data sources",
+   "definition": "CIBSE Guide A (2015), ASHRAE Handbook Fundamentals, and weather-file .stat or .ddy files."
+  },
+  {
+   "term": "Heating worst case",
+   "definition": "Cold, cloudy and nearly empty: set Q_int = Q_sol = 0 and ΔS = 0."
+  },
+  {
+   "term": "Heating design equation",
+   "definition": "Q_trans + Q_inf + Q_vent + Q_HVAC = 0."
+  },
+  {
+   "term": "Transmission term",
+   "definition": "Q_trans = ΣU_iA_i(T_out,air − T_in,air)."
+  },
+  {
+   "term": "U-value of an opaque element",
+   "definition": "U = 1/(R_si + ΣR_i + R_se), with R_i = d_i/λ_i."
+  },
+  {
+   "term": "Infiltration (or ventilation) term",
+   "definition": "Q = ρ_air V̇ c_p,air (T_out,air − T_in,air)."
+  },
+  {
+   "term": "Cooling worst case",
+   "definition": "Hot, sunny, full building (\"a party\"): maximum internal gains."
+  },
+  {
+   "term": "Transmission through a sunlit surface in cooling",
+   "definition": "Use T_sol,air instead of T_out,air."
+  },
+  {
+   "term": "Solar gain through windows",
+   "definition": "Q_sol = g · A_win · I."
+  },
+  {
+   "term": "Internal gains in cooling",
+   "definition": "Q_int = Q_occ + Q_light + Q_eq (+ other gains)."
+  },
+  {
+   "term": "Sign of Q_HVAC in cooling",
+   "definition": "Negative (heat removed), with ΔS = 0."
   }
  ],
  "seminarQuestions": [
   {
-   "question": "Why is latent heat from occupants usually left out of heating load calculations?",
-   "modelAnswer": "Heating systems mainly offset sensible losses through fabric, ventilation and infiltration. Occupant moisture doesn't need heating to remove it in winter; latent loads mainly matter for cooling and dehumidification."
+   "question": "Explain why the heating design load ignores internal and solar gains while the cooling load maximises them.",
+   "modelAnswer": "Each is the worst case for its plant. In winter the plant must cope on a cold, cloudy day with few people, so gains you can't rely on are set to zero. In summer the worst case is hot, sunny and full, so every gain is at its maximum."
   },
   {
-   "question": "What goes wrong if a boiler is sized from average rather than design-day temperatures?",
-   "modelAnswer": "It would be undersized for cold spells: it couldn't hold the set-point on the coldest days, causing discomfort and overworking the plant. Design-day conditions make sure peaks are covered."
+   "question": "(Slide 17) Find the occupant gain from 50 people watching a film in a 60 m² cinema, in W and W/m².",
+   "modelAnswer": "Table 6.3, seated at theatre, sensible 65 W: 65 × 50 = 3,250 W; 3,250/60 = 54.2 W/m². (Total with latent: 95 × 50 = 4,750 W.)"
+  },
+  {
+   "question": "(Slide 26) 10,000 kWh of useful heat is needed and the boiler is 78% efficient. Find the fuel used and its cost at £0.0742/kWh.",
+   "modelAnswer": "10,000/0.78 = 12,821 kWh; × 0.0742 = £951."
+  },
+  {
+   "question": "What does \"99.6% design temperature\" mean, and how many hours a year is it beaten?",
+   "modelAnswer": "The outdoor temperature is at or above it for 99.6% of the 8760 hours, so it is colder for only about 0.4% × 8760 ≈ 35 h a year."
+  },
+  {
+   "question": "A house in London has ΣUA = 62.5 W/K and volume 250 m³, with 0.5 ACH infiltration and 0.5 ACH ventilation. Find the heating design load for T_in = 21 °C.",
+   "modelAnswer": "ΔT = −3.0 − 21 = −24 K. Q_trans = −1,500 W. V̇ = 0.0347 m³/s, so Q_inf = Q_vent = 1.2 × 0.0347 × 1005 × (−24) = −1,005 W each. Q_HVAC = 3,510 W."
+  },
+  {
+   "question": "Write the cooling design balance and list what each term needs.",
+   "modelAnswer": "Q_trans + Q_int + Q_sol + Q_inf + Q_vent + Q_HVAC = 0 with Q_HVAC < 0. Q_trans: U, A and T_sol,air for sunlit surfaces, T_out,air otherwise. Q_int: occupants, lighting, equipment. Q_sol: g, A_win, I. Q_inf and Q_vent: ρ, V̇, c_p, summer ΔT."
+  },
+  {
+   "question": "Explain why latent heat matters to HVAC design even though it doesn't change temperature.",
+   "modelAnswer": "Humidity affects comfort and mould risk (gyms, pools, tropics). Removing moisture means condensing vapour, which removes latent heat and costs energy. Ventilating to remove moisture in winter brings in cold air that must then be heated."
+  },
+  {
+   "question": "Give two consequences each of undersizing and oversizing a heating system.",
+   "modelAnswer": "Undersized: discomfort at peak conditions; overwork and possible failure. Oversized: higher upfront cost; inefficient operation, frequent cycling and uneven temperature control."
   }
  ],
  "quiz": [
   {
-   "question": "50 people in a 60 m² cinema each give 65 W. What is the gain per floor area?",
+   "question": "In the BARC0001 sign convention, heat flowing into the building is…",
    "options": [
-    "≈3,250 W/m²",
-    "≈54 W/m²",
-    "≈1.2 W/m²",
-    "≈65 W/m²"
+    "always zero",
+    "positive",
+    "positive only for Q_HVAC",
+    "negative"
    ],
    "answer": 1,
-   "why": "3,250 W ÷ 60 m² ≈ 54.2 W/m²."
+   "why": "All terms use \"into the system = positive\"."
   },
   {
-   "question": "A building needs 10,000 kWh of useful heat with a 78% efficient boiler. How much fuel energy is needed?",
+   "question": "For a heating design load, Q_int and Q_sol are set to…",
    "options": [
-    "10,000 kWh",
-    "≈17,800 kWh",
-    "7,800 kWh",
-    "≈12,821 kWh"
+    "their average values",
+    "the same value as Q_trans",
+    "their maximum values",
+    "zero"
    ],
    "answer": 3,
-   "why": "Fuel = useful heat ÷ efficiency = 10,000 ÷ 0.78."
+   "why": "The worst case is a cold, cloudy, empty building."
   },
   {
-   "question": "Which design condition is typically used to size cooling plant?",
+   "question": "Latent heat from occupants is usually…",
    "options": [
-    "0.4%, 1% or 2% hot conditions",
-    "The annual mean temperature",
-    "The coldest month's mean",
-    "99.6% cold condition"
+    "left out of heating-load calculations",
+    "added to Q_trans",
+    "counted twice",
+    "the largest part of the heating load"
    ],
    "answer": 0,
-   "why": "Cooling plant is sized for temperatures exceeded only a small percentage of hours a year."
+   "why": "Heating is sized for sensible losses."
   },
   {
-   "question": "Water at 100 °C turning to steam absorbs which kind of heat?",
+   "question": "The 50-person cinema example gives a sensible occupant gain of…",
    "options": [
-    "Conductive",
-    "Radiant",
-    "Latent",
-    "Sensible"
+    "1,500 W",
+    "5,750 W",
+    "3,250 W",
+    "4,750 W"
    ],
    "answer": 2,
-   "why": "It changes phase without changing temperature, so the heat is latent."
+   "why": "65 W × 50 (sensible, seated at theatre)."
+  },
+  {
+   "question": "A 0.4% cooling design condition is exceeded for about…",
+   "options": [
+    "88 hours a year",
+    "4 hours a year",
+    "175 hours a year",
+    "35 hours a year"
+   ],
+   "answer": 3,
+   "why": "0.004 × 8760 ≈ 35 h."
+  },
+  {
+   "question": "For a sunlit roof in a cooling calculation, Q_trans uses…",
+   "options": [
+    "T_out,air − T_in,air",
+    "the solar constant",
+    "T_sol,air − T_in,air",
+    "T_in,air only"
+   ],
+   "answer": 2,
+   "why": "The sol-air temperature includes absorbed sunshine."
+  },
+  {
+   "question": "Solar gain through glazing is…",
+   "options": [
+    "g · A_win · I",
+    "α I / h_e",
+    "U · A · ΔT",
+    "ρ V̇ c_p ΔT"
+   ],
+   "answer": 0,
+   "why": "The g-value is the total solar energy transmittance."
+  },
+  {
+   "question": "10,000 kWh of heat from a 78% efficient boiler needs…",
+   "options": [
+    "7,800 kWh of fuel",
+    "12,821 kWh of fuel",
+    "10,078 kWh of fuel",
+    "22,000 kWh of fuel"
+   ],
+   "answer": 1,
+   "why": "Divide the heat by the efficiency."
+  },
+  {
+   "question": "An oversized heating system typically causes…",
+   "options": [
+    "failure to reach set-point",
+    "higher comfort at peak",
+    "frequent cycling and uneven temperature control",
+    "lower upfront cost"
+   ],
+   "answer": 2,
+   "why": "Oversizing wastes money and controls poorly."
+  },
+  {
+   "question": "In the heating balance, ΔS = 0 because…",
+   "options": [
+    "the building has no mass",
+    "solar gains cancel losses",
+    "the HVAC system holds the air temperature constant",
+    "there is no heat loss"
+   ],
+   "answer": 2,
+   "why": "Constant internal temperature means no change in stored heat."
+  },
+  {
+   "question": "In CIBSE Table 2.5, London's 99.6% winter design dry-bulb temperature is…",
+   "options": [
+    "−5.6 °C",
+    "−1.7 °C",
+    "−3.0 °C",
+    "1.5 °C"
+   ],
+   "answer": 2,
+   "why": "−5.6 °C is Glasgow, 1.5 °C London's 95% value and −1.7 °C London's 99% value."
+  },
+  {
+   "question": "All the electrical power drawn by office computers becomes…",
+   "options": [
+    "stored chemical energy",
+    "heat in the room",
+    "negligible",
+    "light only"
+   ],
+   "answer": 1,
+   "why": "Equipment gains equal total power input."
   }
  ],
  "sources": [
   "BARC0001_Heating and Cooling Design Loads 2026.pdf"
  ],
- "created": "2026-12-08"
+ "sourceFiles": [
+  {
+   "name": "BARC0001_Heating and Cooling Design Loads 2026.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10687785/mod_resource/content/8/BARC0001_Heating%20and%20Cooling%20Design%20Loads%202026.pdf?forcedownload=1"
+  }
+ ],
+ "related": [
+  {
+   "name": "BARC0001_Buildings and occupants 2026.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10687752/mod_resource/content/7/BARC0001_Buildings%20and%20occupants%202026.pdf?forcedownload=1"
+  },
+  {
+   "name": "BARC0001_Buildings and Solar Radiation 2026.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/11343024/mod_resource/content/14/BARC0001_Buildings%20and%20Solar%20Radiation%202026.pdf?forcedownload=1"
+  },
+  {
+   "name": "BARC0001 BPE_Coursework 2 brief 2026.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10687645/mod_resource/content/16/BARC0001%20BPE_Coursework%202%20brief%202026.pdf?forcedownload=1"
+  },
+  {
+   "name": "BARC0001 CW2 Introduction 2026.pdf",
+   "file": "https://moodle.ucl.ac.uk/webservice/pluginfile.php/10687647/mod_resource/content/3/BARC0001%20CW2%20Introduction%202026.pdf?forcedownload=1"
+  }
+ ],
+ "kind": "lecture",
+ "created": "2026-12-13",
+ "lecturer": "Dr Sung Min Hong"
 }
