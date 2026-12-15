@@ -5,7 +5,7 @@ week: Structural Mechanics: Lecture 4
 title: Beams Part B: internal forces N, V, M, shear force and bending moment diagrams
 lecturer: Dr Fabio Freddi
 sources: 04_BARC0006_Lecture_4.pdf
-related: 04_BARC0006_Worksheet_4.pdf; 03_BARC0006_Lecture_3.pdf; 03_BARC0006_Worksheet_3 - Solutions.pdf
+related: 04_BARC0006_Worksheet_4.pdf; 04_BARC0006_Worksheet_4 - Solutions.pdf; 03_BARC0006_Lecture_3.pdf; 03_BARC0006_Worksheet_3 - Solutions.pdf
 ---
 ## Summary
 - **Internal forces** hold a body together under load. Cut a beam anywhere and each side must be in equilibrium. The cut exposes three internal forces:
@@ -270,7 +270,14 @@ The slides show a small element marked "+" with the positive directions. In word
   - On BC, a sagging parabola with **M_max = 4 × 2²/8 = 2 kNm** at its midspan.
 
 ### Worksheet 4: practice problems
-⚠️ **No official solutions for Worksheet 4 were on Moodle when these notes were written.** The answers below are my own, checked numerically. Compare them with the official ones when they appear. The reactions match the official Worksheet 3 solutions. **Try each problem before reading the answer.**
+✅ **Checked against the official Worksheet 4 solutions** (04_BARC0006_Worksheet_4 - Solutions.pdf on Moodle). Every reaction, shear value and peak moment below agrees with them. Where the official sheet only draws a diagram, the numbers in between (for example the contraflexure points) are my own and were checked numerically. **Try each problem before reading the answer.**
+
+**How the official solutions write M(x):** they cut the beam and take moments about the cut for each segment, adding one term per load passed. For 2.1: M = 25x (0–2 m); 25x − 10(x − 2) = 15x + 20 (2–4 m); 15x + 20 − 20(x − 4) = −5x + 100 (4–6 m); −5x + 100 − 30(x − 6) = −35x + 280 (6–8 m). Check: M(8) = −280 + 280 = 0 ✔.
+
+**Small issues in the official sheet (flagged so they don't confuse you):**
+- **Problem 1:** the M_max line reads "(w/2)(L·L/2 − (L/2)²) = 0". The "= 0" is a typo carried over from the V = 0 line. The next line gives the correct value, **wL²/8**.
+- **Problem 2.4 (beam):** the sheet prints **45.72 kNm** at 2 m. Exactly, 22.857 × 2 = **45.71 kNm**; the difference is rounding only. It also prints the peak as 54.3 kNm (= 54.29).
+- **The portal frame** (Problem 3 here, as on the worksheet) is also headed "Problem 2.4" in the solutions, so there are two "2.4"s. It gives the horizontal reactions as **6.66 kN**; 20/3 = **6.67 kN** (truncated, not rounded).
 
 **Problem 1:** simply supported beam with UDL w over L.
 - Reactions wL/2 each.
@@ -297,7 +304,7 @@ The slides show a small element marked "+" with the positive directions. In word
   - **−4 kNm at B** (hogging: 2 × 2 × 1)
   - **Contraflexure at x = 3 m**
 
-**Problem 2.4:** B at 7 m; 20 kN at 2 m; 30 kN at 5 m; 5 kN/m from 5 to 9 m. Reactions **yA = 22.86 kN** and **yB = 47.14 kN**.
+**Problem 2.4:** B at 7 m; 20 kN at 2 m; 30 kN at 5 m; 5 kN/m from 5 to 9 m. Reactions **yA = 22.86 kN** and **yB = 47.14 kN** (official: ΣM_A: 20·2 + 30·5 + 5·4·7 − yB·7 = 0).
 - **V:**
   - +22.86 (0–2)
   - +2.86 (2–5)
@@ -310,12 +317,12 @@ The slides show a small element marked "+" with the positive directions. In word
   - **Contraflexure at x ≈ 6.73 m**
 
 **Problem 3:** three-pinned portal frame.
-- Pins at the bases **A** and **E**; an **internal pin at C** (midspan of the 8 m beam BD); 10 kN at C. I assumed both columns are 3 m (only DE's height is labelled; the drawing shows them equal).
+- Pins at the bases **A** and **E**; an **internal pin at C** (midspan of the 8 m beam BD); 10 kN at C. Both columns are 3 m (only DE's height is labelled; the official solution confirms 3 m for both).
 - **Determinacy:** 4 reactions (xA, yA, xE, yE) and 3 global equations + 1 from M_C = 0, so **determinate**.
 - **Reactions:**
   - By symmetry, **yA = yE = 5 kN**.
   - Left part ABC, moments about C: yA·4 − xA·3 = 0, so **xA = 6.67 kN** (inward).
-  - Likewise **xE = 6.67 kN** (inward).
+  - Likewise **xE = 6.67 kN** (inward). The official sheet takes moments about C from the right: −yE·4 − xE·3 = 0, so xE = −6.66 kN with its assumed direction (outward), meaning 6.67 kN inward.
   - Like an arch, the frame pushes **outward** on its supports, so the supports push **inward**.
 - **Internal forces:**
   - **Columns:** N = −5 kN (compression); |V| = 6.67 kN; M linear from 0 at the base to **20 kNm** at B and D (6.67 × 3), tension on the **outer** face.
